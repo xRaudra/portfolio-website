@@ -690,7 +690,7 @@ if (lorem) {
     } else if (/tools|code|software/.test(text)) {
       answer = 'The About page lists Figma, React, HTML and CSS, prototyping, research and design systems.';
     } else if (/experience|education|background/.test(text)) {
-      answer = 'Dinesh studied human-computer interaction at DePaul and has worked in product design across healthcare, enterprise software and e-commerce.';
+      answer = 'Saurabh studied human-computer interaction at DePaul and has worked in product design across healthcare, enterprise software and e-commerce.';
     } else if (/this|lorem|voice/.test(text)) {
       answer = 'This is an independent recreation with local responses. The original Lorem is a live conversational portfolio.';
     }

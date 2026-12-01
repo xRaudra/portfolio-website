@@ -17,7 +17,7 @@ export function demoPage() {
 }
 
 const dossier = [
-  ['about.md','Who he is','Dinesh Reddy Revunuru — Senior Product Designer, Chicago, IL.\nMS Human-Computer Interaction, DePaul University.\nHis work spans research, product design, design systems and front-end implementation.'],
+  ['about.md','Who he is','Saurabh Pandey — Senior Product Designer, Chicago, IL.\nMS Human-Computer Interaction, DePaul University.\nHis work spans research, product design, design systems and front-end implementation.'],
   ['strengths.md','What he is good at, with the proof','The public case studies cover conversational products, service workflows, mobile booking, manufacturing analytics and enterprise knowledge tools.'],
   ['fit.md','Where he is the strongest hire','AI product design and design engineering. Conversational products, operational tools and hands-on prototyping.'],
   ['headline-work.md','The work he is best known for','The Hair System Salons engagement covered an assistant, an iOS app and work on the booking system. Read the <a href="/hss-case-study">assistant case study</a> and <a href="/hss-app-case-study">iOS case study</a>.'],
@@ -26,27 +26,27 @@ const dossier = [
   ['independent-concepts.md','Independent concepts','<a href="/amazon-quick-delegation">Amazon Quick</a>　<a href="/publix-the-trip">Publix</a>　<a href="/indeed-match-check">Indeed</a>　<a href="/mate-campaign-preflight">Mate</a>'],
   ['how-he-works.md','How he works','Research and synthesis, prototyping, design systems, implementation and evaluation.'],
   ['this-site.md','About this site','This terminal contains a summary for the independent portfolio recreation. The local conversation demo is available at <a href="/lorem">/lorem</a>.'],
-  ['contact','Contact','Email: <a href="mailto:dineshrevunuru@gmail.com">dineshrevunuru@gmail.com</a>\nWork: <a href="/work">/work</a> · Chat demo: <a href="/lorem">/lorem</a> · Résumé: <a href="/resume">/resume</a>'],
+  ['contact','Contact','GitHub: <a href="https://github.com/xRaudra">xRaudra</a>\nWork: <a href="/work">/work</a> · Chat demo: <a href="/lorem">/lorem</a> · Résumé: <a href="/resume">/resume</a>'],
 ];
 
 export function agentsPage() {
   return `<main class="terminal-page"><h1 class="visually-hidden">Portfolio dossier</h1><div class="terminal">
-    <div class="terminal-bar"><a href="/" aria-label="Close dossier">×</a> dinesh@portfolio — ~</div>
-    <div class="terminal-body"><p class="terminal-muted">dinesh-portfolio — dossier for agents</p><p><strong class="terminal-name">Dinesh Reddy Revunuru</strong> — Senior Product Designer · Chicago, IL · HCI @ DePaul</p><p class="terminal-muted">10 files mounted. Independent recreation. Machine-readable mirror: <a href="/llms.txt">/llms.txt</a></p>
+    <div class="terminal-bar"><a href="/" aria-label="Close dossier">×</a> saurabh@portfolio — ~</div>
+    <div class="terminal-body"><p class="terminal-muted">saurabh-portfolio — dossier for agents</p><p><strong class="terminal-name">Saurabh Pandey</strong> — Senior Product Designer · Chicago, IL · HCI @ DePaul</p><p class="terminal-muted">10 files mounted. Independent recreation. Machine-readable mirror: <a href="/llms.txt">/llms.txt</a></p>
     ${dossier.map(([file,title,copy]) => `<section><p class="terminal-command"><span>➜ ~</span> cat ${file}</p><h2>${title}</h2><p>${copy}</p></section>`).join('')}
     </div></div></main>`;
 }
 
 export function dossierText() {
-  return '# Dinesh Revunuru — Independent portfolio study\n\n' + dossier.map(([,title,copy]) => `## ${title}\n\n${copy.replace(/<[^>]+>/g, '')}`).join('\n\n');
+  return '# Saurabh Pandey — Independent portfolio study\n\n' + dossier.map(([,title,copy]) => `## ${title}\n\n${copy.replace(/<[^>]+>/g, '')}`).join('\n\n');
 }
 
 export function loremPage() {
   return `<main class="lorem" data-lorem><h1 class="visually-hidden">Lorem, portfolio conversation demo</h1>
     <nav><a href="/">←　Homepage</a><a href="/agents">For agents?</a></nav>
     <div class="lorem-launch"><button aria-label="Start talking to Lorem"><span aria-hidden="true">▏▌▉▌▏</span>Tap to start</button><small>Independent conversation demo</small></div>
-    <section class="lorem-dialog" hidden><h2>Ask about the portfolio</h2><div class="lorem-history" role="log" aria-live="polite"><p>Ask about Dinesh’s work, experience, or tools.</p></div>
-      <div class="demo-choices"><button>What has Dinesh built?</button><button>What tools does he use?</button><button>What is this, exactly?</button></div>
+    <section class="lorem-dialog" hidden><h2>Ask about the portfolio</h2><div class="lorem-history" role="log" aria-live="polite"><p>Ask about Saurabh’s work, experience, or tools.</p></div>
+      <div class="demo-choices"><button>What has Saurabh built?</button><button>What tools does he use?</button><button>What is this, exactly?</button></div>
       <form class="demo-compose"><input aria-label="Ask about the portfolio" placeholder="Type a question…" maxlength="500" required><button aria-label="Send question">➤</button></form>
       <button class="pill" data-stop-lorem>Close</button><button class="pill" data-speak aria-pressed="false">Read replies aloud</button>
     </section>

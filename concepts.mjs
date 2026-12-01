@@ -93,7 +93,7 @@ function conceptMedia(concept) {
 }
 function conceptPage(concept) {
   return `<header class="concept-header"><a href="/">Rd.</a><nav><a href="/work">Work</a><a href="/resume">Resume</a></nav></header>
-    <main class="concept-page"><div class="concept-intro"><p>Independent concept by Dinesh Revunuru · Unaffiliated with ${concept.name}</p><img class="concept-name concept-mark ${concept.accent}" src="${conceptLogos[concept.accent]}" alt="${concept.name}">
+    <main class="concept-page"><div class="concept-intro"><p>Independent concept by Saurabh Pandey · Unaffiliated with ${concept.name}</p><img class="concept-name concept-mark ${concept.accent}" src="${conceptLogos[concept.accent]}" alt="${concept.name}">
     <h1>${concept.title.join('<br>')}</h1>
     <div class="concept-meta"><div><b>What I did</b><p>${concept.role}</p></div><div><b>Built with</b><p>${concept.tools}</p></div><div><b>Quick link</b><p><a href="#prototype">Interactive prototype</a></p></div></div></div>
     ${prototype(concept)}<div class="concept-copy reference-section">${writing[concept.route].join('')}${conceptMedia(concept)}</div></main>

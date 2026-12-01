@@ -42,7 +42,7 @@ export const projects = [
     title: 'Redesigning Microsoft’s Surface Knowledge Portal for its sellers and its admins.',
     intro: [
       'The Surface Knowledge Portal is where Microsoft’s field sellers and internal teams worldwide find Surface information and raise requests for their customers. Its admins write the news on its home page.',
-      'The portal was scoped for more than 10,000 employees. Dinesh joined Neudesic’s team midway through the redesign, when some designs were already in place. After interviews and a survey, he <strong>designed how sellers raise and follow requests, and how admins publish news.</strong> He then prototyped both flows in Figma.',
+      'The portal was scoped for more than 10,000 employees. Saurabh joined Neudesic’s team midway through the redesign, when some designs were already in place. After interviews and a survey, he <strong>designed how sellers raise and follow requests, and how admins publish news.</strong> He then prototyped both flows in Figma.',
       'The client’s work is confidential, so the case study is locked.',
     ],
   },

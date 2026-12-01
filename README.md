@@ -1,6 +1,6 @@
-# Independent portfolio recreation
+# Saurabh Pandey’s portfolio
 
-This project recreates public routes from Dinesh Revunuru’s portfolio for a reverse-engineering study. It is unaffiliated with Dinesh Revunuru, his clients, and the other companies referenced. The existing repository tooling remains outside this directory.
+Standalone portfolio website for Saurabh Pandey. The case studies and demos include reference material from the original recreation.
 
 ## Run the production build
 
@@ -11,7 +11,7 @@ npm run build
 npm run preview
 ```
 
-The preview prints its local URL. The build produces 22 HTML pages, a custom 404 and a plain-text dossier in `dist/`. The Vercel config sets the build command, publishes `dist/`, enables clean URLs and redirects `/resume` to `/about`. Set the project root to `portfolio-recreation` for a Git-connected deployment.
+The preview prints its local URL. The build produces 22 HTML pages, a custom 404 and a plain-text dossier in `dist/`. The Vercel config sets the build command, publishes `dist/`, enables clean URLs and redirects `/resume` to `/about`. Use the repository root for a Git-connected deployment.
 
 ## Source
 

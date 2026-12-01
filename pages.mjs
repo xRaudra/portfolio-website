@@ -10,19 +10,17 @@ function photo(src, alt = '', className = '') {
   return `<img class="${className}" src="${escapeAttribute(src)}" alt="${escapeAttribute(alt)}" loading="lazy" decoding="async">`;
 }
 
-const linkedIn = 'https://www.linkedin.com/in/dinesh-revunuru/';
-const resume = 'https://drive.google.com/file/d/1q-3PVLEd53O4HyJSeXAfk6OX-iIfHAIe/view';
-const email = 'dineshrevunuru@gmail.com';
 const external = ' target="_blank" rel="noopener noreferrer"';
-const identity = '<a class="identity" href="/"><strong>Dinesh Revunuru</strong><span>Sr. Product Designer</span></a>';
+const github = 'https://github.com/xRaudra';
+const identity = '<a class="identity" href="/"><strong>Saurabh Pandey</strong><span>Sr. Product Designer</span></a>';
 
 function header(route) {
   const nav = (url, text) => `<a href="/${url}"${route === url ? ' aria-current="page"' : ''}>${text}</a>`;
-  return `<header class="site-header">${identity}<nav aria-label="Main navigation">${nav('work', 'Work')}${nav('about', 'About')}<a class="social" href="${linkedIn}" aria-label="LinkedIn"${external}><b>in</b></a></nav></header>`;
+  return `<header class="site-header">${identity}<nav aria-label="Main navigation">${nav('work', 'Work')}${nav('about', 'About')}<a class="social" href="${github}" aria-label="GitHub"${external}><b>GH</b></a></nav></header>`;
 }
 
 function contacts() {
-  return `<div class="actions"><a class="pill primary" href="mailto:${email}">${email}</a><a class="pill" href="${linkedIn}"${external}>LinkedIn ↗</a><a class="pill" href="${resume}"${external}>Resume ♧</a></div>`;
+  return `<div class="actions"><a class="pill primary" href="${github}"${external}>GitHub ↗</a></div>`;
 }
 
 function contact(homepage = false) {
@@ -40,8 +38,8 @@ function footer(large = false) {
 
 const testimonials = [
   ['Within three months we have seen our users spending more time on our app.', 'Mamta Dalmiya', 'Founder & CEO of a professional networking platform'],
-  ['With his background in engineering and his passion for design, Dinesh understands and makes the work go smooth when working in cross functional teams.', 'Rohith Dhanala', 'CEO, Design Director'],
-  ['I really feel like Dinesh is part of our team.', 'Anusha Kannan', 'Project Manager'],
+  ['With his background in engineering and his passion for design, Saurabh understands and makes the work go smooth when working in cross functional teams.', 'Rohith Dhanala', 'CEO, Design Director'],
+  ['I really feel like Saurabh is part of our team.', 'Anusha Kannan', 'Project Manager'],
 ];
 const skills = [
   ['Tools I use', 'tools'], ['UX & research', 'chart'], ['Interaction & prototyping', 'health'],
@@ -74,12 +72,12 @@ function skillScene(type) {
 }
 
 function home() {
-  const hero = `<div class="hero-content"><h1 data-measure="H1"><span>Designed.</span><span>Built.</span></h1><p data-measure="BODY">I’m Dinesh. I build what I design, so nothing gets lost between the design file and the live page.</p><div class="actions"><a class="pill primary" href="#work" data-measure="BUTTON 01">See the work</a><a class="pill" href="/about" data-measure="BUTTON 02">About <span aria-hidden="true">→</span></a></div></div>`;
+  const hero = `<div class="hero-content"><h1 data-measure="H1"><span>Designed.</span><span>Built.</span></h1><p data-measure="BODY">I’m Saurabh. I build what I design, so nothing gets lost between the design file and the live page.</p><div class="actions"><a class="pill primary" href="#work" data-measure="BUTTON 01">See the work</a><a class="pill" href="/about" data-measure="BUTTON 02">About <span aria-hidden="true">→</span></a></div></div>`;
   return `<div class="hero" data-hero>
     ${header('')}${hero}
     <div class="design-overlay" aria-hidden="true"><div class="design-grid"></div><div class="ruler ruler-x"></div><div class="ruler ruler-y"></div><div class="measurements"></div><div class="inspect-guides"></div><span class="dimensions"></span></div>
     <div class="divider" aria-hidden="true"></div>
-    <div class="intro-sheet" aria-hidden="true" inert><div class="intro-columns">${Array.from({ length: 12 }, (_, i) => `<i style="--column:${i}"></i>`).join('')}</div><div class="intro-ink"></div><div class="intro-boxes"></div><div class="intro-dimensions"></div><div class="intro-pointer"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M2 1.5 14 13h-5l2.3 5.6-2.7 1.1L6.4 14 2 18z" fill="#fff" stroke="#7b7b7b" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Dinesh</b></div><small class="intro-caption"></small><div class="intro-edge"></div></div>
+    <div class="intro-sheet" aria-hidden="true" inert><div class="intro-columns">${Array.from({ length: 12 }, (_, i) => `<i style="--column:${i}"></i>`).join('')}</div><div class="intro-ink"></div><div class="intro-boxes"></div><div class="intro-dimensions"></div><div class="intro-pointer"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M2 1.5 14 13h-5l2.3 5.6-2.7 1.1L6.4 14 2 18z" fill="#fff" stroke="#7b7b7b" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Saurabh</b></div><small class="intro-caption"></small><div class="intro-edge"></div></div>
     <div class="hero-controls"><button data-side="design">Design file</button><button data-inspect aria-pressed="false">Click to inspect</button><button data-side="live">Live page</button></div>
     <aside class="inspect-panel" aria-label="Design inspector" inert>
       <div class="inspect-title"><span data-inspect-icon aria-hidden="true">#</span><div><strong data-inspect-name>Home</strong><small data-inspect-context>Frame · Page 1</small></div><button data-inspect-step="-1" aria-label="Previous layer">‹</button><button data-inspect-step="1" aria-label="Next layer">›</button><button data-inspect-close aria-label="Close inspector">−</button></div>
@@ -170,10 +168,10 @@ function about() {
   const pairs = (heading, rows) => `<section><h2>${heading}</h2><div class="about-pairs">${rows.map(([name, detail]) => `<div class="about-record">${photo(Object.entries(aboutMarks).find(([key]) => detail.startsWith(key))?.[1] || (detail.includes('IBM') ? '/media/certifications/ibm.png' : '/media/certifications/idf.jpg'),'','about-mark')}<div><strong>${name}</strong><span>${detail}</span></div></div>`).join('')}</div></section>`;
   const tags = (title, items) => `<h3>${title}</h3><ul class="tags">${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
   return `<main class="about-page">
-    <div class="about-intro">${photo('/media/hero/dinesh-about.webp','Dinesh Revunuru','avatar')}<h1>Hi, I’m Dinesh</h1>
+    <div class="about-intro">${photo('/media/hero/saurabh-about.webp','Saurabh Pandey','avatar')}<h1>Hi, I’m Saurabh</h1>
     <p>I’m a product designer with 7+ years of experience and a background in computer science and HCI. I’m a self-driven, strategic designer who leverages attention to detail and a focus on business results to craft products across tech, healthcare, and e-commerce.</p>
     <p>At Hair System Salons, I lead design and development for the booking platform, the iOS app, and an AI booking assistant, turning complex problems into products that are simple to use and built to scale. On the side, I design, build, and ship my own products.</p>
-    <div class="actions"><a class="pill primary" href="${resume}"${external}><span aria-hidden="true">▤</span> Resume</a><a class="pill" href="mailto:${email}"><span aria-hidden="true">✉︎</span> Email</a><a class="pill circle" href="${linkedIn}" aria-label="LinkedIn"${external}>in</a><a class="pill circle" href="https://github.com/dineshrevunuru" aria-label="GitHub"${external}>◆</a></div></div>
+    <div class="actions"><a class="pill primary" href="${github}"${external}>GitHub ↗</a></div></div>
     <section><h2>Experience</h2><div class="experience">${experience.map(([symbol, company, ...roles]) => `<article>${aboutMarks[company] ? photo(aboutMarks[company],'','about-mark') : `<b class="monogram">${symbol}</b>`}<div><h3>${company}</h3>${roles.map(([role,date]) => `<p>${role}<span>${date}</span></p>`).join('')}</div></article>`).join('')}</div></section>
     ${pairs('Education',education)}${pairs('Certifications',certifications)}
     <section><h2>Skills &amp; tools</h2>
@@ -204,12 +202,12 @@ function study(p) {
   const figure = p.id === 'hss'
     ? '<figure class="study-art chat"><video src="/media/case-studies/hss/booking-flow.mp4" poster="/media/sketches/work/posters/hss-booking-flow-at.jpg" controls playsinline preload="none" aria-label="Booking flow"></video></figure>'
     : `<figure class="study-art ${p.art}">${artwork(p.art)}</figure>`;
-  const locked = `<section class="locked ${p.art}"><div class="locked-art" aria-hidden="true">${artwork(p.art)}</div><form data-lock><span class="lock-label">LOCKED</span><h2>This case study is locked</h2><p>It is here for hiring teams, with a password shared on request.</p><label for="study-password">Password</label><div class="lock-field"><input id="study-password" type="password" required autocomplete="off"><button class="pill primary" type="submit">Unlock</button></div><p class="lock-message" role="status"></p><a href="mailto:${email}?subject=${encodeURIComponent('Password for the ' + p.name + ' case study')}">Ask for the password</a></form></section>`;
+  const locked = `<section class="locked ${p.art}"><div class="locked-art" aria-hidden="true">${artwork(p.art)}</div><form data-lock><span class="lock-label">LOCKED</span><h2>This case study is locked</h2><p>It is here for hiring teams, with a password shared on request.</p><label for="study-password">Password</label><div class="lock-field"><input id="study-password" type="password" required autocomplete="off"><button class="pill primary" type="submit">Unlock</button></div><p class="lock-message" role="status"></p><a href="${github}"${external}>Contact on GitHub</a></form></section>`;
   return `<main class="case-study" data-study="${p.id}">${opening}${p.locked ? article + locked : (content?.hasHero ? '' : figure) + pauseChat + article + extraPreview}<nav class="study-nav" aria-label="Case study navigation"><a class="pill primary" href="/${next.id}-case-study">Next: ${next.name} →</a><a class="pill" href="/work">All work</a></nav>${contact()}</main>${footer()}`;
 }
 
 export const routes = {
-  '': { title: 'Dinesh Revunuru — Independent portfolio study', render: home },
+  '': { title: 'Saurabh Pandey — Independent portfolio study', render: home },
   work: { title: 'Work — Portfolio study', render: work },
   ...conceptRoutes,
   lorem: { title: 'Lorem — Portfolio conversation demo', render: loremPage, standalone: true },
@@ -220,5 +218,5 @@ export const routes = {
 };
 
 export function renderPage(route, page) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${page.title}</title><link rel="icon" href="/media/icon.png"><link rel="apple-touch-icon" href="/media/apple-icon.png"><link rel="preload" href="/media/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script src="/interactions.js" defer></script></head><body>${route && !page.standalone ? header(route) : ''}${page.render()}</body></html>\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Saurabh Pandey"><meta name="robots" content="noindex"><title>${page.title}</title><link rel="icon" href="/media/icon.png"><link rel="apple-touch-icon" href="/media/apple-icon.png"><link rel="preload" href="/media/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script src="/interactions.js" defer></script></head><body>${route && !page.standalone ? header(route) : ''}${page.render()}</body></html>\n`;
 }
