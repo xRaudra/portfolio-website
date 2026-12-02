@@ -13,6 +13,8 @@ npm run preview
 
 The preview prints its local URL. The build produces 22 HTML pages, a custom 404 and a plain-text dossier in `dist/`. The Vercel config sets the build command, publishes `dist/`, enables clean URLs and redirects `/resume` to `/about`. Use the repository root for a Git-connected deployment.
 
+The root [index.html](index.html) is a checked-in copy of the generated homepage for browsing on GitHub. Edit the homepage in `pages.mjs`. After a homepage change, refresh the checked-in copy with `npm run build && cp dist/index.html index.html`. Vercel publishes the built site from `dist/`.
+
 ## Source
 
 - `pages.mjs` renders the homepage, work index, about page and eight case studies.
