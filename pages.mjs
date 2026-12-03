@@ -209,7 +209,7 @@ function about() {
     ${skillGroup('Design', ['Product &amp; interaction design','Prototyping','Design systems','Visual design','Accessibility','Information architecture','User flows &amp; wireframing','User research &amp; synthesis','Usability testing','Journey mapping','Conversational &amp; AI design','Storytelling &amp; presenting','Metrics &amp; A/B testing','Product strategy'])}
     ${skillGroup('Code', ['Prototypes in code','HTML, CSS &amp; React','LLMs, AI agents &amp; evaluations'])}
     </div>
-    <h3>Tools</h3><div class="about-tool-logos">${[0,3,1,2,6].map(index => toolImage(toolLogos[index])).join('')}</div></section>
+    <h3 class="about-tools-heading">Tools</h3><div class="about-tool-logos">${[0,1,2,6,3].map(index => toolLogos[index]).map(tool => `<span data-tool="${tool[1]}">${toolImage(tool)}</span>`).join('')}</div></section>
   </main>${footer()}`;
 }
 

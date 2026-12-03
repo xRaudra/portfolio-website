@@ -1037,8 +1037,23 @@ body:has(.home-main) { background: #161616; }
 .reference-tool-fan > span:nth-child(2)::after { content: none; }
 .tool-icon { display: block; width: 50%; height: 50%; object-fit: contain; }
 .reference-tool-fan .tool-icon:not(:first-child) { display: none; }
-.about-tool-logos { display: flex; flex-wrap: wrap; gap: 16px; }
-.about-tool-logos .tool-icon { width: 34px; height: 34px; }
+.about-tools-heading { color: var(--muted); font-size: 15px; font-weight: 400; }
+.about-tool-logos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.about-tool-logos > span {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border: 1px solid #0001;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 8px #00000008;
+}
+.about-tool-logos .tool-icon { width: 28px; height: 28px; }
+.about-tool-logos [data-tool="claude"] { background: #da6948; }
+.about-tool-logos [data-tool="cursor"] { background: #25241e; }
+.about-tool-logos [data-tool="miro"] { background: #ffce30; }
+.about-tool-logos :is([data-tool="claude"], [data-tool="cursor"]) .tool-icon { filter: brightness(0) invert(1); }
 .project-mark { background: #fff; }
 .project-mark img { width: 72%; height: 72%; object-fit: contain; }
 .work-preview-pair { width: 88%; height: 84%; overflow: hidden; position: relative; }
