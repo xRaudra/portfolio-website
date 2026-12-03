@@ -141,9 +141,6 @@ function work() {
 }
 
 const experience = [
-  ['Sp','Freelance', ['Product Designer','Jun 2026 to present']],
-  ['S','Sieva Networks Solutions Pvt. Ltd', ['Lead UI/UX Designer','May 2023 to May 2026']],
-  ['M','Mach1 Digital Pvt. Ltd.', ['UI/UX Designer','Aug 2022 to March 2023']],
   ['M','Maxc Design Studio', ['Founder, Lead UX Designer','May 2021 to Apr 2022'], ['Founder, User Experience Designer','Nov 2019 to Apr 2021']],
 ];
 const education = [
