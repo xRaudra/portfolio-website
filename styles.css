@@ -177,8 +177,19 @@ footer a { text-decoration: underline; text-underline-offset: .15em; }
   .experience-date { margin-left: auto; }
 }
 .about-pairs { display: grid; grid-template-columns: repeat(2,1fr); gap: 30px 20px; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 12px 0 24px; list-style: none; }
-.tags li { padding: 8px 12px; border-radius: 20px; background: var(--tile); }
+.about-skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 32px; }
+.about-skills h3 { font-size: 17px; font-weight: 550; }
+.about-skills ul { margin: 12px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 24px; }
+.about-skills > :first-child { grid-column: span 2; }
+.about-skills > :first-child ul { columns: 2; column-gap: 24px; }
+.about-skills li { break-inside: avoid; padding-bottom: 8px; }
+@media (max-width: 680px) {
+  .about-skills { grid-template-columns: 1fr; }
+  .about-skills > :first-child { grid-column: auto; }
+}
+@media (max-width: 440px) {
+  .about-skills > :first-child ul { columns: 1; }
+}
 
 .study-open, .study-text { max-width: 1240px; padding-inline: clamp(20px, 4vw, 56px); margin-inline: auto; }
 .study-open { margin: auto; padding-top: 56px; display: grid; grid-template-columns: 240px minmax(0,660px); gap: 40px; }

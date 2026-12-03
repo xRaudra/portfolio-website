@@ -190,7 +190,7 @@ function about() {
     }).join('');
     return `<section><h2>${heading}</h2><div class="about-pairs">${records}</div></section>`;
   };
-  const tags = (title, items) => `<h3>${title}</h3><ul class="tags">${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
+  const skillGroup = (title, items) => `<div><h3>${title}</h3><ul role="list">${items.map(item => `<li>${item}</li>`).join('')}</ul></div>`;
   return `<main class="about-page">
     <div class="about-intro">${photo('/media/hero/saurabh-about.webp','Saurabh Pandey','avatar')}<h1>Hi, I’m Saurabh</h1>
     <p>I’m a product designer with 6+ years of experience designing B2B SaaS, enterprise, fleet management, healthcare, and consumer products. Expert in end-to-end design, from research and prototyping to usability testing and handoff.</p>
@@ -205,8 +205,10 @@ function about() {
     <section><h2>Experience</h2><div class="experience">${experience.map(([symbol, company, ...roles]) => `<article>${aboutMarks[company] ? photo(aboutMarks[company],'','about-mark') : `<b class="monogram${company === 'Freelance' ? ' freelance-mark' : ''}" aria-hidden="true">${symbol}</b>`}<div><h3>${company}</h3>${roles.map(([role,date]) => `<p><span>${role}</span><span class="experience-date">${date}</span></p>`).join('')}</div></article>`).join('')}</div></section>
     ${pairs('Education',education)}${pairs('Certifications',certifications)}
     <section><h2>Skills &amp; tools</h2>
-    ${tags('Design', ['Product &amp; interaction design','Prototyping','Design systems','Visual design','Accessibility','Information architecture','User flows &amp; wireframing','User research &amp; synthesis','Usability testing','Journey mapping','Conversational &amp; AI design','Storytelling &amp; presenting','Metrics &amp; A/B testing','Product strategy'])}
-    ${tags('Code', ['Prototypes in code','HTML, CSS &amp; React','LLMs, AI agents &amp; evaluations'])}
+    <div class="about-skills">
+    ${skillGroup('Design', ['Product &amp; interaction design','Prototyping','Design systems','Visual design','Accessibility','Information architecture','User flows &amp; wireframing','User research &amp; synthesis','Usability testing','Journey mapping','Conversational &amp; AI design','Storytelling &amp; presenting','Metrics &amp; A/B testing','Product strategy'])}
+    ${skillGroup('Code', ['Prototypes in code','HTML, CSS &amp; React','LLMs, AI agents &amp; evaluations'])}
+    </div>
     <h3>Tools</h3><div class="about-tool-logos">${[0,3,1,2,6].map(index => toolImage(toolLogos[index])).join('')}</div></section>
   </main>${footer()}`;
 }
