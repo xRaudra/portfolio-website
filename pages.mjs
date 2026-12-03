@@ -161,6 +161,8 @@ const certifications = [
   ['Ideation', 'Google UX Design · 2023'],
 ];
 const aboutMarks = {
+  LinkedIn: '/media/certifications/linkedin.png',
+  'Google UX Design': '/media/certifications/google.png',
   'Interaction Design Foundation': '/media/certifications/idf.jpg',
   'Deen Dayal Upadhyaya Gorakhpur University': '/media/sketches/marks/ddug.jpeg',
   'Hair System Salons': '/media/sketches/marks/hss.svg',
