@@ -166,6 +166,16 @@ const aboutMarks = {
   'Acharya Nagarjuna University': '/media/sketches/marks/anu.png',
 };
 
+const aboutEmail = 'sp.echobox@gmail.com';
+const aboutLinkedIn = 'https://www.linkedin.com/in/spenigma/';
+const aboutIcons = {
+  resume: '<path d="M7 3h7l4 4v14H7z M14 3v5h4 M10 12h5 M10 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  email: '<path d="M3 6h18v12H3z M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  linkedin: '<path fill="currentColor" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3zM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5c0-1.2-.3-2-1.5-2s-1.8.9-1.8 2v5h-3V9h3v1.3a3.3 3.3 0 0 1 2.9-1.5c2.6 0 3.4 1.7 3.4 4.1z"/>',
+  github: '<path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>',
+};
+const aboutIcon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${aboutIcons[name]}</svg>`;
+
 function about() {
   const pairs = (heading, rows) => {
     const records = rows.map(([name, detail = '']) => {
@@ -185,8 +195,13 @@ function about() {
     <p>I’m a product designer with 6+ years of experience designing B2B SaaS, enterprise, fleet management, healthcare, and consumer products. Expert in end-to-end design, from research and prototyping to usability testing and handoff.</p>
     <p>Leverages customer insights, behavioural analytics, and data to simplify complex workflows. Skilled in building design systems, cross-functional collaboration, and using AI-assisted tools to accelerate ideation, prototyping, and frontend implementation.</p>
     <p>At Sieva Networks, I worked on multiple SaaS products, including fleet management, subscription management and data-rich analytics dashboards. I also contributed to shared design systems, mentored a designer, and collaborated closely with product and engineering teams to take experiences from discovery through implementation.</p>
-    <div class="actions"><a class="pill primary" href="${github}"${external}>GitHub ↗</a></div></div>
-    <section><h2>Experience</h2><div class="experience">${experience.map(([symbol, company, ...roles]) => `<article>${aboutMarks[company] ? photo(aboutMarks[company],'','about-mark') : `<b class="monogram">${symbol}</b>`}<div><h3>${company}</h3>${roles.map(([role,date]) => `<p>${role}<span>${date}</span></p>`).join('')}</div></article>`).join('')}</div></section>
+    <div class="actions">
+      <a class="pill primary" href="mailto:${aboutEmail}?subject=Resume%20request" aria-label="Request resume by email">${aboutIcon('resume')}Resume</a>
+      <a class="pill" href="mailto:${aboutEmail}">${aboutIcon('email')}Email</a>
+      <a class="pill circle" href="${aboutLinkedIn}" aria-label="LinkedIn"${external}>${aboutIcon('linkedin')}</a>
+      <a class="pill circle" href="${github}" aria-label="GitHub"${external}>${aboutIcon('github')}</a>
+    </div></div>
+    <section><h2>Experience</h2><div class="experience">${experience.map(([symbol, company, ...roles]) => `<article>${aboutMarks[company] ? photo(aboutMarks[company],'','about-mark') : `<b class="monogram${company === 'Freelance' ? ' freelance-mark' : ''}" aria-hidden="true">${symbol}</b>`}<div><h3>${company}</h3>${roles.map(([role,date]) => `<p><span>${role}</span><span class="experience-date">${date}</span></p>`).join('')}</div></article>`).join('')}</div></section>
     ${pairs('Education',education)}${pairs('Certifications',certifications)}
     <section><h2>Skills &amp; tools</h2>
     ${tags('Design', ['Product &amp; interaction design','Prototyping','Design systems','Visual design','Accessibility','Information architecture','User flows &amp; wireframing','User research &amp; synthesis','Usability testing','Journey mapping','Conversational &amp; AI design','Storytelling &amp; presenting','Metrics &amp; A/B testing','Product strategy'])}
