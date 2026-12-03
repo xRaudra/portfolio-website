@@ -169,7 +169,7 @@ function about() {
   const tags = (title, items) => `<h3>${title}</h3><ul class="tags">${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
   return `<main class="about-page">
     <div class="about-intro">${photo('/media/hero/saurabh-about.webp','Saurabh Pandey','avatar')}<h1>Hi, I’m Saurabh</h1>
-    <p>I’m a product designer with 6+ years of experience and a background in computer science and HCI. I’m a self-driven, strategic designer who leverages attention to detail and a focus on business results to craft products across tech, healthcare, and e-commerce.</p>
+    <p>I’m a product designer with 6+ years of experience designing B2B SaaS, enterprise, fleet management, healthcare, and consumer products. Expert in end-to-end design, from research and prototyping to usability testing and handoff.</p>
     <p>At Hair System Salons, I lead design and development for the booking platform, the iOS app, and an AI booking assistant, turning complex problems into products that are simple to use and built to scale. On the side, I design, build, and ship my own products.</p>
     <div class="actions"><a class="pill primary" href="${github}"${external}>GitHub ↗</a></div></div>
     <section><h2>Experience</h2><div class="experience">${experience.map(([symbol, company, ...roles]) => `<article>${aboutMarks[company] ? photo(aboutMarks[company],'','about-mark') : `<b class="monogram">${symbol}</b>`}<div><h3>${company}</h3>${roles.map(([role,date]) => `<p>${role}<span>${date}</span></p>`).join('')}</div></article>`).join('')}</div></section>
