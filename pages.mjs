@@ -141,7 +141,11 @@ function work() {
 }
 
 const experience = [
-  ['M','Maxc Design Studio', ['Founder, Lead UX Designer','May 2021 to Apr 2022'], ['Founder, User Experience Designer','Nov 2019 to Apr 2021']],
+  ['Sp','Freelance', ['Product Designer','Jun 2026 to present']],
+  ['S','Sieva Networks Solutions Pvt. Ltd.', ['Lead UI/UX Designer','May 2023 to May 2026']],
+  ['M','Mach1 Digital Pvt. Ltd.', ['UI/UX Designer','Aug 2022 to March 2023']],
+  ['H','Hav Strategy Pvt Ltd.', ['Communication Designer','Jan 2022 to Jun 2022']],
+  ['N','Neurologix Technology Pvt Ltd.', ['Web Designer','May 2020 to Dec 2021']],
 ];
 const education = [
   ['M.Com','Deen Dayal Upadhyaya Gorakhpur University, Gorakhpur, Uttar Pradesh · 2016 to 2018'],
