@@ -144,8 +144,8 @@ const experience = [
   ['M','Maxc Design Studio', ['Founder, Lead UX Designer','May 2021 to Apr 2022'], ['Founder, User Experience Designer','Nov 2019 to Apr 2021']],
 ];
 const education = [
-  ['M.Com, Deen Dayal Upadhyay Gorakhpur University, Gorakhpur, Uttar Pradesh · 2016 to 2018'],
-  ['B.Com, Deen Dayal Upadhyay Gorakhpur University, Gorakhpur, Uttar Pradesh · 2013 to 2016'],
+  ['M.Com','Deen Dayal Upadhyay Gorakhpur University, Gorakhpur, Uttar Pradesh · 2016 to 2018'],
+  ['B.Com','Deen Dayal Upadhyay Gorakhpur University, Gorakhpur, Uttar Pradesh · 2013 to 2016'],
 ];
 const certifications = [
   ['Human-Computer Interaction','Top 10% of course takers · IxDF'],
@@ -162,7 +162,18 @@ const aboutMarks = {
 };
 
 function about() {
-  const pairs = (heading, rows) => `<section><h2>${heading}</h2><div class="about-pairs">${rows.map(([name, detail]) => `<div class="about-record">${photo(Object.entries(aboutMarks).find(([key]) => detail.startsWith(key))?.[1] || (detail.includes('IBM') ? '/media/certifications/ibm.png' : '/media/certifications/idf.jpg'),'','about-mark')}<div><strong>${name}</strong><span>${detail}</span></div></div>`).join('')}</div></section>`;
+  const pairs = (heading, rows) => {
+    const records = rows.map(([name, detail = '']) => {
+      const mark = Object.entries(aboutMarks).find(([key]) => detail.startsWith(key))?.[1];
+      const certificationMark = {
+        IBM: '/media/certifications/ibm.png',
+        IxDF: '/media/certifications/idf.jpg',
+      }[detail.split(' · ').at(-1)];
+      const image = mark || certificationMark;
+      return `<div class="about-record">${image ? photo(image,'','about-mark') : ''}<div><strong>${name}</strong>${detail ? `<span>${detail}</span>` : ''}</div></div>`;
+    }).join('');
+    return `<section><h2>${heading}</h2><div class="about-pairs">${records}</div></section>`;
+  };
   const tags = (title, items) => `<h3>${title}</h3><ul class="tags">${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
   return `<main class="about-page">
     <div class="about-intro">${photo('/media/hero/saurabh-about.webp','Saurabh Pandey','avatar')}<h1>Hi, I’m Saurabh</h1>
