@@ -144,8 +144,8 @@ const experience = [
   ['M','Maxc Design Studio', ['Founder, Lead UX Designer','May 2021 to Apr 2022'], ['Founder, User Experience Designer','Nov 2019 to Apr 2021']],
 ];
 const education = [
-  ['M.Com','Deen Dayal Upadhyay Gorakhpur University, Gorakhpur, Uttar Pradesh · 2016 to 2018'],
-  ['B.Com','Deen Dayal Upadhyay Gorakhpur University, Gorakhpur, Uttar Pradesh · 2013 to 2016'],
+  ['M.Com','Deen Dayal Upadhyaya Gorakhpur University, Gorakhpur, Uttar Pradesh · 2016 to 2018'],
+  ['B.Com','Deen Dayal Upadhyaya Gorakhpur University, Gorakhpur, Uttar Pradesh · 2013 to 2016'],
 ];
 const certifications = [
   ['Human-Computer Interaction','Top 10% of course takers · IxDF'],
@@ -154,6 +154,7 @@ const certifications = [
   ['Enterprise Design Thinking Practitioner','Certified course · IBM'],
 ];
 const aboutMarks = {
+  'Deen Dayal Upadhyaya Gorakhpur University': '/media/sketches/marks/ddug.jpeg',
   'Hair System Salons': '/media/sketches/marks/hss.svg',
   'Neudesic (an IBM Company)': '/media/sketches/marks/neudesic.png',
   'Maxc Design Studio': '/media/sketches/marks/maxc.svg',
