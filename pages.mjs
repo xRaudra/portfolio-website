@@ -152,12 +152,16 @@ const education = [
   ['B.Com','Deen Dayal Upadhyaya Gorakhpur University, Gorakhpur, Uttar Pradesh · 2013 to 2016'],
 ];
 const certifications = [
-  ['Human-Computer Interaction','Top 10% of course takers · IxDF'],
-  ['Gestalt Principles and Visual Design','Top 10% of course takers · IxDF'],
-  ['Data Visualization for Dashboards','Top 10% of course takers · IxDF'],
-  ['Enterprise Design Thinking Practitioner','Certified course · IBM'],
+  ['Agile Foundations', 'LinkedIn · 2026'],
+  ['Human Computer Interaction', 'Interaction Design Foundation · 2026'],
+  ['Artificial Interaction for Designers', 'Interaction Design Foundation · 2026'],
+  ['Journey Mapping', 'Interaction Design Foundation · 2026'],
+  ['UX Research', 'Google UX Design · 2023'],
+  ['Wireframing', 'Google UX Design · 2023'],
+  ['Ideation', 'Google UX Design · 2023'],
 ];
 const aboutMarks = {
+  'Interaction Design Foundation': '/media/certifications/idf.jpg',
   'Deen Dayal Upadhyaya Gorakhpur University': '/media/sketches/marks/ddug.jpeg',
   'Hair System Salons': '/media/sketches/marks/hss.svg',
   'Neudesic (an IBM Company)': '/media/sketches/marks/neudesic.png',
@@ -179,12 +183,7 @@ const aboutIcon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${aboutIc
 function about() {
   const pairs = (heading, rows) => {
     const records = rows.map(([name, detail = '']) => {
-      const mark = Object.entries(aboutMarks).find(([key]) => detail.startsWith(key))?.[1];
-      const certificationMark = {
-        IBM: '/media/certifications/ibm.png',
-        IxDF: '/media/certifications/idf.jpg',
-      }[detail.split(' · ').at(-1)];
-      const image = mark || certificationMark;
+      const image = Object.entries(aboutMarks).find(([key]) => detail.startsWith(key))?.[1];
       return `<div class="about-record">${image ? photo(image,'','about-mark') : ''}<div><strong>${name}</strong>${detail ? `<span>${detail}</span>` : ''}</div></div>`;
     }).join('');
     return `<section><h2>${heading}</h2><div class="about-pairs">${records}</div></section>`;
