@@ -141,14 +141,14 @@ function work() {
 }
 
 const experience = [
-  ['HS','Hair System Salons', ['Founding Product Designer','Sep 2026 to present'], ['AI Product Designer','Apr 2026 to Sep 2026']],
-  ['N','Neudesic (an IBM Company)', ['User Experience Designer','May 2022 to Jul 2024']],
+  ['Sp','Freelance', ['Product Designer','Jun 2026 to present']],
+  ['S','Sieva Networks Solutions Pvt. Ltd', ['Lead UI/UX Designer','May 2023 to May 2026']],
+  ['M','Mach1 Digital Pvt. Ltd.', ['UI/UX Designer','Aug 2022 to March 2023']],
   ['M','Maxc Design Studio', ['Founder, Lead UX Designer','May 2021 to Apr 2022'], ['Founder, User Experience Designer','Nov 2019 to Apr 2021']],
-  ['Rd.','Freelance', ['UX/UI Designer','Aug 2017 to Oct 2019']],
 ];
 const education = [
-  ['MS, Human-Computer Interaction','DePaul University, Chicago · 2024 to 2026'],
-  ['B.Tech, Computer Science & Engineering','Acharya Nagarjuna University, India · 2016 to 2020'],
+  ['M.Com, Deen Dayal Upadhyay Gorakhpur University, Gorakhpur, Uttar Pradesh · 2016 to 2018'],
+  ['B.Com, Deen Dayal Upadhyay Gorakhpur University, Gorakhpur, Uttar Pradesh · 2013 to 2016'],
 ];
 const certifications = [
   ['Human-Computer Interaction','Top 10% of course takers · IxDF'],
