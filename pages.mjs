@@ -192,7 +192,7 @@ function about() {
   };
   const skillGroup = (title, items) => `<div><h3>${title}</h3><ul role="list">${items.map(item => `<li>${item}</li>`).join('')}</ul></div>`;
   return `<main class="about-page">
-    <div class="about-intro">${photo('/media/hero/saurabh-about.webp','Saurabh Pandey','avatar')}<h1>Hi, I’m Saurabh</h1>
+    <div class="about-intro">${photo('/media/hero/saurabh-portrait.png','Saurabh Pandey','avatar')}<h1>Hi, I’m Saurabh</h1>
     <p>I’m a product designer with 6+ years of experience designing B2B SaaS, enterprise, fleet management, healthcare, and consumer products. Expert in end-to-end design, from research and prototyping to usability testing and handoff.</p>
     <p>Leverages customer insights, behavioural analytics, and data to simplify complex workflows. Skilled in building design systems, cross-functional collaboration, and using AI-assisted tools to accelerate ideation, prototyping, and frontend implementation.</p>
     <p>At Sieva Networks, I worked on multiple SaaS products, including fleet management, subscription management and data-rich analytics dashboards. I also contributed to shared design systems, mentored a designer, and collaborated closely with product and engineering teams to take experiences from discovery through implementation.</p>
