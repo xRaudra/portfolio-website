@@ -40,10 +40,11 @@ function contacts() {
 }
 
 function contact(homepage = false) {
-  const text = homepage
-    ? 'Have an idea you’d like to get<br class="contact-break"> into people’s hands?<br class="contact-break"> Let’s talk.'
-    : 'Have an idea you’d like to get into people’s hands? Let’s talk.';
-  return `<section class="contact"><h2>${text}</h2>${contacts()}</section>`;
+  const heading = homepage ? 'Let’s have coffee.' : 'Have an idea you’d like to get into people’s hands? Let’s talk.';
+  const description = homepage
+    ? '<p class="contact-description">Tell me what you’re working on and what you’d like to get into people’s hands.</p>'
+    : '';
+  return `<section class="contact"><h2>${heading}</h2>${description}${contacts()}</section>`;
 }
 
 function footer(large = false) {

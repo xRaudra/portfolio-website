@@ -637,6 +637,8 @@ body { isolation: isolate; }
 .tool-fan > span:nth-child(2) { font-size: 0; }
 .tool-fan > span:nth-child(2)::after { content: ''; width: 96px; height: 96px; background: white; clip-path: polygon(48% 0,52% 0,54% 34%,72% 5%,77% 8%,65% 39%,95% 22%,98% 27%,71% 45%,100% 46%,100% 52%,70% 55%,96% 73%,93% 78%,64% 64%,77% 94%,72% 97%,54% 70%,52% 100%,47% 100%,44% 70%,26% 96%,21% 93%,35% 64%,5% 78%,2% 73%,30% 55%,0 52%,0 47%,30% 44%,2% 26%,5% 22%,35% 38%,22% 7%,27% 4%,45% 34%); }
 .contact h2 { text-wrap: balance; }
+.contact h2:has(+ .contact-description) { margin-bottom: 16px; }
+.contact-description { max-width: 520px; margin: 0 auto 32px; color: var(--muted); font-size: 18px; line-height: 1.5; text-wrap: balance; }
 
 @property --intro-approach {
   syntax: '<number>';
@@ -875,7 +877,6 @@ body { isolation: isolate; }
 
 body:has(.home-main) { background: #161616; }
 @media (max-width:700px) {
-  .contact-break { display: none; }
 }
 
 .hero { --gutter: max(clamp(20px, 4vw, 56px), calc((100% - 1296px) / 2)); overflow: clip; }
