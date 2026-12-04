@@ -161,7 +161,7 @@ const certifications = [
   ['Ideation', 'Google UX Design · 2023'],
 ];
 const aboutMarks = {
-  Freelance: '/media/icon.png?v=sp',
+  Freelance: '/media/sketches/marks/freelance-sp.svg',
   'Sieva Networks Solutions Pvt. Ltd.': '/media/sketches/marks/sieva-networks.png',
   'Mach1 Digital Pvt. Ltd.': '/media/sketches/marks/mach1-digital.png',
   'Hav Strategy Pvt Ltd.': '/media/sketches/marks/hav-strategy.png',
