@@ -110,7 +110,7 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 .skill-art { position: absolute; inset: 80px 22px 0; display: grid; place-items: center; transition: transform 350ms cubic-bezier(.2,.7,.3,1); }
 .skill:hover .skill-art { transform: translateY(-8px) scale(1.03); }
 .testimonials { text-align: center; padding-top: var(--section); }
-.testimonials > div { display: grid; grid-template-columns: 1fr 2.06fr 1fr; gap: 20px; margin-top: 56px; text-align: left; }
+.testimonials > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 56px; text-align: left; }
 .testimonials figure { display: flex; flex-direction: column; justify-content: space-between; gap: 42px; padding: 36px; min-height: 302px; border-radius: 24px; background: var(--tile); }
 .testimonials blockquote { font-size: 24px; line-height: 1.32; font-weight: 550; letter-spacing: -.015em; }
 .testimonials figcaption { font-size: 17px; font-weight: 550; }
@@ -769,7 +769,6 @@ body { isolation: isolate; }
 .motion-paused .skill * { animation-play-state: paused !important; }
 .testimonials figure, .contact > * { transition: opacity 460ms ease-out, translate 580ms cubic-bezier(.22,1,.36,1); }
 .testimonials figure:nth-child(2), .contact .actions { transition-delay: 95ms; }
-.testimonials figure:nth-child(3) { transition-delay: 190ms; }
 @keyframes tool-left { 0%, 100% { transform: rotate(-18deg); } 38%, 61% { transform: translate(24px, 7px) rotate(-7deg); } }
 @keyframes tool-right { 0%, 100% { transform: rotate(18deg); } 38%, 61% { transform: translate(-24px, 7px) rotate(7deg); } }
 @keyframes tool-center { 0%, 100% { transform: none; } 38%, 61% { transform: translateY(-12px) scale(1.07); } }

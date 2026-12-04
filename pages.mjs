@@ -53,9 +53,16 @@ function footer(large = false) {
 }
 
 const testimonials = [
-  ['Within three months we have seen our users spending more time on our app.', 'Mamta Dalmiya', 'Founder & CEO of a professional networking platform'],
-  ['With his background in engineering and his passion for design, Saurabh understands and makes the work go smooth when working in cross functional teams.', 'Rohith Dhanala', 'CEO, Design Director'],
-  ['I really feel like Saurabh is part of our team.', 'Anusha Kannan', 'Project Manager'],
+  [
+    'Saurabh was the driving force behind our UX &amp; visual design in the team. … Working with Saurabh is always smooth and full of empathy. He consistently delivers outstanding work with attention to detail, on-time delivery, and within budget.',
+    'Dhruv Sharma',
+    'Digital Marketing Expert | 11+ Years of Experience Driving Growth for 80+ Global Clients',
+  ],
+  [
+    'He consistently impressed us with his ability to create visually stunning and intuitive user interfaces. … He worked well with others and was highly collaborative, which made him an invaluable member of our team.',
+    'Keshav Gattani',
+    '6yrs in Marketing Analytics | Ex Start-up Founder | Simon Alum',
+  ],
 ];
 const skills = [
   ['Tools I use', 'tools'], ['UX & research', 'chart'], ['Interaction & prototyping', 'health'],
