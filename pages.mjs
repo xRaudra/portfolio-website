@@ -47,7 +47,7 @@ function contact(homepage = false) {
 }
 
 function footer(large = false) {
-  const credit = 'Independent portfolio recreation';
+  const credit = '© 2026 Saurabh Pandey';
   if (!large) return `<footer class="small-footer">${credit}</footer>`;
   return `<footer class="large-footer"><p class="footer-credit">${credit}</p><p class="footer-wordmark" aria-hidden="true">${Array.from('Designerrr', (letter, index) => `<b${index >= 7 ? ' class="loose"' : ''}>${letter}</b>`).join('')}</p></footer>`;
 }
