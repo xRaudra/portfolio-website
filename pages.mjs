@@ -161,6 +161,10 @@ const certifications = [
   ['Ideation', 'Google UX Design · 2023'],
 ];
 const aboutMarks = {
+  'Sieva Networks Solutions Pvt. Ltd.': '/media/sketches/marks/sieva-networks.png',
+  'Mach1 Digital Pvt. Ltd.': '/media/sketches/marks/mach1-digital.png',
+  'Hav Strategy Pvt Ltd.': '/media/sketches/marks/hav-strategy.png',
+  'Neurologix Technology Pvt Ltd.': '/media/sketches/marks/neurologix.png',
   LinkedIn: '/media/certifications/linkedin.png',
   'Google UX Design': '/media/certifications/google.png',
   'Interaction Design Foundation': '/media/certifications/idf.jpg',
