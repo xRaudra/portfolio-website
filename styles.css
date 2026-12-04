@@ -993,6 +993,7 @@ body:has(.home-main) { background: #161616; }
 }
 
 .team-logo { width: 100%; max-width: 132px; height: 35px; object-fit: contain; filter: grayscale(1); opacity: .68; }
+.team-logo[src$="/pravo.png"] { scale: .85; }
 .wall-image { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
 .wall-item .wall-clip { position: relative; }
 .wall-item .wall-image { position: absolute; inset: 0; }
