@@ -89,10 +89,7 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 .bound { width: min(1296px, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
 .teams { text-align: center; padding: 136px var(--gutter) 0; min-height: 274px; }
 .teams p { font-size: 20px; font-weight: 550; }
-.teams-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 80px; align-items: center; margin-top: 55px; color: #626262; }
-.teams-row span { font-size: 22px; font-weight: 650; white-space: nowrap; }
-.teams-row span:nth-child(2) { font: 900 48px/1 Georgia,serif; color: transparent; background: repeating-linear-gradient(#555 0 2px,transparent 2px 4px); background-clip: text; }
-.teams-row span:nth-child(3) { font-size: 42px; line-height: 1; letter-spacing: -.08em; }
+.teams-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); place-items: center; gap: 28px 36px; max-width: 1000px; margin: 55px auto 0; }
 .selected { padding-top: var(--section); }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 56px; }
 .section-head .pill { padding-inline: 20px; }
@@ -348,7 +345,7 @@ footer a { text-decoration: underline; text-underline-offset: .15em; }
   .testimonials > div { grid-template-columns: 1fr; }
   .testimonials figure { min-height: 210px; }
   .teams { min-height: 362px; }
-  .teams-row { max-width: 590px; margin-inline: auto; gap: 24px 45px; }
+  .teams-row { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 590px; gap: 24px 32px; }
 }
 @media (max-width: 680px) {
   :root { --section: 120px; --gutter: 20px; }
@@ -364,10 +361,7 @@ footer a { text-decoration: underline; text-underline-offset: .15em; }
   .hero-controls [data-inspect] { height: 42px; padding: 0 12px; }
   .measure::before { left: -17px; width: 15px; height: 15px; font-size: 9px; }
   .teams { padding-top: 94px; min-height: 322px; }
-  .teams-row { margin-top: 40px; gap: 20px 32px; }
-  .teams-row span { font-size: 17px; }
-  .teams-row span:nth-child(2) { font-size: 34px; }
-  .teams-row span:nth-child(3) { font-size: 32px; }
+  .teams-row { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 40px; gap: 20px 16px; }
   .selected { padding-top: 132px; }
   .section-head, .skills-grid, .testimonials > div { margin-top: 0; margin-bottom: 0; }
   .section-head { margin-bottom: 44px; }
@@ -998,7 +992,7 @@ body:has(.home-main) { background: #161616; }
   .concept-intro:has(.concept-name.violet) { padding-top: 73px; }
 }
 
-.team-logo { max-width: 132px; height: 35px; object-fit: contain; filter: grayscale(1); opacity: .68; }
+.team-logo { width: 100%; max-width: 132px; height: 35px; object-fit: contain; filter: grayscale(1); opacity: .68; }
 .wall-image { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
 .wall-item .wall-clip { position: relative; }
 .wall-item .wall-image { position: absolute; inset: 0; }

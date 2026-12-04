@@ -10,6 +10,21 @@ function photo(src, alt = '', className = '') {
   return `<img class="${className}" src="${escapeAttribute(src)}" alt="${escapeAttribute(alt)}" loading="lazy" decoding="async">`;
 }
 
+const teamLogos = [
+  ['sieva-network', 'Sieva Networks'],
+  ['matrack-inc', 'Matrack Inc.'],
+  ['mach1-digital', 'Mach1 Digital'],
+  ['hav-strategy', 'Hav Strategy'],
+  ['neurologix-technology', 'Neurologix Technology'],
+  ['show-craft', 'Show Craft'],
+  ['amritpex-2023', 'AMRITPEX 2023'],
+  ['netaji', 'Netaji'],
+  ['anardana', 'Anardana'],
+  ['lisai-man', 'Li Sai Man'],
+  ['opaque-studio', 'Opaque Studio'],
+  ['pravo', 'Pravo'],
+];
+
 const external = ' target="_blank" rel="noopener noreferrer"';
 const github = 'https://github.com/xRaudra';
 const identity = '<a class="identity" href="/"><strong>Saurabh Pandey</strong><span>Sr. Product Designer</span></a>';
@@ -89,7 +104,7 @@ function home() {
     </aside>
     <input class="split-input" type="range" min="0" max="100" value="50" aria-label="Design file and live page comparison">
   </div><main class="home-main">
-    <section class="teams"><p>Teams I’ve designed for</p><div class="teams-row">${reference.logos.map(({src,alt}) => photo(src,alt,'team-logo')).join('')}</div></section>
+    <section class="teams"><p>Teams I’ve designed for</p><div class="teams-row">${teamLogos.map(([file, name]) => photo(`/media/sketches/marks/${file}.png`, name, 'team-logo')).join('')}</div></section>
     <section class="selected" id="work"><div class="section-head bound"><h2>Selected work.</h2><a class="pill primary" href="/work">See all →</a></div>
       <div class="wall" tabindex="0" aria-label="Scrollable work gallery"><div class="wall-track">${[0, 1].map(i => `<div class="wall-group" ${i ? 'aria-hidden="true"' : ''}>${wall.map((type,index) => `<figure class="wall-item ${type}"><div class="wall-clip">${reference.wall[index] ? photo(reference.wall[index].src, i ? '' : reference.wall[index].alt, 'wall-image') : artwork(type)}</div>${type === 'metrics' ? '<figcaption>Figures and names changed</figcaption>' : ''}</figure>`).join('')}</div>`).join('')}</div></div>
       <button class="motion pill" data-motion aria-pressed="false">Ⅱ <span>Pause motion</span></button>
