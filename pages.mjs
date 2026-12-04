@@ -46,7 +46,8 @@ function contact(homepage = false) {
   }
 
   return `<section class="contact contact-home">
-    <h2>Let’s have coffee.<br>Tell me what you’re working on and what you’d like to get into people’s hands.</h2>
+    <h2>Let’s have coffee.</h2>
+    <p class="contact-description">Tell me what you’re working on and what you’d like to get into people’s hands.</p>
     <div class="actions">
       <a class="pill primary" href="mailto:${contactEmail}">${contactEmail}</a>
       <a class="pill" href="${linkedIn}"${external}>LinkedIn <span aria-hidden="true">↗</span></a>
