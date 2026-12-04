@@ -177,7 +177,7 @@ const aboutMarks = {
   'Acharya Nagarjuna University': '/media/sketches/marks/anu.png',
 };
 
-const aboutEmail = 'sp.echobox@gmail.com';
+const aboutEmail = 'saurabh@spixelx.com';
 const aboutLinkedIn = 'https://www.linkedin.com/in/spenigma/';
 const aboutIcons = {
   resume: '<path d="M7 3h7l4 4v14H7z M14 3v5h4 M10 12h5 M10 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
