@@ -26,6 +26,7 @@ const teamLogos = [
 ];
 
 const external = ' target="_blank" rel="noopener noreferrer"';
+const contactEmail = 'saurabh@spixelx.com';
 const linkedIn = 'https://www.linkedin.com/in/spenigma/';
 const github = 'https://github.com/xRaudra';
 const identity = '<a class="identity" href="/"><strong>Saurabh Pandey</strong><span>Sr. Product Designer</span></a>';
@@ -40,11 +41,18 @@ function contacts() {
 }
 
 function contact(homepage = false) {
-  const heading = homepage ? 'Let’s have coffee.' : 'Have an idea you’d like to get into people’s hands? Let’s talk.';
-  const description = homepage
-    ? '<p class="contact-description">Tell me what you’re working on and what you’d like to get into people’s hands.</p>'
-    : '';
-  return `<section class="contact"><h2>${heading}</h2>${description}${contacts()}</section>`;
+  if (!homepage) {
+    return `<section class="contact"><h2>Have an idea you’d like to get into people’s hands? Let’s talk.</h2>${contacts()}</section>`;
+  }
+
+  return `<section class="contact contact-home">
+    <h2>Let’s have coffee.<br>Tell me what you’re working on and what you’d like to get into people’s hands.</h2>
+    <div class="actions">
+      <a class="pill primary" href="mailto:${contactEmail}">${contactEmail}</a>
+      <a class="pill" href="${linkedIn}"${external}>LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="pill" href="mailto:${contactEmail}?subject=Resume%20request" aria-label="Request resume by email">Resume ${socialIcon('resume')}</a>
+    </div>
+  </section>`;
 }
 
 function footer(large = false) {
@@ -201,7 +209,6 @@ const aboutMarks = {
   'Acharya Nagarjuna University': '/media/sketches/marks/anu.png',
 };
 
-const aboutEmail = 'saurabh@spixelx.com';
 const socialIcons = {
   resume: '<path d="M7 3h7l4 4v14H7z M14 3v5h4 M10 12h5 M10 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   email: '<path d="M3 6h18v12H3z M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
@@ -225,8 +232,8 @@ function about() {
     <p>Leverages customer insights, behavioural analytics, and data to simplify complex workflows. Skilled in building design systems, cross-functional collaboration, and using AI-assisted tools to accelerate ideation, prototyping, and frontend implementation.</p>
     <p>At Sieva Networks, I worked on multiple SaaS products, including fleet management, subscription management and data-rich analytics dashboards. I also contributed to shared design systems, mentored a designer, and collaborated closely with product and engineering teams to take experiences from discovery through implementation.</p>
     <div class="actions">
-      <a class="pill primary" href="mailto:${aboutEmail}?subject=Resume%20request" aria-label="Request resume by email">${socialIcon('resume')}Resume</a>
-      <a class="pill" href="mailto:${aboutEmail}">${socialIcon('email')}Email</a>
+      <a class="pill primary" href="mailto:${contactEmail}?subject=Resume%20request" aria-label="Request resume by email">${socialIcon('resume')}Resume</a>
+      <a class="pill" href="mailto:${contactEmail}">${socialIcon('email')}Email</a>
       <a class="pill circle" href="${linkedIn}" aria-label="LinkedIn"${external}>${socialIcon('linkedin')}</a>
       <a class="pill circle" href="${github}" aria-label="GitHub"${external}>${socialIcon('github')}</a>
     </div></div>
