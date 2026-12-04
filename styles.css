@@ -160,7 +160,7 @@ footer a { text-decoration: underline; text-underline-offset: .15em; }
 .about-intro + section { margin-top: 120px; }
 .about-page section h2 { margin-bottom: 32px; font-size: 32px; }
 .experience { display: grid; gap: 24px; }
-.experience article { display: flex; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid #0001; }
+.experience article { display: flex; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid #0001; }
 .experience .monogram { flex-basis: 40px; height: 40px; border-radius: 10px; }
 .experience article:last-child { border-bottom: 0; padding-bottom: 0; }
 .experience article > div { flex: 1; min-width: 0; }
