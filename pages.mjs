@@ -88,7 +88,7 @@ function skillScene(type) {
 }
 
 function home() {
-  const hero = `<div class="hero-content"><h1 data-measure="H1"><span>Designed.</span><span>Built.</span></h1><p data-measure="BODY">I’m Saurabh. I build what I design, so nothing gets lost between the design file and the live page.</p><div class="actions"><a class="pill primary" href="#work" data-measure="BUTTON 01">See the work</a><a class="pill" href="/about" data-measure="BUTTON 02">About <span aria-hidden="true">→</span></a></div></div>`;
+  const hero = `<div class="hero-content"><h1 data-measure="H1"><span>Craft.</span><span>Innovate.</span></h1><p data-measure="BODY">I shape product experiences through design and AI-assisted development.<br>I take ideas from concept to working products.</p><div class="actions"><a class="pill primary" href="#work" data-measure="BUTTON 01">See the work</a><a class="pill" href="/about" data-measure="BUTTON 02">About <span aria-hidden="true">→</span></a></div></div>`;
   return `<div class="hero" data-hero>
     ${header('')}${hero}
     <div class="design-overlay" aria-hidden="true"><div class="design-grid"></div><div class="ruler ruler-x"></div><div class="ruler ruler-y"></div><div class="measurements"></div><div class="inspect-guides"></div><span class="dimensions"></span></div>
