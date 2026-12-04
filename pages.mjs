@@ -161,6 +161,7 @@ const certifications = [
   ['Ideation', 'Google UX Design · 2023'],
 ];
 const aboutMarks = {
+  Freelance: '/media/icon.png?v=sp',
   'Sieva Networks Solutions Pvt. Ltd.': '/media/sketches/marks/sieva-networks.png',
   'Mach1 Digital Pvt. Ltd.': '/media/sketches/marks/mach1-digital.png',
   'Hav Strategy Pvt Ltd.': '/media/sketches/marks/hav-strategy.png',
@@ -206,7 +207,7 @@ function about() {
       <a class="pill circle" href="${aboutLinkedIn}" aria-label="LinkedIn"${external}>${aboutIcon('linkedin')}</a>
       <a class="pill circle" href="${github}" aria-label="GitHub"${external}>${aboutIcon('github')}</a>
     </div></div>
-    <section><h2>Experience</h2><div class="experience">${experience.map(([symbol, company, ...roles]) => `<article>${aboutMarks[company] ? photo(aboutMarks[company],'','about-mark') : `<b class="monogram${company === 'Freelance' ? ' freelance-mark' : ''}" aria-hidden="true">${symbol}</b>`}<div><h3>${company}</h3>${roles.map(([role,date]) => `<p><span>${role}</span><span class="experience-date">${date}</span></p>`).join('')}</div></article>`).join('')}</div></section>
+    <section><h2>Experience</h2><div class="experience">${experience.map(([symbol, company, ...roles]) => `<article>${aboutMarks[company] ? photo(aboutMarks[company],'','about-mark') : `<b class="monogram" aria-hidden="true">${symbol}</b>`}<div><h3>${company}</h3>${roles.map(([role,date]) => `<p><span>${role}</span><span class="experience-date">${date}</span></p>`).join('')}</div></article>`).join('')}</div></section>
     ${pairs('Education',education)}${pairs('Certifications',certifications)}
     <section><h2>Skills &amp; tools</h2>
     <div class="about-skills">
