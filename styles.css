@@ -1032,6 +1032,18 @@ body:has(.home-main) { background: #161616; }
 }
 .about-record { display: flex; align-items: flex-start; gap: 16px; }
 .about-mark { width: 40px; height: 40px; flex: 0 0 40px; padding: 5px; object-fit: contain; background: #fff; border-radius: 11px; }
+.about-mark[src^="/media/certifications/"] {
+  align-self: center;
+  width: 48px;
+  height: 48px;
+  flex-basis: 48px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.about-mark[src="/media/certifications/idf.jpg"] {
+  clip-path: circle(46.5% at 50% 51%);
+}
 .about-mark[src="/media/sketches/marks/ddug.jpeg"] {
   align-self: center;
   width: 48px;
