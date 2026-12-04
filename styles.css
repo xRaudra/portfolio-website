@@ -863,7 +863,7 @@ body { isolation: isolate; }
 .hero.split-dragging .hero-controls { transition: none; }
 .large-footer { --dock-gutter: clamp(20px, 4vw, 56px); --dock-width: calc(min(100vw, 1408px) - 2 * var(--dock-gutter)); padding: 0; }
 .footer-credit, .footer-wordmark { max-width: 1408px; margin-inline: auto; padding-inline: var(--dock-gutter); }
-.footer-credit { padding-top: 56px; color: #ffffff80; line-height: 20px; }
+.footer-credit { text-align: center; padding-top: 56px; color: #ffffff80; line-height: 20px; }
 .footer-wordmark {
   height: .62em;
   margin-top: 72px;
