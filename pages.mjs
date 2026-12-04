@@ -41,8 +41,8 @@ function contacts() {
 
 function contact(homepage = false) {
   const text = homepage
-    ? 'If you are thinking about hiring<br class="contact-break"> me or would like to discuss<br class="contact-break"> a project, get in touch.'
-    : 'If you are thinking about hiring me or would like to discuss a project, get in touch.';
+    ? 'Have an idea you’d like to get<br class="contact-break"> into people’s hands?<br class="contact-break"> Let’s talk.'
+    : 'Have an idea you’d like to get into people’s hands? Let’s talk.';
   return `<section class="contact"><h2>${text}</h2>${contacts()}</section>`;
 }
 
