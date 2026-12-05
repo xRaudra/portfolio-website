@@ -868,7 +868,7 @@ body { isolation: isolate; }
   height: .62em;
   margin-top: 72px;
   clip-path: inset(-100vh -100vw 0);
-  color: #222223;
+  color: #444445;
   font-weight: 700;
   font-size: calc(var(--dock-width) / 4.533);
   letter-spacing: -.045em;
