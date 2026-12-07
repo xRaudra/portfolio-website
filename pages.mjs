@@ -78,7 +78,7 @@ const skills = [
   ['Tools I use', 'tools'], ['UX & research', 'chart'], ['Interaction & prototyping', 'health'],
   ['AI & conversation', 'chat'], ['Design systems', 'design'], ['Code', 'appointment'],
 ];
-const wall = ['phones','health','metrics','shop','service','portal','health','chat','service','phones','jira'];
+const wall = reference.wall;
 
 const toolLogos = [
   ['Figma','figma-color'], ['Claude','claude'], ['Cursor','cursor'],
@@ -124,7 +124,7 @@ function home() {
   </div><main class="home-main">
     <section class="teams"><p>Teams I’ve designed for</p><div class="teams-row">${teamLogos.map(([file, name]) => photo(`/media/sketches/marks/${file}.png`, name, 'team-logo')).join('')}</div></section>
     <section class="selected" id="work"><div class="section-head bound"><h2>Selected work.</h2><a class="pill primary" href="/work">See all →</a></div>
-      <div class="wall" tabindex="0" aria-label="Scrollable work gallery"><div class="wall-track">${[0, 1].map(i => `<div class="wall-group" ${i ? 'aria-hidden="true"' : ''}>${wall.map((type,index) => `<figure class="wall-item ${type}"><div class="wall-clip">${reference.wall[index] ? photo(reference.wall[index].src, i ? '' : reference.wall[index].alt, 'wall-image') : artwork(type)}</div>${type === 'metrics' ? '<figcaption>Figures and names changed</figcaption>' : ''}</figure>`).join('')}</div>`).join('')}</div></div>
+      <div class="wall" tabindex="0" aria-label="Scrollable work gallery"><div class="wall-track">${[0, 1].map(i => `<div class="wall-group" ${i ? 'aria-hidden="true"' : ''}>${wall.map(item => `<figure class="wall-item portfolio-upload"><div class="wall-clip">${photo(item.src, i ? '' : item.alt, 'wall-image')}</div></figure>`).join('')}</div>`).join('')}</div></div>
       <button class="motion pill" data-motion aria-pressed="false">Ⅱ <span>Pause motion</span></button>
     </section>
     <section class="skills bound"><h2>Skills and tools.</h2><div class="skills-grid">${skills.map(([title,type]) => `<article class="skill" data-skill="${type}"><h3>${title}</h3><div class="skill-art">${skillScene(type)}</div></article>`).join('')}</div></section>

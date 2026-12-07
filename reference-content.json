@@ -335,48 +335,564 @@
   },
   "wall": [
     {
-      "src": "/media/sketches/work/hss-app/film-home-shipped.webp",
-      "alt": "The booking app's home: an order on its way, with its tracking steps."
+      "src": "/media/sketches/work/wall/Conrol%20case%201.jpg",
+      "alt": "Conrol case 1"
     },
     {
-      "src": "/media/sketches/work/wall/amn-home.webp",
-      "alt": "AMN Passport: home for a new user, with a profile to complete."
+      "src": "/media/sketches/work/wall/Control%20case%202.jpg",
+      "alt": "Control case 2"
     },
     {
-      "src": "/media/sketches/work/wall/adani-leadership.webp",
-      "alt": "A cement maker's leadership dashboard: nine measures as colored tiles, and alarms."
+      "src": "/media/sketches/work/wall/Control%20Case%204.jpg",
+      "alt": "Control Case 4"
     },
     {
-      "src": "/media/sketches/work/hss-app/film-product.webp",
-      "alt": "The booking app: a product page."
+      "src": "/media/sketches/work/wall/Control%20Case%205.jpg",
+      "alt": "Control Case 5"
     },
     {
-      "src": "/media/sketches/work/wall/neuron7-case.webp",
-      "alt": "Neuron7: a service case, with what the technician is seeing and the similar and next likely observations."
+      "src": "/media/sketches/work/wall/Control%20Case%206.jpg",
+      "alt": "Control Case 6"
     },
     {
-      "src": "/media/sketches/work/wall/microsoft-home.webp",
-      "alt": "Microsoft's Surface Knowledge Portal: the home page, with its search, three ways in and the news."
+      "src": "/media/sketches/work/wall/Control%20Case%207.jpg",
+      "alt": "Control Case 7"
     },
     {
-      "src": "/media/sketches/work/wall/amn-signup.webp",
-      "alt": "AMN Passport: the sign-up screen."
+      "src": "/media/sketches/work/wall/Damcraft.jpg",
+      "alt": "Damcraft"
     },
     {
-      "src": "/media/sketches/work/ai-booking-assistant-v2.webp",
-      "alt": "The AI booking assistant answering a customer."
+      "src": "/media/sketches/work/wall/Geofit%201.jpg",
+      "alt": "Geofit 1"
     },
     {
-      "src": "/media/sketches/work/wall/neuron7-observations.webp",
-      "alt": "Neuron7: adding observations to a service case, with what to do and the next steps."
+      "src": "/media/sketches/work/wall/Geofit%203.jpg",
+      "alt": "Geofit 3"
     },
     {
-      "src": "/media/sketches/work/hss-app/film-order.webp",
-      "alt": "The booking app: an order, shipped, with its tracking number."
+      "src": "/media/sketches/work/wall/Geofit%204.jpg",
+      "alt": "Geofit 4"
     },
     {
-      "src": "/media/sketches/work/wall/stripes-enrich.webp",
-      "alt": "3 Stripes: an AI extension inside Jira asking three questions before it enriches an epic."
+      "src": "/media/sketches/work/wall/Geofit%205.png",
+      "alt": "Geofit 5"
+    },
+    {
+      "src": "/media/sketches/work/wall/Geofit%206.jpg",
+      "alt": "Geofit 6"
+    },
+    {
+      "src": "/media/sketches/work/wall/Geofit%207.jpg",
+      "alt": "Geofit 7"
+    },
+    {
+      "src": "/media/sketches/work/wall/Havstragey%2021.jpg",
+      "alt": "Havstragey 21"
+    },
+    {
+      "src": "/media/sketches/work/wall/Havstrategy%201.png",
+      "alt": "Havstrategy 1"
+    },
+    {
+      "src": "/media/sketches/work/wall/Havstrategy%202.jpg",
+      "alt": "Havstrategy 2"
+    },
+    {
+      "src": "/media/sketches/work/wall/Havstrategy%203.jpg",
+      "alt": "Havstrategy 3"
+    },
+    {
+      "src": "/media/sketches/work/wall/Havstrategy%205.jpg",
+      "alt": "Havstrategy 5"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%201.jpg",
+      "alt": "Mach 1"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%202.jpg",
+      "alt": "Mach 2"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%204.jpg",
+      "alt": "Mach 4"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%205.jpg",
+      "alt": "Mach 5"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%206.jpg",
+      "alt": "Mach 6"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%207.jpg",
+      "alt": "Mach 7"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%208.jpg",
+      "alt": "Mach 8"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%209.jpg",
+      "alt": "Mach 9"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2010.jpg",
+      "alt": "Mach 10"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2011.jpg",
+      "alt": "Mach 11"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2012.jpg",
+      "alt": "Mach 12"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2014.jpg",
+      "alt": "Mach 14"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2015.jpg",
+      "alt": "Mach 15"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2016.jpg",
+      "alt": "Mach 16"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2017.jpg",
+      "alt": "Mach 17"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2018.jpg",
+      "alt": "Mach 18"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2019.jpg",
+      "alt": "Mach 19"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2020.jpg",
+      "alt": "Mach 20"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2021.jpg",
+      "alt": "Mach 21"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2022.png",
+      "alt": "Mach 22"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2024.jpg",
+      "alt": "Mach 24"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2025.jpg",
+      "alt": "Mach 25"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2026.jpg",
+      "alt": "Mach 26"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2027.jpg",
+      "alt": "Mach 27"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2028.jpg",
+      "alt": "Mach 28"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2029.jpg",
+      "alt": "Mach 29"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2030.jpg",
+      "alt": "Mach 30"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2032.jpg",
+      "alt": "Mach 32"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2037.jpg",
+      "alt": "Mach 37"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach%2040.jpg",
+      "alt": "Mach 40"
+    },
+    {
+      "src": "/media/sketches/work/wall/Mach39.jpg",
+      "alt": "Mach39"
+    },
+    {
+      "src": "/media/sketches/work/wall/Med%20Global%2023.jpg",
+      "alt": "Med Global 23"
+    },
+    {
+      "src": "/media/sketches/work/wall/MedGlobal%201.jpg",
+      "alt": "MedGlobal 1"
+    },
+    {
+      "src": "/media/sketches/work/wall/MedGlobal%202.jpg",
+      "alt": "MedGlobal 2"
+    },
+    {
+      "src": "/media/sketches/work/wall/MedGlobal%205.jpg",
+      "alt": "MedGlobal 5"
+    },
+    {
+      "src": "/media/sketches/work/wall/MedGlobal%207.jpg",
+      "alt": "MedGlobal 7"
+    },
+    {
+      "src": "/media/sketches/work/wall/Opaque%20Studio%201.jpg",
+      "alt": "Opaque Studio 1"
+    },
+    {
+      "src": "/media/sketches/work/wall/Opaque%20Studio%202.jpg",
+      "alt": "Opaque Studio 2"
+    },
+    {
+      "src": "/media/sketches/work/wall/Opaque%20Studio%203.jpg",
+      "alt": "Opaque Studio 3"
+    },
+    {
+      "src": "/media/sketches/work/wall/Opaque%20Studio%204.jpg",
+      "alt": "Opaque Studio 4"
+    },
+    {
+      "src": "/media/sketches/work/wall/Opaque%20Studio%205.jpg",
+      "alt": "Opaque Studio 5"
+    },
+    {
+      "src": "/media/sketches/work/wall/Opaque%20Studio%206.jpg",
+      "alt": "Opaque Studio 6"
+    },
+    {
+      "src": "/media/sketches/work/wall/Opaque%20Studio%207.jpg",
+      "alt": "Opaque Studio 7"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%201.jpg",
+      "alt": "Sieva 1"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%202.jpg",
+      "alt": "Sieva 2"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%203.jpg",
+      "alt": "Sieva 3"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%204.png",
+      "alt": "Sieva 4"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%205.jpg",
+      "alt": "Sieva 5"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%206.jpg",
+      "alt": "Sieva 6"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%207.jpg",
+      "alt": "Sieva 7"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%208.jpg",
+      "alt": "Sieva 8"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%209.jpg",
+      "alt": "Sieva 9"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2010.jpg",
+      "alt": "Sieva 10"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2011.jpg",
+      "alt": "Sieva 11"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2012.jpg",
+      "alt": "Sieva 12"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2013.jpg",
+      "alt": "Sieva 13"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2014.jpg",
+      "alt": "Sieva 14"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2018.jpg",
+      "alt": "Sieva 18"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2020.jpg",
+      "alt": "Sieva 20"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2023.jpg",
+      "alt": "Sieva 23"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2024.jpg",
+      "alt": "Sieva 24"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2025.jpg",
+      "alt": "Sieva 25"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2026.jpg",
+      "alt": "Sieva 26"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2030.png",
+      "alt": "Sieva 30"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2032.jpg",
+      "alt": "Sieva 32"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2033.jpg",
+      "alt": "Sieva 33"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2037.png",
+      "alt": "Sieva 37"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2038.jpg",
+      "alt": "Sieva 38"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2039.jpg",
+      "alt": "Sieva 39"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2040.jpg",
+      "alt": "Sieva 40"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2041.jpg",
+      "alt": "Sieva 41"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2042.png",
+      "alt": "Sieva 42"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2043.jpg",
+      "alt": "Sieva 43"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2044.jpg",
+      "alt": "Sieva 44"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2045.jpg",
+      "alt": "Sieva 45"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2046.png",
+      "alt": "Sieva 46"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2047.png",
+      "alt": "Sieva 47"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2048.png",
+      "alt": "Sieva 48"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2049.png",
+      "alt": "Sieva 49"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2051.jpg",
+      "alt": "Sieva 51"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2053.jpg",
+      "alt": "Sieva 53"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2054.jpg",
+      "alt": "Sieva 54"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2055.jpg",
+      "alt": "Sieva 55"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2056.jpg",
+      "alt": "Sieva 56"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2057.jpg",
+      "alt": "Sieva 57"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2058.jpg",
+      "alt": "Sieva 58"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2060.jpg",
+      "alt": "Sieva 60"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2061.jpg",
+      "alt": "Sieva 61"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2062.png",
+      "alt": "Sieva 62"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2063.jpg",
+      "alt": "Sieva 63"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2064.jpg",
+      "alt": "Sieva 64"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2067.jpg",
+      "alt": "Sieva 67"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2068.jpg",
+      "alt": "Sieva 68"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2069.jpg",
+      "alt": "Sieva 69"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2070.png",
+      "alt": "Sieva 70"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2071.jpg",
+      "alt": "Sieva 71"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2072.jpg",
+      "alt": "Sieva 72"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2073.jpg",
+      "alt": "Sieva 73"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2074.jpg",
+      "alt": "Sieva 74"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2075.jpg",
+      "alt": "Sieva 75"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2076.jpg",
+      "alt": "Sieva 76"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2078.jpg",
+      "alt": "Sieva 78"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2079.jpg",
+      "alt": "Sieva 79"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2080.jpg",
+      "alt": "Sieva 80"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2081.jpg",
+      "alt": "Sieva 81"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2082.png",
+      "alt": "Sieva 82"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2083.jpg",
+      "alt": "Sieva 83"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2084.jpg",
+      "alt": "Sieva 84"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2085.jpg",
+      "alt": "Sieva 85"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2086.jpg",
+      "alt": "Sieva 86"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2087.jpg",
+      "alt": "Sieva 87"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2088.jpg",
+      "alt": "Sieva 88"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2089.jpg",
+      "alt": "Sieva 89"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2090.jpg",
+      "alt": "Sieva 90"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2091.jpg",
+      "alt": "Sieva 91"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2092.png",
+      "alt": "Sieva 92"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2093.png",
+      "alt": "Sieva 93"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2094.jpg",
+      "alt": "Sieva 94"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2095.jpg",
+      "alt": "Sieva 95"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2096.jpg",
+      "alt": "Sieva 96"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2098.png",
+      "alt": "Sieva 98"
+    },
+    {
+      "src": "/media/sketches/work/wall/Sieva%2099.png",
+      "alt": "Sieva 99"
     }
   ],
   "logos": [

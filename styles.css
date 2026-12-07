@@ -1114,3 +1114,7 @@ body:has(.home-main) { background: #161616; }
 .job-card-photos { display: grid; grid-template-columns: repeat(2,1fr); }
 .design-portrait { width: 30px; height: 30px; object-fit: cover; border-radius: 50%; }
 [data-study=hss-app] .phone.green { background-image: linear-gradient(#062924eb,#115648eb),url('/media/sketches/work/hss-app/lattice.webp'); }
+
+/* Selected Work uploads: show the full artwork without cropping. */
+.wall-item.portfolio-upload { width: clamp(280px, 55vw, 778px); }
+.wall-item.portfolio-upload .wall-image { object-fit: contain; }
