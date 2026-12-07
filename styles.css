@@ -1116,5 +1116,6 @@ body:has(.home-main) { background: #161616; }
 [data-study=hss-app] .phone.green { background-image: linear-gradient(#062924eb,#115648eb),url('/media/sketches/work/hss-app/lattice.webp'); }
 
 /* Selected Work uploads: show the full artwork without cropping. */
-.wall-item.portfolio-upload { width: clamp(280px, 55vw, 778px); }
-.wall-item.portfolio-upload .wall-image { object-fit: contain; }
+.wall-item.portfolio-upload { width: max-content; }
+.wall-item.portfolio-upload .wall-clip { display: block; width: max-content; height: 512px; background: transparent; }
+.wall-item.portfolio-upload .wall-image { position: static; inset: auto; width: auto; height: 100%; max-width: none; object-fit: contain; }
