@@ -1253,3 +1253,41 @@ body:has(.home-main) { background: #161616; }
 .skill.scene-visible .medical-scene-tokens { animation: medical-showcase 12s linear -4s infinite; }
 @keyframes medical-showcase { 0%,29% { opacity: 1; visibility: visible; transform: translateY(0); } 32% { opacity: 0; visibility: hidden; transform: translateY(-6px); } 96% { opacity: 0; visibility: hidden; transform: translateY(6px); } 100% { opacity: 1; visibility: visible; transform: translateY(0); } }
 @media(prefers-reduced-motion:reduce) { .skill.scene-visible .medical-scene { animation: none !important; } }
+
+/* Design system: preserve reference component proportions at every tile width. */
+.skill[data-skill="design"] .skill-art { bottom: 12px; }
+.skill[data-skill="design"]:hover .skill-art { transform: none; }
+.medical-system { min-width: 0; min-height: 0; container-type: size; }
+.medical-scene { width: min(100%, 322px); min-width: 0; max-height: 100%; gap: 8px; box-sizing: border-box; }
+.medical-hospital, .medical-banner, .medical-signup, .medical-scene-tokens { box-sizing: border-box; width: 100%; min-width: 0; }
+.medical-scene-cards { gap: 9px; }
+.medical-hospital { padding: 11px; border-radius: 14px; }
+.medical-hospital-top > div { min-width: 0; }
+.medical-hospital-top strong { font-size: clamp(10px, 4.3cqw, 14px); line-height: 1.2; }
+.medical-hospital-top small { font-size: clamp(8px, 3.2cqw, 11px); }
+.medical-tags { flex-wrap: wrap; justify-content: flex-start; gap: 4px; }
+.medical-tags span { white-space: nowrap; }
+.medical-meta { align-items: center; flex-wrap: wrap; }
+.medical-banner { position: relative; padding: 0; display: block; overflow: hidden; border-radius: 14px; }
+.medical-banner-main { position: relative; display: flex; min-height: 0; aspect-ratio: 358 / 168; overflow: hidden; }
+.medical-banner-copy { position: relative; z-index: 1; display: grid; align-content: center; gap: 5px; width: 63%; padding: 9px 0 8px 10px; }
+.medical-banner-copy strong { font-size: clamp(10px,4.2cqw,14px); line-height: 1.25; max-width: none; }
+.medical-banner-copy small, .medical-banner-copy span { font-size: clamp(7px, 2.9cqw, 10px); line-height: 1.35; color: #727980; }
+.medical-doctor { position: absolute; right: 0; bottom: 0; width: 46%; height: 96%; object-fit: contain; object-position: right bottom; }
+.medical-banner-action { border-radius: 0; padding: 9px 5px; background: #ffffff80; font-size: clamp(9px, 3.6cqw,12px); line-height: 1.3; }
+.medical-scene-form { width: min(100%, 210px, calc((100cqh - 20px) * .462)); }
+.medical-signup { aspect-ratio: 390 / 844; padding: 6%; gap: 3px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.medical-signup > strong { font-size: clamp(9px, 3.9cqw,14px); }
+.medical-signup p, .medical-signup small { font-size: clamp(6px, 2.4cqw,8px); margin-bottom: 2px; line-height: 1.25; }
+.medical-signup div > span { padding: 4px 5px; line-height: 1.25; font-size: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.medical-signup > b { padding: 6px; font-size: 9px; }
+.medical-scene-tokens { width: min(100%, 290px); padding: 16px; gap: 13px; }
+.medical-button-demo { width: 100%; box-sizing: border-box; aspect-ratio: 326 / 52; padding: 0 8px; display: grid; place-items: center; line-height: 1.2; }
+@container (max-height: 285px) {
+  .medical-hospital { padding: 8px; }
+  .medical-hospital-icon { width: 24px; height: 24px; }
+  .medical-tags,.medical-meta { margin-top: 5px; }
+  .medical-banner-main { aspect-ratio: auto; min-height: 106px; }
+  .medical-banner-copy { gap: 3px; }
+  .medical-banner-action { padding: 6px; }
+}
