@@ -1119,3 +1119,45 @@ body:has(.home-main) { background: #161616; }
 .wall-item.portfolio-upload { width: max-content; }
 .wall-item.portfolio-upload .wall-clip { display: block; width: max-content; height: 512px; background: transparent; }
 .wall-item.portfolio-upload .wall-image { position: static; inset: auto; width: auto; height: 100%; max-width: none; object-fit: contain; }
+
+/* Fuel-level animation — homepage Code card only */
+@property --fuel-one { syntax: '<integer>'; inherits: true; initial-value: 12; }
+@property --fuel-two { syntax: '<integer>'; inherits: true; initial-value: 10; }
+@property --fuel-color-one { syntax: '<color>'; inherits: true; initial-value: #e52d32; }
+@property --fuel-color-two { syntax: '<color>'; inherits: true; initial-value: #e52d32; }
+.skill[data-skill="appointment"] .fuel-demo { width: min(100%, 238px); height: min(100%, 320px); align-self: start; overflow: hidden; border-radius: 15px 15px 0 0; background: #fff; color: #30343b; box-shadow: 0 8px 22px #16294b1a; font: 10px/1.3 Arial,sans-serif; text-align: left; --fuel-one: 12; --fuel-two: 10; --fuel-color-one: #e52d32; --fuel-color-two: #e52d32; }
+.fuel-header { color: #fff; background: #0d6dcc; padding: 6px 12px 8px; }
+.fuel-status { display: flex; justify-content: space-between; font-size: 9px; }
+.fuel-nav { display: flex; align-items: center; justify-content: center; position: relative; height: 26px; font-size: 11px; }
+.fuel-menu { position: absolute; left: 0; border-radius: 50%; background: #fff; color: #0d6dcc; width: 20px; height: 20px; display: grid; place-items: center; font-size: 12px; }
+.fuel-body { margin-top: -3px; background: #fff; border-radius: 12px 12px 0 0; padding: 0 12px 9px; }
+.fuel-update { margin: 0 -12px; background: #f2f3f5; border-radius: 12px 12px 0 0; padding: 8px 12px; display: flex; justify-content: space-between; color: #9299a3; font-size: 8px; }
+.fuel-update b { color: #126ac7; font-weight: 500; }
+.fuel-tanks { display: flex; justify-content: space-evenly; gap: 14px; padding: 12px 0 10px; }
+.fuel-tank-unit { display: grid; justify-items: center; gap: 4px; font-size: 10px; }
+.fuel-tank { position: relative; width: 43px; height: clamp(65px, 10vh, 98px); border: 1px solid #d2d6db; border-radius: 25px; background: #fff; overflow: hidden; isolation: isolate; --level: var(--fuel-one); --liquid: var(--fuel-color-one); }
+.fuel-tank-2 { --level: var(--fuel-two); --liquid: var(--fuel-color-two); }
+.fuel-liquid { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--level) * 1%); background: var(--liquid); }
+.fuel-liquid::before, .fuel-liquid::after { content: ""; position: absolute; top: -3px; left: -20%; width: 140%; height: 9px; border-radius: 45%; background: var(--liquid); transform: rotate(-7deg); }
+.fuel-liquid::after { opacity: .6; filter: brightness(1.18); transform: rotate(8deg); }
+.fuel-percent { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; font-size: 9px; color: #222; text-shadow: 0 0 4px #fff, 0 0 4px #fff; counter-reset: fuel var(--level); }
+.fuel-percent::after { content: counter(fuel) "%"; }
+.fuel-def { display: flex; align-items: center; justify-content: space-between; background: #f7f8fa; border-radius: 5px; padding: 6px; }
+.fuel-def div, .fuel-stats div { display: grid; gap: 2px; }
+.fuel-def small { color: #e04c4c; font-size: 8px; }
+.fuel-def strong { font-size: 11px; }
+.fuel-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 6px 0; }
+.fuel-stats div { background: #f7f8fa; border-radius: 4px; padding: 5px; }
+.fuel-stats small, .fuel-stats span { font-size: 7px; color: #858b93; }
+.fuel-total { counter-reset: total calc(var(--fuel-one) + var(--fuel-two)); }
+.fuel-total::after { content: counter(total) "%"; }
+.fuel-warning { background: #fdf2f1; border: 1px solid #f4e4e2; color: #d84b4b; padding: 5px; font-size: 8px; border-radius: 4px; }
+.skill.scene-visible .fuel-demo { animation: portfolio-fuel-fill 8s linear infinite; }
+@keyframes portfolio-fuel-fill {
+  0%, 8% { --fuel-one: 12; --fuel-two: 10; --fuel-color-one: #e52d32; --fuel-color-two: #e52d32; }
+  33% { --fuel-one: 45; --fuel-two: 35; --fuel-color-one: #efbe28; --fuel-color-two: #efbe28; }
+  72%, 88% { --fuel-one: 100; --fuel-two: 100; --fuel-color-one: #2db66b; --fuel-color-two: #2db66b; }
+  100% { --fuel-one: 12; --fuel-two: 10; --fuel-color-one: #e52d32; --fuel-color-two: #e52d32; }
+}
+@media (max-width: 600px) { .skill[data-skill="appointment"] .fuel-demo { height: min(100%, 278px); } .fuel-tanks { padding: 8px 0 6px; } .fuel-tank { height: 76px; } }
+@media (prefers-reduced-motion: reduce) { .skill.scene-visible .fuel-demo { animation: none !important; --fuel-one: 75; --fuel-two: 50; --fuel-color-one: #2db66b; --fuel-color-two: #efbe28; } }
