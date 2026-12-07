@@ -1183,3 +1183,30 @@ body:has(.home-main) { background: #161616; }
   .fuel-stats { margin: 8px 0; }
   .fuel-stats div, .fuel-def { padding: 6px; }
 }
+
+/* Travelling sine waves and animated code overlay — Code skill card. */
+.fuel-composition { position: relative; width: 100%; height: 100%; display: grid; align-items: start; justify-items: start; }
+.skill[data-skill="appointment"] .fuel-demo { width: min(78%, 228px); align-self: start; margin-top: 4px; }
+.fuel-liquid { background: var(--liquid); bottom: 0; height: calc(var(--level) * 1%); overflow: visible; }
+.fuel-liquid::before, .fuel-liquid::after { content: none; }
+.fuel-wave { position: absolute; width: 400%; height: 16px; left: 0; top: -14px; display: block; overflow: visible; fill: var(--liquid); }
+.fuel-wave-back { opacity: .55; filter: brightness(1.2); }
+.fuel-wave-front { top: -12px; }
+.skill.scene-visible .fuel-wave-front { animation: fuel-travel-front 1.35s linear infinite; }
+.skill.scene-visible .fuel-wave-back { animation: fuel-travel-back 2.05s linear infinite; }
+@keyframes fuel-travel-front { from { transform: translateX(0); } to { transform: translateX(-25%); } }
+@keyframes fuel-travel-back { from { transform: translateX(-25%); } to { transform: translateX(0); } }
+.fuel-editor { position: absolute; z-index: 4; right: 0; bottom: 12px; width: min(62%, 188px); padding: 12px 10px; border-radius: 9px; background: #222426; color: #c4cee6; box-shadow: 0 10px 24px #0003; font: clamp(8px, .85vw, 11px)/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; overflow: hidden; text-align: left; }
+.fuel-editor-title { color: #a7b7dc; margin-bottom: 9px; }
+.fuel-editor-lines { position: relative; }
+.fuel-editor-line { white-space: pre; min-height: 1.55em; width: 100%; overflow: hidden; }
+.fuel-editor-line i { font-style: normal; color: #b8a3e9; }
+.fuel-editor-line b { font-weight: normal; color: #efc978; }
+.fuel-editor-line em { font-style: normal; color: #9ad1ac; }
+.fuel-editor-cursor { color: #dbe4f6; }
+.skill.scene-visible .fuel-editor-line { animation: fuel-code-reveal 8s linear infinite; animation-delay: calc(var(--line) * .16s); }
+.skill.scene-visible .fuel-editor-cursor { animation: fuel-code-cursor .8s steps(1) infinite; }
+@keyframes fuel-code-reveal { 0%, 5% { clip-path: inset(0 100% 0 0); } 15%, 86% { clip-path: inset(0 0 0 0); } 95%, 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes fuel-code-cursor { 50% { opacity: 0; } }
+@media(max-width:600px) { .fuel-editor { bottom: 8px; padding: 9px; font-size: 8px; } .skill[data-skill="appointment"] .fuel-demo { width: min(78%,210px); } }
+@media(prefers-reduced-motion:reduce) { .skill.scene-visible .fuel-wave, .skill.scene-visible .fuel-editor-line, .skill.scene-visible .fuel-editor-cursor { animation: none !important; } }
