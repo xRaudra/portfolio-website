@@ -1,7 +1,160 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+function collectHeroSnow(hero) {
+  const canvas = hero.querySelector('.hero-snow-settled');
+  const layer = hero.querySelector('.hero-snow-live');
+  const heading = hero.querySelector('.hero-content h1');
+  const context = canvas.getContext('2d');
+  const mask = document.createElement('canvas');
+  const ink = mask.getContext('2d', { willReadFrequently: true });
+  if (!context || !ink) return;
+
+  const flakes = [...layer.children].map(element => ({
+    element,
+    left: parseFloat(element.style.getPropertyValue('--snow-left')) / 100,
+    drift: parseFloat(element.style.getPropertyValue('--snow-drift')),
+    size: parseFloat(element.style.getPropertyValue('--snow-size')),
+  }));
+  let width, height, ground, ledges, caps;
+  let visible = false;
+  let timer;
+
+  function measureSnow() {
+    width = hero.clientWidth;
+    height = hero.clientHeight;
+    if (!width || !height || reducedMotion.matches) return;
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    ground = new Float32Array(Math.ceil(width / 4) + 1);
+    caps = [];
+    const origin = hero.getBoundingClientRect();
+
+    // Rasterize each line at CSS-pixel resolution to find the top edge of its letterforms.
+    ledges = [...heading.children].map(line => {
+      const box = line.getBoundingClientRect();
+      mask.width = Math.ceil(box.width);
+      mask.height = Math.ceil(box.height);
+      const font = getComputedStyle(line);
+      ink.font = [font.fontStyle, font.fontWeight, font.fontSize, font.fontFamily].join(' ');
+      ink.letterSpacing = font.letterSpacing;
+      const metrics = ink.measureText(line.textContent);
+      const baseline = (box.height + metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2;
+      ink.fillText(line.textContent, 0, baseline);
+      const pixels = ink.getImageData(0, 0, mask.width, mask.height).data;
+      const surface = new Int16Array(mask.width).fill(-1);
+      for (let y = 0; y < mask.height; y++) {
+        for (let x = 0; x < mask.width; x++) {
+          if (surface[x] < 0 && pixels[(y * mask.width + x) * 4 + 3] > 130) surface[x] = y;
+        }
+      }
+      return { left: box.left - origin.left, top: box.top - origin.top, surface };
+    });
+
+    for (const flake of flakes) {
+      flake.element.style.visibility = '';
+      flake.animation = flake.element.getAnimations()[0];
+      flake.progress = undefined;
+      flake.landed = false;
+    }
+  }
+
+  function drawSnow() {
+    context.clearRect(0, 0, width, height);
+    const frost = context.createLinearGradient(0, height - 30, 0, height);
+    frost.addColorStop(0, '#ffffff');
+    frost.addColorStop(1, '#c0dcf6');
+    context.beginPath();
+    context.moveTo(0, height);
+    ground.forEach((depth, index) => context.lineTo(index * 4, height - depth));
+    context.lineTo(width, height);
+    context.fillStyle = frost;
+    context.fill();
+
+    for (const cap of caps) {
+      const gradient = context.createLinearGradient(0, cap.y - cap.depth, 0, cap.y + 2);
+      gradient.addColorStop(0, '#ffffff');
+      gradient.addColorStop(1, '#a9cdef');
+      context.fillStyle = gradient;
+      context.beginPath();
+      context.ellipse(cap.x, cap.y - cap.depth * .35, cap.radius, cap.depth * .65, 0, 0, 2 * Math.PI);
+      context.fill();
+    }
+  }
+
+  function tick() {
+    if (!ground || hero.classList.contains('intro-frame')) return;
+    const split = parseFloat(hero.style.getPropertyValue('--split') || '50') * width / 100;
+    let changed = false;
+
+    for (const flake of flakes) {
+      const progress = flake.animation?.effect.getComputedTiming().progress;
+      if (progress == null) continue;
+      const previous = flake.progress;
+      flake.progress = progress;
+      if (previous == null || progress < previous) {
+        flake.landed = false;
+        flake.element.style.visibility = '';
+        continue;
+      }
+      if (flake.landed) continue;
+      const x = flake.left * width + flake.drift * progress + flake.size / 2;
+      if (x < split || x >= width) continue;
+      const offset = -12 + flake.size * .8;
+      const y = offset + (height + 24) * progress;
+      const oldY = offset + (height + 24) * previous;
+      const ledge = ledges.find(({ left, top, surface }) => {
+        const edge = surface[Math.round(x - left)];
+        return edge >= 0 && oldY < top + edge && y >= top + edge;
+      });
+      const bin = Math.round(x / 4);
+      if (ledge) {
+        const edge = ledge.top + ledge.surface[Math.round(x - ledge.left)];
+        const nearby = caps.find(cap => Math.abs(cap.x - x) < 5 && Math.abs(cap.y - edge) < 4);
+        if (nearby) {
+          nearby.depth = Math.min(8, nearby.depth + .65);
+          nearby.radius = Math.min(9, nearby.radius + .4);
+        } else if (caps.length < 180) {
+          caps.push({ x, y: edge, depth: 2.5, radius: flake.size * .65 });
+        }
+      } else if (y >= height - ground[bin]) {
+        for (let column = Math.max(0, bin - 7); column <= Math.min(ground.length - 1, bin + 7); column++) {
+          const depth = (1 - Math.abs(column - bin) / 8) * flake.size * .7;
+          ground[column] = Math.min(28, ground[column] + depth);
+        }
+      } else {
+        continue;
+      }
+
+      flake.landed = true;
+      flake.element.style.visibility = 'hidden';
+      changed = true;
+    }
+    if (changed) drawSnow();
+  }
+
+  function updateSnowTimer() {
+    clearInterval(timer);
+    if (visible && !document.hidden && !reducedMotion.matches) timer = setInterval(tick, 42);
+  }
+
+  new ResizeObserver(measureSnow).observe(hero);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updateSnowTimer();
+  }).observe(hero);
+  document.fonts.ready.then(measureSnow);
+  document.addEventListener('visibilitychange', updateSnowTimer);
+  reducedMotion.addEventListener('change', () => {
+    measureSnow();
+    updateSnowTimer();
+  });
+}
+
 const hero = document.querySelector('[data-hero]');
 if (hero) {
+  collectHeroSnow(hero);
   const slider = hero.querySelector('.split-input');
   const divider = hero.querySelector('.divider');
   const overlay = hero.querySelector('.measurements');

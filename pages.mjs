@@ -124,7 +124,7 @@ function home() {
     const progress = ((index * 37) % 101) / 101;
     const drift = (index % 2 === 0 ? 1 : -1) * (12 + index % 5 * 6);
     const turn = 45 + (index * 29) % 220;
-    return `<svg viewBox="0 0 20 20" style="--snow-left:${left}%;--snow-size:${size + 2}px;--snow-duration:${duration}s;--snow-delay:${(-duration * progress).toFixed(2)}s;--snow-drift:${drift}px;--snow-turn:${turn}deg"><path d="${snowShapes[index % snowShapes.length]}"/></svg>`;
+    return `<svg viewBox="0 0 20 20" style="--snow-left:${left}%;--snow-size:${size + 2}px;--snow-duration:${duration}s;--snow-delay:${(-duration * progress).toFixed(2)}s;--snow-drift:${drift}px;--snow-turn:${turn}deg;--snow-rest:${(progress * 100).toFixed(2)}%"><path d="${snowShapes[index % snowShapes.length]}"/></svg>`;
   }).join('');
   return `<div class="hero" data-hero>
     <svg class="hero-snow-defs" width="0" height="0" aria-hidden="true"><defs>
@@ -138,6 +138,7 @@ function home() {
     <div class="hero-snow hero-snow-live" aria-hidden="true">${snowflakes}</div>
     <div class="hero-snow hero-snow-design" aria-hidden="true">${snowflakes}</div>
     ${header('')}${hero}
+    <canvas class="hero-snow hero-snow-live hero-snow-settled" aria-hidden="true"></canvas>
     <div class="design-overlay" aria-hidden="true"><div class="design-grid"></div><div class="ruler ruler-x"></div><div class="ruler ruler-y"></div><div class="measurements"></div><div class="inspect-guides"></div><span class="dimensions"></span></div>
     <div class="divider" aria-hidden="true"></div>
     <div class="intro-sheet" aria-hidden="true" inert><div class="intro-columns">${Array.from({ length: 12 }, (_, i) => `<i style="--column:${i}"></i>`).join('')}</div><div class="intro-ink"></div><div class="intro-boxes"></div><div class="intro-dimensions"></div><div class="intro-pointer"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M2 1.5 14 13h-5l2.3 5.6-2.7 1.1L6.4 14 2 18z" fill="#fff" stroke="#7b7b7b" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Saurabh</b></div><small class="intro-caption"></small><div class="intro-edge"></div></div>
