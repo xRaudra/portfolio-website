@@ -4,7 +4,11 @@ function collectHeroSnow(hero) {
   const liveCanvas = hero.querySelector('canvas.hero-snow-live');
   const designCanvas = hero.querySelector('canvas.hero-snow-design');
   const layer = hero.querySelector('.hero-snow-live');
-  const heading = hero.querySelector('.hero-content h1');
+  const textSurfaces = hero.querySelectorAll(
+    '.hero-content h1 > span, .hero-content > p, .identity > *, .site-header nav a:not(.social)',
+  );
+  const buttons = hero.querySelectorAll('.hero-content .actions .pill');
+  const social = hero.querySelector('.site-header .social svg');
   const divider = hero.querySelector('.divider');
   const liveContext = liveCanvas.getContext('2d');
   const designContext = designCanvas.getContext('2d');
@@ -15,12 +19,68 @@ function collectHeroSnow(hero) {
   const flakes = [...layer.children].map(element => ({
     element,
     left: parseFloat(element.style.getPropertyValue('--snow-left')) / 100,
-    drift: parseFloat(element.style.getPropertyValue('--snow-drift')),
     size: parseFloat(element.style.getPropertyValue('--snow-size')),
   }));
+  const groundStep = 4;
   let width, height, ground, ledges;
   let visible = false;
   let timer;
+
+  function traceSurface(box, origin, maxDepth, paint) {
+    mask.width = Math.max(1, Math.ceil(box.width));
+    mask.height = Math.max(1, Math.ceil(box.height));
+    paint();
+    const pixels = ink.getImageData(0, 0, mask.width, mask.height).data;
+    const surface = new Int16Array(mask.width).fill(-1);
+    for (let y = 0; y < mask.height; y++) {
+      for (let x = 0; x < mask.width; x++) {
+        if (surface[x] < 0 && pixels[(y * mask.width + x) * 4 + 3] > 130) surface[x] = y;
+      }
+    }
+    return {
+      left: box.left - origin.left,
+      top: box.top - origin.top,
+      surface,
+      snow: new Float32Array(mask.width),
+      maxDepth,
+    };
+  }
+
+  function traceText(element, origin) {
+    const style = getComputedStyle(element);
+    const text = element.firstChild;
+    const range = document.createRange();
+    const marker = document.createElement('span');
+    marker.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    element.append(marker);
+    range.setStart(text, text.length - 1);
+    range.setEnd(text, text.length);
+    const baselineOffset = marker.getBoundingClientRect().top - range.getBoundingClientRect().top;
+    marker.remove();
+
+    // Group by the rendered line so wrapped copy retains its individual letter edges.
+    const lines = new Map();
+    for (let index = 0; index < text.length; index++) {
+      const character = text.data[index];
+      if (!character.trim()) continue;
+      range.setStart(text, index);
+      range.setEnd(text, index + 1);
+      const box = range.getBoundingClientRect();
+      if (!lines.has(box.top)) lines.set(box.top, []);
+      lines.get(box.top).push({ character, box });
+    }
+    return [...lines.values()].map(line => {
+      const left = Math.floor(Math.min(...line.map(({ box }) => box.left))) - 2;
+      const right = Math.ceil(Math.max(...line.map(({ box }) => box.right))) + 3;
+      const top = line[0].box.top;
+      const box = { left, top, width: right - left, height: line[0].box.height };
+      const maxDepth = Math.min(13, parseFloat(style.fontSize) * .26);
+      return traceSurface(box, origin, maxDepth, () => {
+        ink.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+        for (const glyph of line) ink.fillText(glyph.character, glyph.box.left - left, baselineOffset);
+      });
+    });
+  }
 
   function measureSnow() {
     width = hero.clientWidth;
@@ -32,43 +92,31 @@ function collectHeroSnow(hero) {
       context.canvas.height = Math.round(height * scale);
       context.setTransform(scale, 0, 0, scale, 0, 0);
     }
-    ground = new Float32Array(Math.ceil(width / 4) + 1);
+    ground = new Float32Array(Math.ceil(width / groundStep) + 1);
     const origin = hero.getBoundingClientRect();
-
-    // Use the DOM's glyph origins and inline baseline to register the raster to the heading.
-    ledges = [...heading.children].map(line => {
-      const box = line.getBoundingClientRect();
-      const text = line.firstChild;
-      const marker = document.createElement('span');
-      marker.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-      line.append(marker);
-      const baseline = marker.getBoundingClientRect().top - box.top;
-      marker.remove();
-
-      mask.width = Math.ceil(box.width);
-      mask.height = Math.ceil(box.height);
-      const font = getComputedStyle(line);
-      ink.font = [font.fontStyle, font.fontWeight, font.fontSize, font.fontFamily].join(' ');
-      const range = document.createRange();
-      for (let index = 0; index < text.length; index++) {
-        range.setStart(text, index);
-        range.setEnd(text, index + 1);
-        ink.fillText(text.data[index], range.getBoundingClientRect().left - box.left, baseline);
-      }
-      const pixels = ink.getImageData(0, 0, mask.width, mask.height).data;
-      const surface = new Int16Array(mask.width).fill(-1);
-      for (let y = 0; y < mask.height; y++) {
-        for (let x = 0; x < mask.width; x++) {
-          if (surface[x] < 0 && pixels[(y * mask.width + x) * 4 + 3] > 130) surface[x] = y;
-        }
-      }
-      return { left: box.left - origin.left, top: box.top - origin.top, surface, snow: new Float32Array(mask.width) };
-    });
+    ledges = [...textSurfaces].flatMap(element => traceText(element, origin));
+    for (const button of buttons) {
+      const box = button.getBoundingClientRect();
+      const radius = parseFloat(getComputedStyle(button).borderTopLeftRadius);
+      ledges.push(traceSurface(box, origin, 8, () => {
+        ink.beginPath();
+        ink.roundRect(0, 0, box.width, box.height, radius);
+        ink.fill();
+      }));
+    }
+    const iconBox = social.getBoundingClientRect();
+    const viewBox = social.viewBox.baseVal;
+    ledges.push(traceSurface(iconBox, origin, 4, () => {
+      ink.scale(iconBox.width / viewBox.width, iconBox.height / viewBox.height);
+      ink.translate(-viewBox.x, -viewBox.y);
+      for (const path of social.querySelectorAll('path')) ink.fill(new Path2D(path.getAttribute('d')));
+    }));
 
     for (const flake of flakes) {
       flake.element.style.visibility = '';
       flake.animation = flake.element.getAnimations()[0];
       flake.progress = undefined;
+      flake.position = undefined;
       flake.landed = false;
     }
   }
@@ -83,7 +131,7 @@ function collectHeroSnow(hero) {
     context.lineJoin = 'round';
     context.beginPath();
     context.moveTo(0, height);
-    ground.forEach((depth, index) => context.lineTo(index * 4, depth ? height - depth : height + 1));
+    ground.forEach((depth, index) => context.lineTo(index * groundStep, depth ? height - depth : height + 1));
     if (outlined) context.stroke();
     context.lineTo(width, height);
     context.fillStyle = frost;
@@ -123,9 +171,60 @@ function collectHeroSnow(hero) {
     }
   }
 
+  function settleFlake(flake, liveStart) {
+    const { x, y } = flake.position;
+    const previous = flake.previousPosition;
+    if (x < liveStart || x >= width || !previous || y <= previous.y) return false;
+
+    let hit;
+    const steps = Math.ceil((y - previous.y) / 3);
+    for (let step = 1; step <= steps && !hit; step++) {
+      const progress = step / steps;
+      const pointX = previous.x + (x - previous.x) * progress;
+      const pointY = previous.y + (y - previous.y) * progress;
+      if (pointX < liveStart || pointX >= width) continue;
+      for (const ledge of ledges) {
+        const column = Math.floor(pointX - ledge.left);
+        const edge = ledge.surface[column];
+        const contact = ledge.top + edge - ledge.snow[column];
+        if (edge >= 0 && previous.y < contact && pointY >= contact) {
+          if (!hit || contact < hit.contact) hit = { ledge, column, contact };
+        }
+      }
+    }
+    if (hit) {
+      const { ledge, column } = hit;
+      const radius = Math.ceil(flake.size * 1.45);
+      for (const direction of [-1, 1]) {
+        for (let distance = direction < 0 ? 0 : 1; distance <= radius; distance++) {
+          const next = column + direction * distance;
+          const edge = ledge.surface[next];
+          if (!(edge >= 0) || (distance && Math.abs(edge - ledge.surface[next - direction]) > 3)) break;
+          if (ledge.left + next < liveStart + 1) continue;
+          const depth = (1 - distance / (radius + 1)) * flake.size * .48;
+          ledge.snow[next] = Math.min(ledge.maxDepth, ledge.snow[next] + depth);
+        }
+      }
+      return true;
+    }
+
+    const bin = Math.round(x / groundStep);
+    if (y < height - ground[bin]) return false;
+    // Spread each impact across a shallow, flat shelf with feathered edges.
+    const radius = Math.max(10, Math.ceil(width / 95));
+    const start = Math.max(Math.ceil(liveStart / groundStep) + 1, bin - radius);
+    const end = Math.min(ground.length - 1, bin + radius);
+    for (let column = start; column <= end; column++) {
+      const shoulder = Math.min(1, (1 - Math.abs(column - bin) / radius) * 3);
+      ground[column] = Math.min(11, ground[column] + shoulder * flake.size * .32);
+    }
+    return true;
+  }
+
   function tick() {
     if (!ground || hero.classList.contains('intro-frame')) return;
     const liveStart = parseFloat(getComputedStyle(divider).left);
+    if (liveStart >= width) return;
     let changed = false;
 
     for (const flake of flakes) {
@@ -135,45 +234,20 @@ function collectHeroSnow(hero) {
       flake.progress = progress;
       if (previous == null || progress < previous) {
         flake.landed = false;
+        flake.position = undefined;
         flake.element.style.visibility = '';
-        continue;
+        const lane = (Math.random() - .5) * Math.min(80, width * .12);
+        flake.lane = lane;
+        flake.element.style.setProperty('--snow-lane', lane + 'px');
       }
       if (flake.landed) continue;
-      const x = flake.left * width + flake.drift * progress + flake.size / 2;
-      if (x < liveStart || x >= width) continue;
-      const offset = -12 + flake.size * .8;
-      const y = offset + (height + 24) * progress;
-      const oldY = offset + (height + 24) * previous;
-      const ledge = ledges.find(({ left, top, surface, snow }) => {
-        const column = Math.floor(x - left);
-        const edge = surface[column];
-        const contact = top + edge - snow[column];
-        return edge >= 0 && oldY < contact && y >= contact;
-      });
-      const bin = Math.round(x / 4);
-      if (ledge) {
-        const column = Math.floor(x - ledge.left);
-        const radius = Math.ceil(flake.size * 1.7);
-        for (const direction of [-1, 1]) {
-          for (let distance = direction < 0 ? 0 : 1; distance <= radius; distance++) {
-            const next = column + direction * distance;
-            if (ledge.left + next < liveStart + 1) continue;
-            const previousColumn = next - direction;
-            const edge = ledge.surface[next];
-            if (!(edge >= 0) || (distance && Math.abs(edge - ledge.surface[previousColumn]) > 3)) break;
-            const depth = (1 - distance / (radius + 1)) * flake.size * .6;
-            ledge.snow[next] = Math.min(13, ledge.snow[next] + depth);
-          }
-        }
-      } else if (y >= height - ground[bin]) {
-        for (let column = Math.max(Math.ceil(liveStart / 4) + 1, bin - 7); column <= Math.min(ground.length - 1, bin + 7); column++) {
-          const depth = (1 - Math.abs(column - bin) / 8) * flake.size * .7;
-          ground[column] = Math.min(28, ground[column] + depth);
-        }
-      } else {
-        continue;
-      }
-
+      const transform = new DOMMatrixReadOnly(getComputedStyle(flake.element).transform);
+      flake.previousPosition = flake.position;
+      flake.position = {
+        x: flake.left * width + flake.lane + transform.m41 + flake.size / 2,
+        y: -12 + transform.m42 + flake.size * .8,
+      };
+      if (!settleFlake(flake, liveStart)) continue;
       flake.landed = true;
       flake.element.style.visibility = 'hidden';
       changed = true;

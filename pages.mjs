@@ -119,8 +119,9 @@ function home() {
   ];
   const snowflakes = Array.from({ length: 32 }, (_, index) => {
     const left = 2 + (index * 31) % 96;
-    const size = 3 + (index * 7) % 6;
-    const duration = 10 + (index * 11) % 9;
+    const large = index % 11 === 0;
+    const size = large ? 13 + index % 3 : 3 + (index * 7) % 6;
+    const duration = (large ? 8 : 10) + (index * 11) % 9;
     const progress = ((index * 37) % 101) / 101;
     const drift = (index % 2 === 0 ? 1 : -1) * (12 + index % 5 * 6);
     const turn = 45 + (index * 29) % 220;
