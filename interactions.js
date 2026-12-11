@@ -152,6 +152,16 @@ function collectHeroSnow(hero) {
     }
     context.fill();
     context.restore();
+    if (!outlined && maxDepth > 0) {
+      context.save();
+      context.clip();
+      const bankAccent = context.createLinearGradient(0, height - 4, 0, height);
+      bankAccent.addColorStop(0, '#ff000000');
+      bankAccent.addColorStop(1, '#ff000026');
+      context.fillStyle = bankAccent;
+      context.fillRect(0, height - 4, width, 4);
+      context.restore();
+    }
 
     for (const { left, top, surface, snow } of ledges) {
       for (let start = 0; start < snow.length; start++) {
@@ -191,17 +201,17 @@ function collectHeroSnow(hero) {
         if (outlined) {
           context.stroke();
         } else {
-          // Tint only the bottom two pixels of the snow, following the contact contour.
+          // Tint only the bottom three and a half pixels of the snow, following the contact contour.
           context.save();
           context.clip();
           for (let index = 0; index < contact.length - 1; index++) {
             const [x, y] = contact[index];
             const edge = (y + contact[index + 1][1]) / 2;
-            const accent = context.createLinearGradient(0, edge - 2, 0, edge);
+            const accent = context.createLinearGradient(0, edge - 3.5, 0, edge);
             accent.addColorStop(0, '#ff000000');
             accent.addColorStop(1, '#ff00002e');
             context.fillStyle = accent;
-            context.fillRect(x - 1, edge - 2, 1, 2.5);
+            context.fillRect(x - 1, edge - 3.5, 1, 4);
           }
           context.restore();
         }
