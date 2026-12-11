@@ -188,7 +188,23 @@ function collectHeroSnow(hero) {
         }
         context.fill();
         context.restore();
-        if (outlined) context.stroke();
+        if (outlined) {
+          context.stroke();
+        } else {
+          // Tint only the bottom two pixels of the snow, following the contact contour.
+          context.save();
+          context.clip();
+          for (let index = 0; index < contact.length - 1; index++) {
+            const [x, y] = contact[index];
+            const edge = (y + contact[index + 1][1]) / 2;
+            const accent = context.createLinearGradient(0, edge - 2, 0, edge);
+            accent.addColorStop(0, '#ff000000');
+            accent.addColorStop(1, '#ff00002e');
+            context.fillStyle = accent;
+            context.fillRect(x - 1, edge - 2, 1, 2.5);
+          }
+          context.restore();
+        }
         start = end;
       }
     }
