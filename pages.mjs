@@ -111,17 +111,32 @@ function skillScene(type) {
 
 function home() {
   const hero = `<div class="hero-content"><h1 data-measure="H1"><span>Craft.</span><span>Innovate.</span></h1><p data-measure="BODY">I’m Saurabh, a product designer who likes getting ideas out of Figma and into people’s hands.</p><div class="actions"><a class="pill primary" href="#work" data-measure="BUTTON 01">See the work</a><a class="pill" href="/about" data-measure="BUTTON 02">About <span aria-hidden="true">→</span></a></div></div>`;
+  const snowShapes = [
+    'M4 8 7 6 8 3 11 5 14 4 15 8 17 10 14 12 15 15 11 14 9 17 7 14 4 13 5 10Z',
+    'M4 9 6 6 9 6 11 3 14 5 14 8 17 10 15 14 12 14 10 17 7 15 7 12 4 12Z',
+    'M3 9 6 8 5 5 8 4 10 7 13 4 15 6 13 9 17 10 16 13 12 12 12 16 9 17 8 13 5 15 3 12Z',
+    'M4 7 7 8 7 4 10 3 12 6 15 5 17 8 14 10 16 13 13 16 10 14 7 17 5 14 6 11 3 10Z',
+  ];
+  const snowflakes = Array.from({ length: 32 }, (_, index) => {
+    const left = 2 + (index * 31) % 96;
+    const size = 3 + (index * 7) % 6;
+    const duration = 10 + (index * 11) % 9;
+    const progress = ((index * 37) % 101) / 101;
+    const drift = (index % 2 === 0 ? 1 : -1) * (12 + index % 5 * 6);
+    const turn = 45 + (index * 29) % 220;
+    return `<svg viewBox="0 0 20 20" style="--snow-left:${left}%;--snow-size:${size + 2}px;--snow-duration:${duration}s;--snow-delay:${(-duration * progress).toFixed(2)}s;--snow-drift:${drift}px;--snow-turn:${turn}deg"><path d="${snowShapes[index % snowShapes.length]}"/></svg>`;
+  }).join('');
   return `<div class="hero" data-hero>
-    <div class="hero-snow" aria-hidden="true">
-      ${Array.from({ length: 32 }, (_, index) => {
-        const left = 2 + (index * 31) % 96;
-        const size = 3 + (index * 7) % 6;
-        const duration = 10 + (index * 11) % 9;
-        const progress = ((index * 37) % 101) / 101;
-        const drift = (index % 2 === 0 ? 1 : -1) * (12 + index % 5 * 6);
-        return `<span style="--snow-left:${left}%;--snow-size:${size}px;--snow-duration:${duration}s;--snow-delay:${(-duration * progress).toFixed(2)}s;--snow-drift:${drift}px"></span>`;
-      }).join('')}
-    </div>
+    <svg class="hero-snow-defs" width="0" height="0" aria-hidden="true"><defs>
+      <radialGradient id="hero-snow-ice" cx="40%" cy="35%" r="70%">
+        <stop stop-color="#fff"/>
+        <stop offset=".32" stop-color="#f5fbff"/>
+        <stop offset=".75" stop-color="#b6d8f9"/>
+        <stop offset="1" stop-color="#91bce6"/>
+      </radialGradient>
+    </defs></svg>
+    <div class="hero-snow hero-snow-live" aria-hidden="true">${snowflakes}</div>
+    <div class="hero-snow hero-snow-design" aria-hidden="true">${snowflakes}</div>
     ${header('')}${hero}
     <div class="design-overlay" aria-hidden="true"><div class="design-grid"></div><div class="ruler ruler-x"></div><div class="ruler ruler-y"></div><div class="measurements"></div><div class="inspect-guides"></div><span class="dimensions"></span></div>
     <div class="divider" aria-hidden="true"></div>
