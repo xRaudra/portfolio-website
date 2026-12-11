@@ -61,6 +61,34 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 .circle { width: 48px; padding: 0; background: transparent; border: 1px solid #0002; }
 
 .hero { min-height: 100svh; position: relative; isolation: isolate; --split: 50%; }
+.hero-santa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: clamp(145px, 23vw, 300px);
+  transform-origin: 0 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero:is(.santa-in-flight, .santa-parked) .hero-santa { visibility: visible; }
+.hero-santa img { display: block; width: 100%; height: auto; }
+.hero-ornament-design .hero-santa img { filter: url(#hero-christmas-outline); }
+.hero-santa-greeting {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 4px;
+  white-space: nowrap;
+  color: #b81b25;
+  font: italic 600 clamp(18px, 2.35vw, 32px)/1.15 Georgia, serif;
+  opacity: 0;
+}
+.hero-ornament-design .hero-santa-greeting { color: transparent; -webkit-text-stroke: .85px #4876c0; }
+.hero.santa-parked .hero-santa-greeting { opacity: 1; translate: -50% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-santa-greeting { transition: opacity 500ms ease-out, translate 500ms ease-out; }
+}
 .hero-christmas-scene {
   position: absolute;
   z-index: 0;

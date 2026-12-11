@@ -144,8 +144,12 @@ function holidayArtwork() {
       <span class="christmas-sprite christmas-penguin-cap"></span>
       <span class="christmas-sprite christmas-penguin-chick"></span>
     </div>`;
-  return `<div class="hero-ornament-layer hero-ornament-live" aria-hidden="true">${artwork}${scene}</div>
-    <div class="hero-ornament-layer hero-ornament-design" aria-hidden="true">${artwork}${scene}</div>`;
+  const santa = `<div class="hero-santa">
+      <img src="/media/hero/santa-sleigh.webp" width="738" height="173" alt="" decoding="async">
+      <span class="hero-santa-greeting">Merry Christmas</span>
+    </div>`;
+  return `<div class="hero-ornament-layer hero-ornament-live" aria-hidden="true">${artwork}${scene}${santa}</div>
+    <div class="hero-ornament-layer hero-ornament-design" aria-hidden="true">${artwork}${scene}${santa}</div>`;
 }
 
 function home() {

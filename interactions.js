@@ -15,6 +15,8 @@ function collectHeroSnow(hero) {
   const liveSprites = [...liveArtwork.querySelectorAll('.christmas-sprite')];
   const liveOrnaments = [...liveArtwork.querySelectorAll('.hero-ornament-swing')];
   const christmasImage = new Image();
+  const santa = liveArtwork.querySelector('.hero-santa');
+  const santaImage = santa.querySelector('img');
   const liveContext = liveCanvas.getContext('2d');
   const designContext = designCanvas.getContext('2d');
   const mask = document.createElement('canvas');
@@ -128,6 +130,11 @@ function collectHeroSnow(hero) {
         }));
       }
     }
+    if (santaImage.naturalWidth) {
+      const box = { left: origin.left, top: origin.top, width: santa.offsetWidth, height: santa.offsetHeight };
+      const ledge = traceSurface(box, origin, 6, () => ink.drawImage(santaImage, 0, 0, box.width, box.height));
+      surfaces.push(Object.assign(ledge, { mover: santa, pivotX: 0, pivotY: 0, movesInDesign: true }));
+    }
     return surfaces;
   }
 
@@ -225,9 +232,9 @@ function collectHeroSnow(hero) {
       context.restore();
     }
 
-    for (const { left, top, surface, snow, pose } of ledges) {
+    for (const { left, top, surface, snow, pose, movesInDesign } of ledges) {
       context.save();
-      if (pose && !outlined) context.transform(pose.a, pose.b, pose.c, pose.d, pose.e, pose.f);
+      if (pose && (!outlined || movesInDesign)) context.transform(pose.a, pose.b, pose.c, pose.d, pose.e, pose.f);
       for (let start = 0; start < snow.length; start++) {
         if (!snow[start]) continue;
         let end = start;
@@ -298,6 +305,7 @@ function collectHeroSnow(hero) {
       const pointY = previous.y + (y - previous.y) * progress;
       if (pointX < liveStart || pointX >= width) continue;
       for (const ledge of ledges) {
+        if (ledge.movesInDesign && !hero.matches('.santa-in-flight, .santa-parked')) continue;
         const point = { x: pointX, y: pointY };
         const local = ledge.inversePose ? ledge.inversePose.transformPoint(point) : point;
         const prior = ledge.inversePose ? ledge.inversePose.transformPoint(previous) : previous;
@@ -344,7 +352,16 @@ function collectHeroSnow(hero) {
   function tick() {
     if (!ground || hero.classList.contains('intro-frame')) return;
     const liveStart = parseFloat(getComputedStyle(divider).left);
-    if (liveStart >= width) return;
+    const movingSantaSnow = hero.classList.contains('santa-in-flight')
+      && artLedges.some(ledge => ledge.movesInDesign && ledge.snow.some(depth => depth > 0));
+    if (liveStart >= width) {
+      if (movingSantaSnow || santa.classList.contains('snow-in-motion')) {
+        updateArtworkPoses();
+        drawSnow(designContext, true);
+      }
+      santa.classList.toggle('snow-in-motion', movingSantaSnow);
+      return;
+    }
     updateArtworkPoses();
     let changed = false;
 
@@ -374,7 +391,8 @@ function collectHeroSnow(hero) {
       changed = true;
     }
     if (changed || artLedges.some(ledge => ledge.snow.some(depth => depth > 0))) drawSnow(liveContext, false);
-    if (changed) drawSnow(designContext, true);
+    if (changed || movingSantaSnow || santa.classList.contains('snow-in-motion')) drawSnow(designContext, true);
+    santa.classList.toggle('snow-in-motion', movingSantaSnow);
   }
 
   function updateSnowTimer() {
@@ -389,6 +407,7 @@ function collectHeroSnow(hero) {
   }).observe(hero);
   document.fonts.ready.then(measureSnow);
   christmasImage.addEventListener('load', measureSnow, { once: true });
+  if (!santaImage.complete) santaImage.addEventListener('load', measureSnow, { once: true });
   christmasImage.src = '/media/hero/christmas-characters.webp';
   document.addEventListener('visibilitychange', updateSnowTimer);
   reducedMotion.addEventListener('change', () => {
@@ -397,9 +416,121 @@ function collectHeroSnow(hero) {
   });
 }
 
+function animateSanta(hero) {
+  const sleighs = [...hero.querySelectorAll('.hero-santa')];
+  const sleigh = sleighs[0];
+  const image = sleigh.querySelector('img');
+  const craft = hero.querySelector('.hero-content h1 > span');
+  const greeting = sleigh.querySelector('.hero-santa-greeting');
+  const duration = 9400;
+  let ride;
+  let ready = false;
+  let visible = false;
+  let parked = false;
+
+  function makeRoute() {
+    const bounds = hero.getBoundingClientRect();
+    const label = craft.getBoundingClientRect();
+    const width = sleigh.offsetWidth;
+    const height = sleigh.offsetHeight;
+    const center = bounds.width / 2;
+    const halfWidth = width / 2;
+    const halfHeight = height / 2;
+    const runway = bounds.height - halfHeight - 5;
+    const left = halfWidth + 10;
+    const right = bounds.width - halfWidth - 10;
+    const stop = label.top - bounds.top - halfHeight - greeting.offsetHeight - 9;
+    const headlineMiddle = label.top - bounds.top + label.height * .75;
+
+    const pose = (x, y, angle = 0, scale = 1, facing = 1) =>
+      `translate(${x}px, ${y}px) rotate(${angle}deg) scale(${scale * facing}, ${scale}) translate(${-halfWidth}px, ${-halfHeight}px)`;
+
+    // Run along the foot of the hero, then loop around the headline before parking.
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', [
+      `M ${center} ${runway}`,
+      `C ${center - width * .35} ${runway - 6}, ${left} ${runway - 34}, ${left} ${headlineMiddle}`,
+      `C ${left} ${stop + 12}, ${center - width * .55} ${stop - 24}, ${center} ${stop - 12}`,
+      `C ${center + width * .55} ${stop - 10}, ${right} ${stop + 16}, ${right} ${headlineMiddle + halfHeight}`,
+      `C ${right} ${headlineMiddle + halfHeight * 2.5}, ${right - width * .12} ${stop - 10}, ${center} ${stop}`,
+    ].join(' '));
+    const length = path.getTotalLength();
+    const ground = Array.from({ length: 21 }, (_, index) => {
+      const phase = index / 20;
+      const x = bounds.width + halfWidth + (center - bounds.width - halfWidth) * phase;
+      const hop = Math.sin(phase * Math.PI * 10) ** 2 * 4;
+      return { transform: pose(x, runway - hop), offset: phase * .28 };
+    });
+    const flight = Array.from({ length: 100 }, (_, index) => {
+      const phase = (index + 1) / 100;
+      const distance = length * Math.sin(phase * Math.PI / 2);
+      const point = path.getPointAtLength(distance);
+      const next = path.getPointAtLength(Math.min(length, distance + 5));
+      const direction = next.x > point.x ? -1 : 1;
+      const bank = Math.max(-10, Math.min(10, (next.y - point.y) * 2.4 * -direction));
+      const scale = 1 - Math.sin(phase * Math.PI) * .17;
+      return { transform: pose(point.x, point.y, bank, scale, direction), offset: .28 + phase * .72 };
+    });
+    return { frames: [...ground, ...flight], landing: pose(center, stop) };
+  }
+
+  function land() {
+    parked = true;
+    const { landing } = makeRoute();
+    for (const animation of ride ?? []) animation.cancel();
+    ride = undefined;
+    for (const craft of sleighs) craft.style.transform = landing;
+    hero.classList.remove('santa-in-flight');
+    hero.classList.add('santa-parked');
+  }
+
+  function fly(time = 0) {
+    const { frames } = makeRoute();
+    for (const animation of ride ?? []) animation.cancel();
+    hero.classList.add('santa-in-flight');
+    ride = sleighs.map(craft => craft.animate(frames, { duration, fill: 'forwards' }));
+    const start = document.timeline.currentTime - time;
+    for (const animation of ride) animation.startTime = start;
+    ride[0].onfinish = land;
+  }
+
+  function startWhenVisible() {
+    if (!ready || !visible || parked || ride || hero.classList.contains('intro-frame')) return;
+    introObserver.disconnect();
+    viewportObserver.disconnect();
+    if (reducedMotion.matches) land();
+    else fly();
+  }
+
+  const introObserver = new MutationObserver(startWhenVisible);
+  introObserver.observe(hero, { attributes: true, attributeFilter: ['class'] });
+  const viewportObserver = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    startWhenVisible();
+  });
+  viewportObserver.observe(hero);
+  image.decode().then(async () => {
+    await document.fonts.ready;
+    ready = true;
+    startWhenVisible();
+  }).catch(() => {
+    introObserver.disconnect();
+    viewportObserver.disconnect();
+  });
+
+  new ResizeObserver(() => {
+    if (parked) land();
+    else if (ride) fly(ride[0].currentTime || 0);
+  }).observe(hero);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches && ride) land();
+  });
+}
+
 const hero = document.querySelector('[data-hero]');
 if (hero) {
   collectHeroSnow(hero);
+  animateSanta(hero);
   const slider = hero.querySelector('.split-input');
   const divider = hero.querySelector('.divider');
   const overlay = hero.querySelector('.measurements');
