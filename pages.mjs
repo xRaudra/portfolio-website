@@ -112,6 +112,16 @@ function skillScene(type) {
 function home() {
   const hero = `<div class="hero-content"><h1 data-measure="H1"><span>Craft.</span><span>Innovate.</span></h1><p data-measure="BODY">I’m Saurabh, a product designer who likes getting ideas out of Figma and into people’s hands.</p><div class="actions"><a class="pill primary" href="#work" data-measure="BUTTON 01">See the work</a><a class="pill" href="/about" data-measure="BUTTON 02">About <span aria-hidden="true">→</span></a></div></div>`;
   return `<div class="hero" data-hero>
+    <div class="hero-snow" aria-hidden="true">
+      ${Array.from({ length: 32 }, (_, index) => {
+        const left = 2 + (index * 31) % 96;
+        const size = 3 + (index * 7) % 6;
+        const duration = 10 + (index * 11) % 9;
+        const progress = ((index * 37) % 101) / 101;
+        const drift = (index % 2 === 0 ? 1 : -1) * (12 + index % 5 * 6);
+        return `<span style="--snow-left:${left}%;--snow-size:${size}px;--snow-duration:${duration}s;--snow-delay:${(-duration * progress).toFixed(2)}s;--snow-drift:${drift}px"></span>`;
+      }).join('')}
+    </div>
     ${header('')}${hero}
     <div class="design-overlay" aria-hidden="true"><div class="design-grid"></div><div class="ruler ruler-x"></div><div class="ruler ruler-y"></div><div class="measurements"></div><div class="inspect-guides"></div><span class="dimensions"></span></div>
     <div class="divider" aria-hidden="true"></div>
