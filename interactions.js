@@ -5,6 +5,7 @@ function collectHeroSnow(hero) {
   const designCanvas = hero.querySelector('canvas.hero-snow-design');
   const layer = hero.querySelector('.hero-snow-live');
   const heading = hero.querySelector('.hero-content h1');
+  const divider = hero.querySelector('.divider');
   const liveContext = liveCanvas.getContext('2d');
   const designContext = designCanvas.getContext('2d');
   const mask = document.createElement('canvas');
@@ -124,6 +125,7 @@ function collectHeroSnow(hero) {
 
   function tick() {
     if (!ground || hero.classList.contains('intro-frame')) return;
+    const liveStart = parseFloat(getComputedStyle(divider).left);
     let changed = false;
 
     for (const flake of flakes) {
@@ -138,7 +140,7 @@ function collectHeroSnow(hero) {
       }
       if (flake.landed) continue;
       const x = flake.left * width + flake.drift * progress + flake.size / 2;
-      if (x < 0 || x >= width) continue;
+      if (x < liveStart || x >= width) continue;
       const offset = -12 + flake.size * .8;
       const y = offset + (height + 24) * progress;
       const oldY = offset + (height + 24) * previous;
@@ -155,6 +157,7 @@ function collectHeroSnow(hero) {
         for (const direction of [-1, 1]) {
           for (let distance = direction < 0 ? 0 : 1; distance <= radius; distance++) {
             const next = column + direction * distance;
+            if (ledge.left + next < liveStart + 1) continue;
             const previousColumn = next - direction;
             const edge = ledge.surface[next];
             if (!(edge >= 0) || (distance && Math.abs(edge - ledge.surface[previousColumn]) > 3)) break;
@@ -163,7 +166,7 @@ function collectHeroSnow(hero) {
           }
         }
       } else if (y >= height - ground[bin]) {
-        for (let column = Math.max(0, bin - 7); column <= Math.min(ground.length - 1, bin + 7); column++) {
+        for (let column = Math.max(Math.ceil(liveStart / 4) + 1, bin - 7); column <= Math.min(ground.length - 1, bin + 7); column++) {
           const depth = (1 - Math.abs(column - bin) / 8) * flake.size * .7;
           ground[column] = Math.min(28, ground[column] + depth);
         }
