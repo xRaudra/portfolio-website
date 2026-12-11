@@ -83,6 +83,8 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 .christmas-penguin-coat { left: -4%; bottom: -4%; width: 46%; background-position: 100% 0; }
 .christmas-penguin-cap { right: -1%; bottom: 7%; width: 42%; background-position: 0 100%; }
 .christmas-penguin-chick { right: -6%; bottom: -10%; width: 32%; background-position: 100% 100%; }
+.hero-ornament-design .christmas-sprite { filter: url(#hero-christmas-outline); }
+.hero-ornament-design .christmas-tree i { display: none; }
 .christmas-tree i {
   position: absolute;
   left: 46%;
@@ -97,11 +99,11 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 .christmas-tree i:nth-child(2) { left: 61%; top: 49%; }
 .christmas-tree i:nth-child(3) { left: 36%; top: 65%; }
 @media (prefers-reduced-motion: no-preference) {
-  .christmas-penguin-coat { animation: christmas-bob 3.8s ease-in-out infinite; }
-  .christmas-penguin-cap { animation: christmas-bob 4.7s ease-in-out -1.2s infinite; }
-  .christmas-penguin-chick { animation: christmas-bob 3.2s ease-in-out -1.8s infinite; }
-  .christmas-tree { animation: christmas-tree-sway 7s ease-in-out infinite alternate; }
-  .christmas-tree i { animation: christmas-twinkle 3s ease-in-out infinite; }
+  .hero-ornament-live .christmas-penguin-coat { animation: christmas-bob 3.8s ease-in-out infinite; }
+  .hero-ornament-live .christmas-penguin-cap { animation: christmas-bob 4.7s ease-in-out -1.2s infinite; }
+  .hero-ornament-live .christmas-penguin-chick { animation: christmas-bob 3.2s ease-in-out -1.8s infinite; }
+  .hero-ornament-live .christmas-tree { animation: christmas-tree-sway 7s ease-in-out infinite alternate; }
+  .hero-ornament-live .christmas-tree i { animation: christmas-twinkle 3s ease-in-out infinite; }
   .christmas-tree i:nth-child(2) { animation-delay: -.9s; }
   .christmas-tree i:nth-child(3) { animation-delay: -1.8s; }
 }

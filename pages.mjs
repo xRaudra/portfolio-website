@@ -109,7 +109,7 @@ function skillScene(type) {
   return artwork(type);
 }
 
-function holidayOrnaments() {
+function holidayArtwork() {
   const branch = '<path d="M0-2V-8m0 2-2-2m2 2 2-2"/><circle cy="-9" r="1"/>';
   const petal = '<path d="M0-2-2.2-5-1.7-9 0-11 1.7-9 2.2-5Z"/>';
   const spokes = (count, shape) => Array.from({ length: count }, (_, i) =>
@@ -138,8 +138,14 @@ function holidayOrnaments() {
         <g transform="translate(0 ${y + 94})">${shapes[shape]}</g>
       </g>
     </g>`).join('')}</svg>`;
-  return `<div class="hero-ornament-layer hero-ornament-live" aria-hidden="true">${artwork}</div>
-    <div class="hero-ornament-layer hero-ornament-design" aria-hidden="true">${artwork}</div>`;
+  const scene = `<div class="hero-christmas-scene" aria-hidden="true">
+      <span class="christmas-sprite christmas-tree"><i></i><i></i><i></i></span>
+      <span class="christmas-sprite christmas-penguin-coat"></span>
+      <span class="christmas-sprite christmas-penguin-cap"></span>
+      <span class="christmas-sprite christmas-penguin-chick"></span>
+    </div>`;
+  return `<div class="hero-ornament-layer hero-ornament-live" aria-hidden="true">${artwork}${scene}</div>
+    <div class="hero-ornament-layer hero-ornament-design" aria-hidden="true">${artwork}${scene}</div>`;
 }
 
 function home() {
@@ -162,6 +168,13 @@ function home() {
   }).join('');
   return `<div class="hero" data-hero>
     <svg class="hero-snow-defs" width="0" height="0" aria-hidden="true"><defs>
+      <filter id="hero-christmas-outline" x="-10%" y="-10%" width="120%" height="120%">
+        <feMorphology in="SourceAlpha" operator="dilate" radius=".8" result="outside"/>
+        <feMorphology in="SourceAlpha" operator="erode" radius=".55" result="inside"/>
+        <feComposite in="outside" in2="inside" operator="out" result="edge"/>
+        <feFlood flood-color="#4876c0" flood-opacity=".9" result="outline"/>
+        <feComposite in="outline" in2="edge" operator="in"/>
+      </filter>
       <radialGradient id="hero-snow-ice" cx="40%" cy="35%" r="70%">
         <stop stop-color="#fff"/>
         <stop offset=".35" stop-color="#fcfcfc"/>
@@ -171,15 +184,9 @@ function home() {
     </defs></svg>
     <div class="hero-snow hero-snow-live" aria-hidden="true">${snowflakes}</div>
     <div class="hero-snow hero-snow-design" aria-hidden="true">${snowflakes}</div>
-    ${holidayOrnaments()}
+    ${holidayArtwork()}
     ${header('')}
     ${hero}
-    <div class="hero-christmas-scene" aria-hidden="true">
-      <span class="christmas-sprite christmas-tree"><i></i><i></i><i></i></span>
-      <span class="christmas-sprite christmas-penguin-coat"></span>
-      <span class="christmas-sprite christmas-penguin-cap"></span>
-      <span class="christmas-sprite christmas-penguin-chick"></span>
-    </div>
     <canvas class="hero-snow hero-snow-live hero-snow-settled" aria-hidden="true"></canvas>
     <canvas class="hero-snow hero-snow-design hero-snow-settled" aria-hidden="true"></canvas>
     <div class="design-overlay" aria-hidden="true"><div class="design-grid"></div><div class="ruler ruler-x"></div><div class="ruler ruler-y"></div><div class="measurements"></div><div class="inspect-guides"></div><span class="dimensions"></span></div>

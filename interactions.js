@@ -10,6 +10,11 @@ function collectHeroSnow(hero) {
   const buttons = hero.querySelectorAll('.hero-content .actions .pill');
   const social = hero.querySelector('.site-header .social svg');
   const divider = hero.querySelector('.divider');
+  const liveArtwork = hero.querySelector('.hero-ornament-live');
+  const designArtwork = hero.querySelector('.hero-ornament-design');
+  const liveSprites = [...liveArtwork.querySelectorAll('.christmas-sprite')];
+  const liveOrnaments = [...liveArtwork.querySelectorAll('.hero-ornament-swing')];
+  const christmasImage = new Image();
   const liveContext = liveCanvas.getContext('2d');
   const designContext = designCanvas.getContext('2d');
   const mask = document.createElement('canvas');
@@ -22,7 +27,7 @@ function collectHeroSnow(hero) {
     size: parseFloat(element.style.getPropertyValue('--snow-size')),
   }));
   const groundStep = 4;
-  let width, height, ground, ledges;
+  let width, height, ground, ledges, artLedges;
   let visible = false;
   let timer;
 
@@ -82,6 +87,59 @@ function collectHeroSnow(hero) {
     });
   }
 
+  function traceArtwork(origin) {
+    const surfaces = [...designArtwork.querySelectorAll('.hero-ornament-swing')].map((ornament, index) => {
+      // Measure the stationary copy. Move the live snow with its ornament's pivot.
+      const body = ornament.querySelector(':scope > g');
+      const bounds = body.getBoundingClientRect();
+      const box = { left: bounds.left - 2, top: bounds.top - 2, width: bounds.width + 4, height: bounds.height + 4 };
+      const frame = ornament.getScreenCTM();
+      const ledge = traceSurface(box, origin, 5, () => {
+        for (const shape of body.querySelectorAll('path, circle')) {
+          const matrix = shape.getScreenCTM();
+          ink.setTransform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e - box.left, matrix.f - box.top);
+          const path = shape.matches('path') ? new Path2D(shape.getAttribute('d')) : new Path2D();
+          if (shape.matches('circle')) path.arc(shape.cx.baseVal.value, shape.cy.baseVal.value, shape.r.baseVal.value, 0, Math.PI * 2);
+          if (shape.getAttribute('fill') === 'currentColor') ink.fill(path);
+          if (shape.getAttribute('stroke') !== 'none') {
+            ink.lineWidth = Number(shape.getAttribute('stroke-width') || shape.parentElement.getAttribute('stroke-width') || .85);
+            ink.stroke(path);
+          }
+        }
+      });
+      return Object.assign(ledge, { mover: liveOrnaments[index], pivotX: frame.e - origin.left, pivotY: frame.f - origin.top });
+    });
+
+    if (christmasImage.naturalWidth) {
+      const cell = christmasImage.naturalWidth / 2;
+      for (const [index, sprite] of [...designArtwork.querySelectorAll('.christmas-sprite')].entries()) {
+        const box = sprite.getBoundingClientRect();
+        const style = getComputedStyle(sprite);
+        const sourceX = style.backgroundPositionX === '100%' ? cell : 0;
+        const sourceY = style.backgroundPositionY === '100%' ? cell : 0;
+        const [pivotX, pivotY] = style.transformOrigin.split(' ').map(parseFloat);
+        const ledge = traceSurface(box, origin, 8, () => {
+          ink.drawImage(christmasImage, sourceX, sourceY, cell, cell, 0, 0, box.width, box.height);
+        });
+        surfaces.push(Object.assign(ledge, {
+          mover: liveSprites[index],
+          pivotX: ledge.left + pivotX,
+          pivotY: ledge.top + pivotY,
+        }));
+      }
+    }
+    return surfaces;
+  }
+
+  function updateArtworkPoses() {
+    for (const ledge of artLedges) {
+      const { mover, pivotX, pivotY } = ledge;
+      const motion = new DOMMatrixReadOnly(getComputedStyle(mover).transform);
+      ledge.pose = new DOMMatrix().translate(pivotX, pivotY).multiply(motion).translate(-pivotX, -pivotY);
+      ledge.inversePose = ledge.pose.inverse();
+    }
+  }
+
   function measureSnow() {
     width = hero.clientWidth;
     height = hero.clientHeight;
@@ -111,6 +169,10 @@ function collectHeroSnow(hero) {
       ink.translate(-viewBox.x, -viewBox.y);
       for (const path of social.querySelectorAll('path')) ink.fill(new Path2D(path.getAttribute('d')));
     }));
+
+    artLedges = traceArtwork(origin);
+    ledges.push(...artLedges);
+    updateArtworkPoses();
 
     for (const flake of flakes) {
       flake.element.style.visibility = '';
@@ -163,7 +225,9 @@ function collectHeroSnow(hero) {
       context.restore();
     }
 
-    for (const { left, top, surface, snow } of ledges) {
+    for (const { left, top, surface, snow, pose } of ledges) {
+      context.save();
+      if (pose && !outlined) context.transform(pose.a, pose.b, pose.c, pose.d, pose.e, pose.f);
       for (let start = 0; start < snow.length; start++) {
         if (!snow[start]) continue;
         let end = start;
@@ -217,6 +281,7 @@ function collectHeroSnow(hero) {
         }
         start = end;
       }
+      context.restore();
     }
   }
 
@@ -233,11 +298,15 @@ function collectHeroSnow(hero) {
       const pointY = previous.y + (y - previous.y) * progress;
       if (pointX < liveStart || pointX >= width) continue;
       for (const ledge of ledges) {
-        const column = Math.floor(pointX - ledge.left);
+        const point = { x: pointX, y: pointY };
+        const local = ledge.inversePose ? ledge.inversePose.transformPoint(point) : point;
+        const prior = ledge.inversePose ? ledge.inversePose.transformPoint(previous) : previous;
+        const column = Math.floor(local.x - ledge.left);
         const edge = ledge.surface[column];
         const contact = ledge.top + edge - ledge.snow[column];
-        if (edge >= 0 && previous.y < contact && pointY >= contact) {
-          if (!hit || contact < hit.contact) hit = { ledge, column, contact };
+        if (edge >= 0 && prior.y < contact && local.y >= contact) {
+          const worldY = ledge.pose ? ledge.pose.transformPoint({ x: local.x, y: contact }).y : contact;
+          if (!hit || worldY < hit.worldY) hit = { ledge, column, worldY };
         }
       }
     }
@@ -249,7 +318,9 @@ function collectHeroSnow(hero) {
           const next = column + direction * distance;
           const edge = ledge.surface[next];
           if (!(edge >= 0) || (distance && Math.abs(edge - ledge.surface[next - direction]) > 3)) break;
-          if (ledge.left + next < liveStart + 1) continue;
+          const contact = { x: ledge.left + next, y: ledge.top + edge };
+          const worldX = ledge.pose ? ledge.pose.transformPoint(contact).x : contact.x;
+          if (worldX < liveStart + 1) continue;
           const depth = (1 - distance / (radius + 1)) * flake.size * .48;
           ledge.snow[next] = Math.min(ledge.maxDepth, ledge.snow[next] + depth);
         }
@@ -274,6 +345,7 @@ function collectHeroSnow(hero) {
     if (!ground || hero.classList.contains('intro-frame')) return;
     const liveStart = parseFloat(getComputedStyle(divider).left);
     if (liveStart >= width) return;
+    updateArtworkPoses();
     let changed = false;
 
     for (const flake of flakes) {
@@ -301,10 +373,8 @@ function collectHeroSnow(hero) {
       flake.element.style.visibility = 'hidden';
       changed = true;
     }
-    if (changed) {
-      drawSnow(liveContext, false);
-      drawSnow(designContext, true);
-    }
+    if (changed || artLedges.some(ledge => ledge.snow.some(depth => depth > 0))) drawSnow(liveContext, false);
+    if (changed) drawSnow(designContext, true);
   }
 
   function updateSnowTimer() {
@@ -318,6 +388,8 @@ function collectHeroSnow(hero) {
     updateSnowTimer();
   }).observe(hero);
   document.fonts.ready.then(measureSnow);
+  christmasImage.addEventListener('load', measureSnow, { once: true });
+  christmasImage.src = '/media/hero/christmas-characters.webp';
   document.addEventListener('visibilitychange', updateSnowTimer);
   reducedMotion.addEventListener('change', () => {
     measureSnow();
