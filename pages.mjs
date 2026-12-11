@@ -122,14 +122,14 @@ function holidayOrnaments() {
   };
   const ornaments = [
     { shape: 'bauble', color: '#d71920', x: 15, y: 126 },
-    { shape: 'flake', color: '#192f43', x: 43, y: 66 },
-    { shape: 'gift', color: '#d71920', x: 74, y: 119 },
-    { shape: 'tree', color: '#192f43', x: 105, y: 87 },
-    { shape: 'flake', color: '#d71920', x: 130, y: 151 },
-    { shape: 'gift', color: '#192f43', x: 151, y: 47 },
-    { shape: 'bauble', color: '#d71920', x: 184, y: 111 },
-    { shape: 'tree', color: '#d71920', x: 213, y: 63 },
-    { shape: 'bauble', color: '#192f43', x: 248, y: 42 },
+    { shape: 'flake', color: '#192f43', x: 35, y: 66 },
+    { shape: 'gift', color: '#d71920', x: 57, y: 119 },
+    { shape: 'tree', color: '#192f43', x: 79, y: 87 },
+    { shape: 'flake', color: '#d71920', x: 97, y: 151 },
+    { shape: 'gift', color: '#192f43', x: 113, y: 47 },
+    { shape: 'bauble', color: '#d71920', x: 136, y: 111 },
+    { shape: 'tree', color: '#d71920', x: 156, y: 63 },
+    { shape: 'bauble', color: '#192f43', x: 181, y: 42 },
   ];
   return `<svg class="hero-ornaments" viewBox="0 0 264 268" aria-hidden="true" focusable="false">${ornaments.map(({ shape, color, x, y }) => `
     <g transform="translate(${x} 0)" color="${color}" fill="none" stroke="currentColor" stroke-width=".85" data-ornament="${shape}">
