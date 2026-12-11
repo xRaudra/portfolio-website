@@ -174,6 +174,12 @@ function home() {
     ${holidayOrnaments()}
     ${header('')}
     ${hero}
+    <div class="hero-christmas-scene" aria-hidden="true">
+      <span class="christmas-sprite christmas-tree"><i></i><i></i><i></i></span>
+      <span class="christmas-sprite christmas-penguin-coat"></span>
+      <span class="christmas-sprite christmas-penguin-cap"></span>
+      <span class="christmas-sprite christmas-penguin-chick"></span>
+    </div>
     <canvas class="hero-snow hero-snow-live hero-snow-settled" aria-hidden="true"></canvas>
     <canvas class="hero-snow hero-snow-design hero-snow-settled" aria-hidden="true"></canvas>
     <div class="design-overlay" aria-hidden="true"><div class="design-grid"></div><div class="ruler ruler-x"></div><div class="ruler ruler-y"></div><div class="measurements"></div><div class="inspect-guides"></div><span class="dimensions"></span></div>

@@ -61,6 +61,66 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 .circle { width: 48px; padding: 0; background: transparent; border: 1px solid #0002; }
 
 .hero { min-height: 100svh; position: relative; isolation: isolate; --split: 50%; }
+.hero-christmas-scene {
+  position: absolute;
+  z-index: 0;
+  left: clamp(8px, 1.8vw, 28px);
+  bottom: 3px;
+  width: clamp(142px, 23vw, 300px);
+  aspect-ratio: 1.48;
+  pointer-events: none;
+}
+.christmas-sprite {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  background-image: url('/media/hero/christmas-characters.webp');
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  transform-origin: 50% 90%;
+}
+.christmas-tree { left: 16%; bottom: 2%; width: 74%; background-position: 0 0; }
+.christmas-penguin-coat { left: -4%; bottom: -4%; width: 46%; background-position: 100% 0; }
+.christmas-penguin-cap { right: -1%; bottom: 7%; width: 42%; background-position: 0 100%; }
+.christmas-penguin-chick { right: -6%; bottom: -10%; width: 32%; background-position: 100% 100%; }
+.christmas-tree i {
+  position: absolute;
+  left: 46%;
+  top: 24%;
+  width: 3%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff4bb;
+  box-shadow: 0 0 5px 1px #ffd76a;
+  opacity: 0;
+}
+.christmas-tree i:nth-child(2) { left: 61%; top: 49%; }
+.christmas-tree i:nth-child(3) { left: 36%; top: 65%; }
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-penguin-coat { animation: christmas-bob 3.8s ease-in-out infinite; }
+  .christmas-penguin-cap { animation: christmas-bob 4.7s ease-in-out -1.2s infinite; }
+  .christmas-penguin-chick { animation: christmas-bob 3.2s ease-in-out -1.8s infinite; }
+  .christmas-tree { animation: christmas-tree-sway 7s ease-in-out infinite alternate; }
+  .christmas-tree i { animation: christmas-twinkle 3s ease-in-out infinite; }
+  .christmas-tree i:nth-child(2) { animation-delay: -.9s; }
+  .christmas-tree i:nth-child(3) { animation-delay: -1.8s; }
+}
+@keyframes christmas-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
+}
+@keyframes christmas-tree-sway {
+  from { transform: rotate(-.75deg); }
+  to { transform: rotate(.75deg); }
+}
+@keyframes christmas-twinkle {
+  0%, 100% { opacity: .05; transform: scale(.45); }
+  50% { opacity: .9; transform: scale(1); }
+}
+@media (max-width: 700px) {
+  .hero-christmas-scene { width: 142px; }
+  .hero > .hero-content { padding-bottom: 180px; }
+}
 .hero-ornament-layer {
   position: absolute;
   inset: 0;
@@ -1456,3 +1516,7 @@ body:has(.home-main) { background: #161616; }
 @keyframes med-result { 0%,70% { opacity:0; transform:translateY(5px); } 75%,100% { opacity:1; transform:none; } }
 @media(max-width:600px) { .med-chat-demo { padding:9px; } .med-chat-nav { padding-bottom:7px; } .med-question-grid { gap:5px; } .med-question { min-height:43px; padding:5px; gap:3px; } .med-msg { font-size:9px; padding:5px 7px; } .med-chat-conversation { gap:4px; } }
 @media(prefers-reduced-motion:reduce) { .skill.scene-visible .med-chat-demo * { animation:none !important; } }
+
+@media (max-width: 700px) {
+  .hero[data-hero] > .hero-controls { bottom: 111px; }
+}
