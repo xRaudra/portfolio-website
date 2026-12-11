@@ -307,11 +307,14 @@ if (hero) {
   const overlay = hero.querySelector('.measurements');
   const heroControls = hero.querySelector('.hero-controls');
   const inspect = heroControls.querySelector('[data-inspect]');
+  const liveButton = heroControls.querySelector('[data-side="live"]');
+  const exitLive = heroControls.querySelector('[data-live-exit]');
   const panel = hero.querySelector('.inspect-panel');
   const guides = hero.querySelector('.inspect-guides');
   const layerNames = ['Name', 'Work link', 'About link', 'LinkedIn icon', 'Heading / Display', 'Body', 'See the work', 'About'];
   const anchors = [...hero.querySelectorAll('.identity, nav a, [data-measure]')];
   let inspectionReturnSplit = 50;
+  let liveReturnSplit = 50;
   let split = 50;
   let touchDrag;
   let dividerGesture;
@@ -558,7 +561,7 @@ background: ${color};`,
     panel.inert = !enabled;
     inspect.setAttribute('aria-pressed', String(enabled));
     slider.disabled = enabled;
-    inspect.textContent = enabled ? 'Exit inspect' : 'Click to inspect';
+    inspect.textContent = enabled ? 'Exit Inspect' : 'Click to inspect';
     hovered = null;
     if (enabled) selectLayer(-1);
     else renderCanvas();
@@ -614,7 +617,7 @@ background: ${color};`,
   }
 
   function followPointer(event) {
-    if (event.pointerType !== 'mouse' || hero.matches('.intro-frame, .inspect, .split-dragging')) return;
+    if (event.pointerType !== 'mouse' || hero.matches('.intro-frame, .inspect, .live-page-mode, .split-dragging')) return;
     if (overHeader(event)) {
       centerForNavigation();
       return;
@@ -627,21 +630,21 @@ background: ${color};`,
 
   hero.addEventListener('pointermove', followPointer);
   hero.addEventListener('focusin', event => {
-    if (!hero.matches('.inspect, .split-dragging') && event.target.matches(':focus-visible') && header.contains(event.target)) {
+    if (!hero.matches('.inspect, .live-page-mode, .split-dragging') && event.target.matches(':focus-visible') && header.contains(event.target)) {
       centerForNavigation();
     }
   });
   hero.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse' || hero.matches('.intro-frame, .inspect, .split-dragging')) return;
+    if (event.pointerType !== 'mouse' || hero.matches('.intro-frame, .inspect, .live-page-mode, .split-dragging')) return;
     hero.classList.remove('split-following');
     setSplit(50);
   });
   slider.addEventListener('input', () => {
     hero.classList.remove('split-following');
-    if (!hero.classList.contains('inspect')) setSplit(Number(slider.value));
+    if (!hero.matches('.inspect, .live-page-mode')) setSplit(Number(slider.value));
   });
   hero.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || overHeader(event) || hero.matches('.intro-frame, .inspect, .live-edge')) return;
+    if (event.button !== 0 || overHeader(event) || hero.matches('.intro-frame, .inspect, .live-page-mode, .live-edge')) return;
     if (event.target.closest('a, button, input, .inspect-panel')) return;
     const bounds = divider.getBoundingClientRect();
     if (Math.abs(event.clientX - bounds.left - bounds.width / 2) > 13) return;
@@ -667,21 +670,37 @@ background: ${color};`,
     dividerGesture = undefined;
     hero.classList.remove('split-dragging');
   });
-  hero.querySelector('[data-side="design"]').addEventListener('click', () => toggleInspect(true));
-  heroControls.querySelector('[data-side="live"]').addEventListener('click', () => {
-    toggleInspect(false);
-    hero.classList.remove('split-following');
+  heroControls.querySelector('[data-side="design"]').addEventListener('click', () => {
+    toggleInspect(true);
+    inspect.focus();
+  });
+  liveButton.addEventListener('click', () => {
+    liveReturnSplit = split;
+    hero.classList.remove('split-following', 'controls-at-edge');
+    hero.classList.add('live-page-mode');
+    slider.disabled = true;
     setSplit(0);
-    heroControls.hidden = true;
+    exitLive.hidden = false;
+    exitLive.focus();
+  });
+  exitLive.addEventListener('click', () => {
+    hero.classList.remove('live-page-mode', 'controls-at-edge');
+    slider.disabled = false;
+    exitLive.hidden = true;
+    setSplit(liveReturnSplit);
+    liveButton.focus();
   });
   document.addEventListener('pointermove', event => {
-    if (heroControls.hidden && event.pointerType === 'mouse') heroControls.hidden = false;
+    if (event.pointerType !== 'mouse') return;
+    const edgeWidth = 16;
+    const atEdge = event.clientX < edgeWidth || event.clientX >= document.documentElement.clientWidth - edgeWidth;
+    hero.classList.toggle('controls-at-edge', atEdge);
   });
   hero.addEventListener('pointerdown', event => {
-    if (heroControls.hidden && event.pointerType !== 'mouse') heroControls.hidden = false;
+    if (event.pointerType !== 'mouse') hero.classList.remove('controls-at-edge');
   });
   document.addEventListener('keydown', event => {
-    if (heroControls.hidden && event.key === 'Tab') heroControls.hidden = false;
+    if (event.key === 'Tab') hero.classList.remove('controls-at-edge');
   });
   inspect.addEventListener('pointerdown', event => {
     if (event.pointerType === 'mouse' || hero.classList.contains('inspect')) return;
