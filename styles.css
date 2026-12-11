@@ -61,6 +61,17 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 .circle { width: 48px; padding: 0; background: transparent; border: 1px solid #0002; }
 
 .hero { min-height: 100svh; position: relative; isolation: isolate; --split: 50%; }
+.hero-ornaments {
+  position: absolute;
+  top: 77px;
+  left: var(--gutter);
+  width: clamp(156px, 17vw, 216px);
+  height: auto;
+  pointer-events: none;
+}
+@media (max-width: 960px) {
+  .hero > .hero-content { padding-top: max(106px, round(down, 8svh, 8px)); }
+}
 .hero-snow-defs { position: absolute; pointer-events: none; }
 .hero-snow { display: none; }
 @media (prefers-reduced-motion: no-preference) {

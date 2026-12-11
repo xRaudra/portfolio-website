@@ -109,6 +109,35 @@ function skillScene(type) {
   return artwork(type);
 }
 
+function holidayOrnaments() {
+  const branch = '<path d="M0-2V-8m0 2-2-2m2 2 2-2"/><circle cy="-9" r="1"/>';
+  const petal = '<path d="M0-2-2.2-5-1.7-9 0-11 1.7-9 2.2-5Z"/>';
+  const spokes = (count, shape) => Array.from({ length: count }, (_, i) =>
+    `<g transform="rotate(${i * 360 / count})">${shape}</g>`).join('');
+  const shapes = {
+    bauble: `<path d="M-2 0v3h4V0Z" fill="currentColor"/><circle cy="14" r="11" stroke-width="1.8"/><g transform="translate(0 14)" stroke-width=".65">${spokes(8, branch)}<circle r="1.4"/></g>`,
+    flake: `<g transform="translate(0 11)" stroke-width=".8">${spokes(10, petal)}<circle r="2.4"/></g>`,
+    gift: '<path d="M-11 9h22v5h-22zm1 6h20v13h-20z" fill="currentColor" stroke="none"/><path d="M0 9C-14 7-6-2 0 9 6-2 14 7 0 9 1-5-5-3 0 9Z"/><path d="M0 9v19" stroke="#fff" stroke-width="1.4"/>',
+    tree: '<path d="M0 0 6 8H4l5 7H7l5 8c-3 2-6 0-9 0v4h-5v-4c-4 0-7 2-10 0l5-8h-2l5-7h-2Z" fill="currentColor" stroke-linejoin="round"/>',
+  };
+  const ornaments = [
+    { shape: 'bauble', color: '#d71920', x: 15, y: 126 },
+    { shape: 'flake', color: '#192f43', x: 43, y: 66 },
+    { shape: 'gift', color: '#d71920', x: 74, y: 119 },
+    { shape: 'tree', color: '#192f43', x: 105, y: 87 },
+    { shape: 'flake', color: '#d71920', x: 130, y: 151 },
+    { shape: 'gift', color: '#192f43', x: 151, y: 47 },
+    { shape: 'bauble', color: '#d71920', x: 184, y: 111 },
+    { shape: 'tree', color: '#d71920', x: 213, y: 63 },
+    { shape: 'bauble', color: '#192f43', x: 248, y: 42 },
+  ];
+  return `<svg class="hero-ornaments" viewBox="0 0 264 174" aria-hidden="true" focusable="false">${ornaments.map(({ shape, color, x, y }) => `
+    <g color="${color}" fill="none" stroke="currentColor" stroke-width=".85" data-ornament="${shape}">
+      <path d="M${x} 0v${y}"/>
+      <g transform="translate(${x} ${y})">${shapes[shape]}</g>
+    </g>`).join('')}</svg>`;
+}
+
 function home() {
   const hero = `<div class="hero-content"><h1 data-measure="H1"><span>Craft.</span><span>Innovate.</span></h1><p data-measure="BODY">I’m Saurabh, a product designer who likes getting ideas out of Figma and into people’s hands.</p><div class="actions"><a class="pill primary" href="#work" data-measure="BUTTON 01">See the work</a><a class="pill" href="/about" data-measure="BUTTON 02">About <span aria-hidden="true">→</span></a></div></div>`;
   const snowShapes = [
@@ -138,7 +167,9 @@ function home() {
     </defs></svg>
     <div class="hero-snow hero-snow-live" aria-hidden="true">${snowflakes}</div>
     <div class="hero-snow hero-snow-design" aria-hidden="true">${snowflakes}</div>
-    ${header('')}${hero}
+    ${header('')}
+    ${holidayOrnaments()}
+    ${hero}
     <canvas class="hero-snow hero-snow-live hero-snow-settled" aria-hidden="true"></canvas>
     <canvas class="hero-snow hero-snow-design hero-snow-settled" aria-hidden="true"></canvas>
     <div class="design-overlay" aria-hidden="true"><div class="design-grid"></div><div class="ruler ruler-x"></div><div class="ruler ruler-y"></div><div class="measurements"></div><div class="inspect-guides"></div><span class="dimensions"></span></div>
