@@ -131,13 +131,15 @@ function holidayOrnaments() {
     { shape: 'tree', color: '#d71920', x: 156, y: 63 },
     { shape: 'bauble', color: '#192f43', x: 181, y: 42 },
   ];
-  return `<svg class="hero-ornaments" viewBox="0 0 264 268" aria-hidden="true" focusable="false">${ornaments.map(({ shape, color, x, y }) => `
+  const artwork = `<svg class="hero-ornaments" viewBox="0 0 264 268" focusable="false">${ornaments.map(({ shape, color, x, y }) => `
     <g transform="translate(${x} 0)" color="${color}" fill="none" stroke="currentColor" stroke-width=".85" data-ornament="${shape}">
       <g class="hero-ornament-swing">
         <path d="M0 0v${y + 94}"/>
         <g transform="translate(0 ${y + 94})">${shapes[shape]}</g>
       </g>
     </g>`).join('')}</svg>`;
+  return `<div class="hero-ornament-layer hero-ornament-live" aria-hidden="true">${artwork}</div>
+    <div class="hero-ornament-layer hero-ornament-design" aria-hidden="true">${artwork}</div>`;
 }
 
 function home() {

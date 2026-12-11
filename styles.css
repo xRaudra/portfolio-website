@@ -61,6 +61,22 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 .circle { width: 48px; padding: 0; background: transparent; border: 1px solid #0002; }
 
 .hero { min-height: 100svh; position: relative; isolation: isolate; --split: 50%; }
+.hero-ornament-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: clip-path 480ms cubic-bezier(.22,1,.36,1);
+}
+.hero-ornament-live { clip-path: inset(0 0 0 var(--split)); }
+.hero-ornament-design { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.hero:is(.split-dragging, .split-following, .intro-frame) .hero-ornament-layer { transition: none; }
+.hero-ornament-design :is(path, circle) {
+  fill: none;
+  stroke: #4876c0;
+  stroke-width: .8px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
 .hero-ornaments {
   position: absolute;
   top: 0;
@@ -72,15 +88,15 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 }
 .hero > .site-header { position: relative; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-ornament-swing {
+  .hero-ornament-live .hero-ornament-swing {
     transform-origin: 0 0;
     animation: hero-ornament-sway 4.8s ease-in-out -1.4s infinite alternate;
   }
-  .hero-ornaments > g:nth-child(even) .hero-ornament-swing {
+  .hero-ornament-live .hero-ornaments > g:nth-child(even) .hero-ornament-swing {
     animation-delay: -5.6s;
     animation-duration: 5.2s;
   }
-  .hero-ornaments > g:nth-child(3n) .hero-ornament-swing {
+  .hero-ornament-live .hero-ornaments > g:nth-child(3n) .hero-ornament-swing {
     animation-delay: -3.1s;
     animation-duration: 4.2s;
   }
