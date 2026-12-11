@@ -1,5 +1,4 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const santaRunwayEnd = .28;
 
 function collectHeroSnow(hero) {
   const liveCanvas = hero.querySelector('canvas.hero-snow-live');
@@ -11,17 +10,6 @@ function collectHeroSnow(hero) {
   const buttons = hero.querySelectorAll('.hero-content .actions .pill');
   const social = hero.querySelector('.site-header .social svg');
   const divider = hero.querySelector('.divider');
-  const liveArtwork = hero.querySelector('.hero-ornament-live');
-  const designArtwork = hero.querySelector('.hero-ornament-design');
-  const liveSprites = [...liveArtwork.querySelectorAll('.christmas-sprite')];
-  const liveOrnaments = [...liveArtwork.querySelectorAll('.hero-ornament-swing')];
-  const christmasImage = new Image();
-  const santa = liveArtwork.querySelector('.hero-santa');
-  const santaImage = santa.querySelector('img');
-  const hooves = [...santa.querySelectorAll('.hero-santa-leg')];
-  const powder = [];
-  let lastRunner;
-  let lastHooves = [];
   const liveContext = liveCanvas.getContext('2d');
   const designContext = designCanvas.getContext('2d');
   const mask = document.createElement('canvas');
@@ -34,7 +22,7 @@ function collectHeroSnow(hero) {
     size: parseFloat(element.style.getPropertyValue('--snow-size')),
   }));
   const groundStep = 4;
-  let width, height, ground, ledges, artLedges;
+  let width, height, ground, ledges;
   let visible = false;
   let timer;
 
@@ -94,64 +82,6 @@ function collectHeroSnow(hero) {
     });
   }
 
-  function traceArtwork(origin) {
-    const surfaces = [...designArtwork.querySelectorAll('.hero-ornament-swing')].map((ornament, index) => {
-      // Measure the stationary copy. Move the live snow with its ornament's pivot.
-      const body = ornament.querySelector(':scope > g');
-      const bounds = body.getBoundingClientRect();
-      const box = { left: bounds.left - 2, top: bounds.top - 2, width: bounds.width + 4, height: bounds.height + 4 };
-      const frame = ornament.getScreenCTM();
-      const ledge = traceSurface(box, origin, 5, () => {
-        for (const shape of body.querySelectorAll('path, circle')) {
-          const matrix = shape.getScreenCTM();
-          ink.setTransform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e - box.left, matrix.f - box.top);
-          const path = shape.matches('path') ? new Path2D(shape.getAttribute('d')) : new Path2D();
-          if (shape.matches('circle')) path.arc(shape.cx.baseVal.value, shape.cy.baseVal.value, shape.r.baseVal.value, 0, Math.PI * 2);
-          if (shape.getAttribute('fill') === 'currentColor') ink.fill(path);
-          if (shape.getAttribute('stroke') !== 'none') {
-            ink.lineWidth = Number(shape.getAttribute('stroke-width') || shape.parentElement.getAttribute('stroke-width') || .85);
-            ink.stroke(path);
-          }
-        }
-      });
-      return Object.assign(ledge, { mover: liveOrnaments[index], pivotX: frame.e - origin.left, pivotY: frame.f - origin.top });
-    });
-
-    if (christmasImage.naturalWidth) {
-      const cell = christmasImage.naturalWidth / 2;
-      for (const [index, sprite] of [...designArtwork.querySelectorAll('.christmas-sprite')].entries()) {
-        const box = sprite.getBoundingClientRect();
-        const style = getComputedStyle(sprite);
-        const sourceX = style.backgroundPositionX === '100%' ? cell : 0;
-        const sourceY = style.backgroundPositionY === '100%' ? cell : 0;
-        const [pivotX, pivotY] = style.transformOrigin.split(' ').map(parseFloat);
-        const ledge = traceSurface(box, origin, 8, () => {
-          ink.drawImage(christmasImage, sourceX, sourceY, cell, cell, 0, 0, box.width, box.height);
-        });
-        surfaces.push(Object.assign(ledge, {
-          mover: liveSprites[index],
-          pivotX: ledge.left + pivotX,
-          pivotY: ledge.top + pivotY,
-        }));
-      }
-    }
-    if (santaImage.naturalWidth) {
-      const box = { left: origin.left, top: origin.top, width: santa.offsetWidth, height: santa.offsetHeight };
-      const ledge = traceSurface(box, origin, 6, () => ink.drawImage(santaImage, 0, 0, box.width, box.height));
-      surfaces.push(Object.assign(ledge, { mover: santa, pivotX: 0, pivotY: 0, movesInDesign: true }));
-    }
-    return surfaces;
-  }
-
-  function updateArtworkPoses() {
-    for (const ledge of artLedges) {
-      const { mover, pivotX, pivotY } = ledge;
-      const motion = new DOMMatrixReadOnly(getComputedStyle(mover).transform);
-      ledge.pose = new DOMMatrix().translate(pivotX, pivotY).multiply(motion).translate(-pivotX, -pivotY);
-      ledge.inversePose = ledge.pose.inverse();
-    }
-  }
-
   function measureSnow() {
     width = hero.clientWidth;
     height = hero.clientHeight;
@@ -163,9 +93,6 @@ function collectHeroSnow(hero) {
       context.setTransform(scale, 0, 0, scale, 0, 0);
     }
     ground = new Float32Array(Math.ceil(width / groundStep) + 1);
-    lastRunner = undefined;
-    lastHooves = [];
-    powder.length = 0;
     const origin = hero.getBoundingClientRect();
     ledges = [...textSurfaces].flatMap(element => traceText(element, origin));
     for (const button of buttons) {
@@ -184,10 +111,6 @@ function collectHeroSnow(hero) {
       ink.translate(-viewBox.x, -viewBox.y);
       for (const path of social.querySelectorAll('path')) ink.fill(new Path2D(path.getAttribute('d')));
     }));
-
-    artLedges = traceArtwork(origin);
-    ledges.push(...artLedges);
-    updateArtworkPoses();
 
     for (const flake of flakes) {
       flake.element.style.visibility = '';
@@ -240,9 +163,7 @@ function collectHeroSnow(hero) {
       context.restore();
     }
 
-    for (const { left, top, surface, snow, pose, movesInDesign } of ledges) {
-      context.save();
-      if (pose && (!outlined || movesInDesign)) context.transform(pose.a, pose.b, pose.c, pose.d, pose.e, pose.f);
+    for (const { left, top, surface, snow } of ledges) {
       for (let start = 0; start < snow.length; start++) {
         if (!snow[start]) continue;
         let end = start;
@@ -296,7 +217,6 @@ function collectHeroSnow(hero) {
         }
         start = end;
       }
-      context.restore();
     }
   }
 
@@ -313,16 +233,11 @@ function collectHeroSnow(hero) {
       const pointY = previous.y + (y - previous.y) * progress;
       if (pointX < liveStart || pointX >= width) continue;
       for (const ledge of ledges) {
-        if (ledge.movesInDesign && !hero.matches('.santa-in-flight, .santa-parked')) continue;
-        const point = { x: pointX, y: pointY };
-        const local = ledge.inversePose ? ledge.inversePose.transformPoint(point) : point;
-        const prior = ledge.inversePose ? ledge.inversePose.transformPoint(previous) : previous;
-        const column = Math.floor(local.x - ledge.left);
+        const column = Math.floor(pointX - ledge.left);
         const edge = ledge.surface[column];
         const contact = ledge.top + edge - ledge.snow[column];
-        if (edge >= 0 && prior.y < contact && local.y >= contact) {
-          const worldY = ledge.pose ? ledge.pose.transformPoint({ x: local.x, y: contact }).y : contact;
-          if (!hit || worldY < hit.worldY) hit = { ledge, column, worldY };
+        if (edge >= 0 && previous.y < contact && pointY >= contact) {
+          if (!hit || contact < hit.contact) hit = { ledge, column, contact };
         }
       }
     }
@@ -334,9 +249,7 @@ function collectHeroSnow(hero) {
           const next = column + direction * distance;
           const edge = ledge.surface[next];
           if (!(edge >= 0) || (distance && Math.abs(edge - ledge.surface[next - direction]) > 3)) break;
-          const contact = { x: ledge.left + next, y: ledge.top + edge };
-          const worldX = ledge.pose ? ledge.pose.transformPoint(contact).x : contact.x;
-          if (worldX < liveStart + 1) continue;
+          if (ledge.left + next < liveStart + 1) continue;
           const depth = (1 - distance / (radius + 1)) * flake.size * .48;
           ledge.snow[next] = Math.min(ledge.maxDepth, ledge.snow[next] + depth);
         }
@@ -357,107 +270,11 @@ function collectHeroSnow(hero) {
     return true;
   }
 
-  function sweepSnow(left, right, liveStart, force) {
-    const start = Math.max(Math.ceil(liveStart / groundStep) + 1, Math.floor(left / groundStep));
-    const end = Math.min(ground.length - 1, Math.ceil(right / groundStep));
-    let removed = 0;
-    for (let column = start; column <= end; column++) {
-      const depth = ground[column];
-      const cut = depth * force;
-      if (cut < .06) continue;
-      ground[column] = Math.max(0, depth - cut - .1);
-      removed += cut;
-      if (column % 2 === 0 && powder.length < 80) {
-        powder.push({
-          x: column * groundStep,
-          y: height - depth,
-          vx: 22 + cut * 7 + Math.random() * 28,
-          vy: -24 - cut * 7 - Math.random() * 34,
-          size: Math.min(3, 1 + cut * .22),
-          age: 0,
-        });
-      }
-    }
-    return removed > 0;
-  }
-
-  function clearRunway(liveStart) {
-    const progress = santa.getAnimations().find(animation => animation.effect.target === santa)
-      ?.effect.getComputedTiming().progress;
-    if (progress == null || progress > santaRunwayEnd) {
-      lastRunner = undefined;
-      lastHooves = [];
-      return false;
-    }
-    const origin = hero.getBoundingClientRect();
-    const bounds = santa.getBoundingClientRect();
-    const runner = bounds.left - origin.left + bounds.width * .69;
-    let cleared = false;
-    if (lastRunner != null && runner < lastRunner) {
-      cleared = sweepSnow(runner - 2, lastRunner + 2, liveStart, .94);
-    }
-    lastRunner = runner;
-
-    lastHooves = hooves.map((hoof, index) => {
-      const point = new DOMPoint(Number(hoof.dataset.hoofX), Number(hoof.dataset.hoofY)).matrixTransform(hoof.getScreenCTM());
-      const x = point.x - origin.left;
-      const y = point.y - origin.top;
-      const previous = lastHooves[index];
-      const depth = ground[Math.round(x / groundStep)] || 0;
-      if (previous && y > previous.y + .1 && depth > 0 && y >= height - depth - 3) {
-        const struck = sweepSnow(Math.min(x, previous.x) - 3, Math.max(x, previous.x) + 3, liveStart, .67);
-        cleared = cleared || struck;
-      }
-      return { x, y };
-    });
-    return cleared;
-  }
-
-  function stepPowder() {
-    for (let index = powder.length - 1; index >= 0; index--) {
-      const flake = powder[index];
-      flake.age += .042;
-      flake.vy += 210 * .042;
-      flake.vx *= .94;
-      flake.x += flake.vx * .042;
-      flake.y += flake.vy * .042;
-      if (flake.y >= height || flake.age >= .55) powder.splice(index, 1);
-    }
-  }
-
-  function drawPowder() {
-    liveContext.save();
-    liveContext.fillStyle = '#fff';
-    liveContext.shadowColor = '#3335';
-    liveContext.shadowBlur = 1.7;
-    for (const flake of powder) {
-      liveContext.globalAlpha = Math.max(0, 1 - flake.age / .55);
-      liveContext.beginPath();
-      liveContext.ellipse(flake.x, flake.y, flake.size, flake.size * .7, .3, 0, Math.PI * 2);
-      liveContext.fill();
-    }
-    liveContext.restore();
-  }
-
   function tick() {
     if (!ground || hero.classList.contains('intro-frame')) return;
     const liveStart = parseFloat(getComputedStyle(divider).left);
-    const movingSantaSnow = hero.classList.contains('santa-in-flight')
-      && artLedges.some(ledge => ledge.movesInDesign && ledge.snow.some(depth => depth > 0));
-    if (liveStart >= width) {
-      lastRunner = undefined;
-      lastHooves = [];
-      if (movingSantaSnow || santa.classList.contains('snow-in-motion')) {
-        updateArtworkPoses();
-        drawSnow(designContext, true);
-      }
-      santa.classList.toggle('snow-in-motion', movingSantaSnow);
-      return;
-    }
-    updateArtworkPoses();
-    const hadPowder = powder.length > 0;
-    stepPowder();
-    let changed = clearRunway(liveStart);
+    if (liveStart >= width) return;
+    let changed = false;
 
     for (const flake of flakes) {
       const progress = flake.animation?.effect.getComputedTiming().progress;
@@ -484,12 +301,10 @@ function collectHeroSnow(hero) {
       flake.element.style.visibility = 'hidden';
       changed = true;
     }
-    if (changed || hadPowder || artLedges.some(ledge => ledge.snow.some(depth => depth > 0))) {
+    if (changed) {
       drawSnow(liveContext, false);
-      drawPowder();
+      drawSnow(designContext, true);
     }
-    if (changed || movingSantaSnow || santa.classList.contains('snow-in-motion')) drawSnow(designContext, true);
-    santa.classList.toggle('snow-in-motion', movingSantaSnow);
   }
 
   function updateSnowTimer() {
@@ -503,9 +318,6 @@ function collectHeroSnow(hero) {
     updateSnowTimer();
   }).observe(hero);
   document.fonts.ready.then(measureSnow);
-  christmasImage.addEventListener('load', measureSnow, { once: true });
-  if (!santaImage.complete) santaImage.addEventListener('load', measureSnow, { once: true });
-  christmasImage.src = '/media/hero/christmas-characters.webp';
   document.addEventListener('visibilitychange', updateSnowTimer);
   reducedMotion.addEventListener('change', () => {
     measureSnow();
@@ -513,122 +325,9 @@ function collectHeroSnow(hero) {
   });
 }
 
-function animateSanta(hero) {
-  const sleighs = [...hero.querySelectorAll('.hero-santa')];
-  const sleigh = sleighs[0];
-  const image = sleigh.querySelector('img');
-  const craft = hero.querySelector('.hero-content h1 > span');
-  const greeting = sleigh.querySelector('.hero-santa-greeting');
-  const duration = 9400;
-  let ride;
-  let ready = false;
-  let visible = false;
-  let parked = false;
-
-  function makeRoute() {
-    const bounds = hero.getBoundingClientRect();
-    const label = craft.getBoundingClientRect();
-    const width = sleigh.offsetWidth;
-    const height = sleigh.offsetHeight;
-    const center = bounds.width / 2;
-    const halfWidth = width / 2;
-    const halfHeight = height / 2;
-    // Align the painted runner, including the transparent sprite margin, to the ground.
-    const runway = bounds.height - halfHeight + height * (8 / 173) - .5;
-    const left = halfWidth + 10;
-    const right = bounds.width - halfWidth - 10;
-    const stop = label.top - bounds.top - halfHeight - greeting.offsetHeight - 9;
-    const headlineMiddle = label.top - bounds.top + label.height * .75;
-
-    const pose = (x, y, angle = 0, scale = 1, facing = 1) =>
-      `translate(${x}px, ${y}px) rotate(${angle}deg) scale(${scale * facing}, ${scale}) translate(${-halfWidth}px, ${-halfHeight}px)`;
-
-    // Run along the foot of the hero, then loop around the headline before parking.
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', [
-      `M ${center} ${runway}`,
-      `C ${center - width * .35} ${runway - 6}, ${left} ${runway - 34}, ${left} ${headlineMiddle}`,
-      `C ${left} ${stop + 12}, ${center - width * .55} ${stop - 24}, ${center} ${stop - 12}`,
-      `C ${center + width * .55} ${stop - 10}, ${right} ${stop + 16}, ${right} ${headlineMiddle + halfHeight}`,
-      `C ${right} ${headlineMiddle + halfHeight * 2.5}, ${right - width * .12} ${stop - 10}, ${center} ${stop}`,
-    ].join(' '));
-    const length = path.getTotalLength();
-    const ground = Array.from({ length: 21 }, (_, index) => {
-      const phase = index / 20;
-      const travel = phase * (2 + phase) / 3;
-      const x = bounds.width + halfWidth + (center - bounds.width - halfWidth) * travel;
-      return { transform: pose(x, runway), offset: phase * santaRunwayEnd };
-    });
-    const flight = Array.from({ length: 100 }, (_, index) => {
-      const phase = (index + 1) / 100;
-      const distance = length * Math.sin(phase * Math.PI / 2);
-      const point = path.getPointAtLength(distance);
-      const next = path.getPointAtLength(Math.min(length, distance + 5));
-      const direction = next.x > point.x ? -1 : 1;
-      const bank = Math.max(-10, Math.min(10, (next.y - point.y) * 2.4 * -direction));
-      const scale = 1 - Math.sin(phase * Math.PI) * .17;
-      return { transform: pose(point.x, point.y, bank, scale, direction), offset: santaRunwayEnd + phase * (1 - santaRunwayEnd) };
-    });
-    return { frames: [...ground, ...flight], landing: pose(center, stop) };
-  }
-
-  function land() {
-    parked = true;
-    const { landing } = makeRoute();
-    for (const animation of ride ?? []) animation.cancel();
-    ride = undefined;
-    for (const craft of sleighs) craft.style.transform = landing;
-    hero.classList.remove('santa-in-flight');
-    hero.classList.add('santa-parked');
-  }
-
-  function fly(time = 0) {
-    const { frames } = makeRoute();
-    for (const animation of ride ?? []) animation.cancel();
-    hero.classList.add('santa-in-flight');
-    ride = sleighs.map(craft => craft.animate(frames, { duration, fill: 'forwards' }));
-    const start = document.timeline.currentTime - time;
-    for (const animation of ride) animation.startTime = start;
-    ride[0].onfinish = land;
-  }
-
-  function startWhenVisible() {
-    if (!ready || !visible || parked || ride || hero.classList.contains('intro-frame')) return;
-    introObserver.disconnect();
-    viewportObserver.disconnect();
-    if (reducedMotion.matches) land();
-    else fly();
-  }
-
-  const introObserver = new MutationObserver(startWhenVisible);
-  introObserver.observe(hero, { attributes: true, attributeFilter: ['class'] });
-  const viewportObserver = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    startWhenVisible();
-  });
-  viewportObserver.observe(hero);
-  image.decode().then(async () => {
-    await document.fonts.ready;
-    ready = true;
-    startWhenVisible();
-  }).catch(() => {
-    introObserver.disconnect();
-    viewportObserver.disconnect();
-  });
-
-  new ResizeObserver(() => {
-    if (parked) land();
-    else if (ride) fly(ride[0].currentTime || 0);
-  }).observe(hero);
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches && ride) land();
-  });
-}
-
 const hero = document.querySelector('[data-hero]');
 if (hero) {
   collectHeroSnow(hero);
-  animateSanta(hero);
   const slider = hero.querySelector('.split-input');
   const divider = hero.querySelector('.divider');
   const overlay = hero.querySelector('.measurements');
@@ -1490,3 +1189,4 @@ if (wordmark) {
   new ResizeObserver(measureWordmark).observe(footer);
   document.fonts.ready.then(measureWordmark);
 }
+
