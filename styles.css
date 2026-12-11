@@ -64,7 +64,7 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 .hero-ornaments {
   position: absolute;
   top: 0;
-  left: var(--gutter);
+  left: clamp(6px, .68vw, 9px);
   width: clamp(156px, 17vw, 216px);
   height: auto;
   overflow: visible;
