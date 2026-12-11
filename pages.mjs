@@ -144,12 +144,31 @@ function holidayArtwork() {
       <span class="christmas-sprite christmas-penguin-cap"></span>
       <span class="christmas-sprite christmas-penguin-chick"></span>
     </div>`;
-  const santa = `<div class="hero-santa">
-      <img src="/media/hero/santa-sleigh.webp" width="738" height="173" alt="" decoding="async">
+  const legs = [
+    { pivot: [44, 104], toe: [19, 145], delay: 0, shape: 'M25 99 58 99 59 119 46 130 25 155 3 143 8 121Z' },
+    { pivot: [121, 111], toe: [174, 148], delay: -.24, shape: 'M107 106 139 105 150 118 184 139 181 156 148 153 118 131Z' },
+    { pivot: [219, 97], toe: [214, 132], delay: -.12, shape: 'M191 91 230 93 240 114 221 142 195 137 185 120Z' },
+    { pivot: [283, 104], toe: [326, 140], delay: -.36, shape: 'M268 100 299 97 315 114 334 136 329 153 300 148 279 122Z' },
+    { pivot: [377, 108], toe: [351, 149], delay: -.22, shape: 'M351 102 392 101 392 121 367 157 340 156 337 130Z' },
+    { pivot: [456, 115], toe: [490, 147], delay: -.46, shape: 'M438 107 476 107 498 127 505 152 474 159 453 137Z' },
+  ];
+  const movingSleigh = (side) => `<svg class="hero-santa-rig" viewBox="0 0 738 173" aria-hidden="true">
+    <defs>
+      <clipPath id="santa-deer-body-${side}"><path clip-rule="evenodd" d="M0 0H738V173H0Z ${legs.map(leg => leg.shape).join(' ')}"/></clipPath>
+      ${legs.map(({ shape }, index) => `<clipPath id="santa-deer-leg-${side}-${index}"><path d="${shape}"/></clipPath>`).join('')}
+    </defs>
+    <image href="/media/hero/santa-sleigh.webp" width="738" height="173" clip-path="url(#santa-deer-body-${side})"/>
+    ${legs.map(({ pivot, toe, delay }, index) => `<g class="hero-santa-leg" style="transform-origin:${pivot[0]}px ${pivot[1]}px;--gait-delay:${delay}s" data-hoof-x="${toe[0]}" data-hoof-y="${toe[1]}"><image href="/media/hero/santa-sleigh.webp" width="738" height="173" clip-path="url(#santa-deer-leg-${side}-${index})"/></g>`).join('')}
+  </svg>`;
+  const santa = (side) => `<div class="hero-santa">
+      <div class="hero-santa-art">
+        <img src="/media/hero/santa-sleigh.webp" width="738" height="173" alt="" decoding="async">
+        ${movingSleigh(side)}
+      </div>
       <span class="hero-santa-greeting">Merry Christmas</span>
     </div>`;
-  return `<div class="hero-ornament-layer hero-ornament-live" aria-hidden="true">${artwork}${scene}${santa}</div>
-    <div class="hero-ornament-layer hero-ornament-design" aria-hidden="true">${artwork}${scene}${santa}</div>`;
+  return `<div class="hero-ornament-layer hero-ornament-live" aria-hidden="true">${artwork}${scene}${santa("live")}</div>
+    <div class="hero-ornament-layer hero-ornament-design" aria-hidden="true">${artwork}${scene}${santa("design")}</div>`;
 }
 
 function home() {

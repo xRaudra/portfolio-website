@@ -1,4 +1,5 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const santaRunwayEnd = .28;
 
 function collectHeroSnow(hero) {
   const liveCanvas = hero.querySelector('canvas.hero-snow-live');
@@ -17,6 +18,10 @@ function collectHeroSnow(hero) {
   const christmasImage = new Image();
   const santa = liveArtwork.querySelector('.hero-santa');
   const santaImage = santa.querySelector('img');
+  const hooves = [...santa.querySelectorAll('.hero-santa-leg')];
+  const powder = [];
+  let lastRunner;
+  let lastHooves = [];
   const liveContext = liveCanvas.getContext('2d');
   const designContext = designCanvas.getContext('2d');
   const mask = document.createElement('canvas');
@@ -158,6 +163,9 @@ function collectHeroSnow(hero) {
       context.setTransform(scale, 0, 0, scale, 0, 0);
     }
     ground = new Float32Array(Math.ceil(width / groundStep) + 1);
+    lastRunner = undefined;
+    lastHooves = [];
+    powder.length = 0;
     const origin = hero.getBoundingClientRect();
     ledges = [...textSurfaces].flatMap(element => traceText(element, origin));
     for (const button of buttons) {
@@ -349,12 +357,96 @@ function collectHeroSnow(hero) {
     return true;
   }
 
+  function sweepSnow(left, right, liveStart, force) {
+    const start = Math.max(Math.ceil(liveStart / groundStep) + 1, Math.floor(left / groundStep));
+    const end = Math.min(ground.length - 1, Math.ceil(right / groundStep));
+    let removed = 0;
+    for (let column = start; column <= end; column++) {
+      const depth = ground[column];
+      const cut = depth * force;
+      if (cut < .06) continue;
+      ground[column] = Math.max(0, depth - cut - .1);
+      removed += cut;
+      if (column % 2 === 0 && powder.length < 80) {
+        powder.push({
+          x: column * groundStep,
+          y: height - depth,
+          vx: 22 + cut * 7 + Math.random() * 28,
+          vy: -24 - cut * 7 - Math.random() * 34,
+          size: Math.min(3, 1 + cut * .22),
+          age: 0,
+        });
+      }
+    }
+    return removed > 0;
+  }
+
+  function clearRunway(liveStart) {
+    const progress = santa.getAnimations().find(animation => animation.effect.target === santa)
+      ?.effect.getComputedTiming().progress;
+    if (progress == null || progress > santaRunwayEnd) {
+      lastRunner = undefined;
+      lastHooves = [];
+      return false;
+    }
+    const origin = hero.getBoundingClientRect();
+    const bounds = santa.getBoundingClientRect();
+    const runner = bounds.left - origin.left + bounds.width * .69;
+    let cleared = false;
+    if (lastRunner != null && runner < lastRunner) {
+      cleared = sweepSnow(runner - 2, lastRunner + 2, liveStart, .94);
+    }
+    lastRunner = runner;
+
+    lastHooves = hooves.map((hoof, index) => {
+      const point = new DOMPoint(Number(hoof.dataset.hoofX), Number(hoof.dataset.hoofY)).matrixTransform(hoof.getScreenCTM());
+      const x = point.x - origin.left;
+      const y = point.y - origin.top;
+      const previous = lastHooves[index];
+      const depth = ground[Math.round(x / groundStep)] || 0;
+      if (previous && y > previous.y + .1 && depth > 0 && y >= height - depth - 3) {
+        const struck = sweepSnow(Math.min(x, previous.x) - 3, Math.max(x, previous.x) + 3, liveStart, .67);
+        cleared = cleared || struck;
+      }
+      return { x, y };
+    });
+    return cleared;
+  }
+
+  function stepPowder() {
+    for (let index = powder.length - 1; index >= 0; index--) {
+      const flake = powder[index];
+      flake.age += .042;
+      flake.vy += 210 * .042;
+      flake.vx *= .94;
+      flake.x += flake.vx * .042;
+      flake.y += flake.vy * .042;
+      if (flake.y >= height || flake.age >= .55) powder.splice(index, 1);
+    }
+  }
+
+  function drawPowder() {
+    liveContext.save();
+    liveContext.fillStyle = '#fff';
+    liveContext.shadowColor = '#3335';
+    liveContext.shadowBlur = 1.7;
+    for (const flake of powder) {
+      liveContext.globalAlpha = Math.max(0, 1 - flake.age / .55);
+      liveContext.beginPath();
+      liveContext.ellipse(flake.x, flake.y, flake.size, flake.size * .7, .3, 0, Math.PI * 2);
+      liveContext.fill();
+    }
+    liveContext.restore();
+  }
+
   function tick() {
     if (!ground || hero.classList.contains('intro-frame')) return;
     const liveStart = parseFloat(getComputedStyle(divider).left);
     const movingSantaSnow = hero.classList.contains('santa-in-flight')
       && artLedges.some(ledge => ledge.movesInDesign && ledge.snow.some(depth => depth > 0));
     if (liveStart >= width) {
+      lastRunner = undefined;
+      lastHooves = [];
       if (movingSantaSnow || santa.classList.contains('snow-in-motion')) {
         updateArtworkPoses();
         drawSnow(designContext, true);
@@ -363,7 +455,9 @@ function collectHeroSnow(hero) {
       return;
     }
     updateArtworkPoses();
-    let changed = false;
+    const hadPowder = powder.length > 0;
+    stepPowder();
+    let changed = clearRunway(liveStart);
 
     for (const flake of flakes) {
       const progress = flake.animation?.effect.getComputedTiming().progress;
@@ -390,7 +484,10 @@ function collectHeroSnow(hero) {
       flake.element.style.visibility = 'hidden';
       changed = true;
     }
-    if (changed || artLedges.some(ledge => ledge.snow.some(depth => depth > 0))) drawSnow(liveContext, false);
+    if (changed || hadPowder || artLedges.some(ledge => ledge.snow.some(depth => depth > 0))) {
+      drawSnow(liveContext, false);
+      drawPowder();
+    }
     if (changed || movingSantaSnow || santa.classList.contains('snow-in-motion')) drawSnow(designContext, true);
     santa.classList.toggle('snow-in-motion', movingSantaSnow);
   }
@@ -436,7 +533,8 @@ function animateSanta(hero) {
     const center = bounds.width / 2;
     const halfWidth = width / 2;
     const halfHeight = height / 2;
-    const runway = bounds.height - halfHeight - 5;
+    // Align the painted runner, including the transparent sprite margin, to the ground.
+    const runway = bounds.height - halfHeight + height * (8 / 173) - .5;
     const left = halfWidth + 10;
     const right = bounds.width - halfWidth - 10;
     const stop = label.top - bounds.top - halfHeight - greeting.offsetHeight - 9;
@@ -457,9 +555,9 @@ function animateSanta(hero) {
     const length = path.getTotalLength();
     const ground = Array.from({ length: 21 }, (_, index) => {
       const phase = index / 20;
-      const x = bounds.width + halfWidth + (center - bounds.width - halfWidth) * phase;
-      const hop = Math.sin(phase * Math.PI * 10) ** 2 * 4;
-      return { transform: pose(x, runway - hop), offset: phase * .28 };
+      const travel = phase * (2 + phase) / 3;
+      const x = bounds.width + halfWidth + (center - bounds.width - halfWidth) * travel;
+      return { transform: pose(x, runway), offset: phase * santaRunwayEnd };
     });
     const flight = Array.from({ length: 100 }, (_, index) => {
       const phase = (index + 1) / 100;
@@ -469,7 +567,7 @@ function animateSanta(hero) {
       const direction = next.x > point.x ? -1 : 1;
       const bank = Math.max(-10, Math.min(10, (next.y - point.y) * 2.4 * -direction));
       const scale = 1 - Math.sin(phase * Math.PI) * .17;
-      return { transform: pose(point.x, point.y, bank, scale, direction), offset: .28 + phase * .72 };
+      return { transform: pose(point.x, point.y, bank, scale, direction), offset: santaRunwayEnd + phase * (1 - santaRunwayEnd) };
     });
     return { frames: [...ground, ...flight], landing: pose(center, stop) };
   }

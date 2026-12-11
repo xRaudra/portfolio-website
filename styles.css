@@ -73,7 +73,18 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 }
 .hero:is(.santa-in-flight, .santa-parked) .hero-santa { visibility: visible; }
 .hero-santa img { display: block; width: 100%; height: auto; }
-.hero-ornament-design .hero-santa img { filter: url(#hero-christmas-outline); }
+.hero-santa-art { position: relative; }
+.hero-ornament-design .hero-santa-art { filter: url(#hero-christmas-outline); }
+.hero-santa-rig { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; visibility: hidden; }
+.hero.santa-in-flight .hero-santa-art img { opacity: 0; }
+.hero.santa-in-flight .hero-santa-rig { visibility: visible; }
+.hero.santa-in-flight .hero-santa-leg { animation: santa-gallop 480ms var(--gait-delay) linear infinite; }
+@keyframes santa-gallop {
+  0%, 100% { transform: translateY(8px) rotate(-14deg); }
+  22% { transform: translateY(10px) rotate(12deg); }
+  49% { transform: translateY(7px) rotate(22deg); }
+  74% { transform: translateY(-3px) rotate(3deg); }
+}
 .hero-santa-greeting {
   position: absolute;
   top: 100%;
