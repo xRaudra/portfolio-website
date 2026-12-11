@@ -63,11 +63,31 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 .hero { min-height: 100svh; position: relative; isolation: isolate; --split: 50%; }
 .hero-ornaments {
   position: absolute;
-  top: 77px;
+  top: 0;
   left: var(--gutter);
   width: clamp(156px, 17vw, 216px);
   height: auto;
   pointer-events: none;
+}
+.hero > .site-header { position: relative; }
+.hero > .site-header .identity > * { width: max-content; background: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ornament-swing {
+    transform-origin: 0 0;
+    animation: hero-ornament-sway 4.8s ease-in-out -1.4s infinite alternate;
+  }
+  .hero-ornaments > g:nth-child(even) .hero-ornament-swing {
+    animation-delay: -5.6s;
+    animation-duration: 5.2s;
+  }
+  .hero-ornaments > g:nth-child(3n) .hero-ornament-swing {
+    animation-delay: -3.1s;
+    animation-duration: 4.2s;
+  }
+}
+@keyframes hero-ornament-sway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
 }
 @media (max-width: 960px) {
   .hero > .hero-content { padding-top: max(106px, round(down, 8svh, 8px)); }

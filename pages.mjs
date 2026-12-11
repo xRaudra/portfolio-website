@@ -131,10 +131,12 @@ function holidayOrnaments() {
     { shape: 'tree', color: '#d71920', x: 213, y: 63 },
     { shape: 'bauble', color: '#192f43', x: 248, y: 42 },
   ];
-  return `<svg class="hero-ornaments" viewBox="0 0 264 174" aria-hidden="true" focusable="false">${ornaments.map(({ shape, color, x, y }) => `
-    <g color="${color}" fill="none" stroke="currentColor" stroke-width=".85" data-ornament="${shape}">
-      <path d="M${x} 0v${y}"/>
-      <g transform="translate(${x} ${y})">${shapes[shape]}</g>
+  return `<svg class="hero-ornaments" viewBox="0 0 264 268" aria-hidden="true" focusable="false">${ornaments.map(({ shape, color, x, y }) => `
+    <g transform="translate(${x} 0)" color="${color}" fill="none" stroke="currentColor" stroke-width=".85" data-ornament="${shape}">
+      <g class="hero-ornament-swing">
+        <path d="M0 0v${y + 94}"/>
+        <g transform="translate(0 ${y + 94})">${shapes[shape]}</g>
+      </g>
     </g>`).join('')}</svg>`;
 }
 
@@ -167,8 +169,8 @@ function home() {
     </defs></svg>
     <div class="hero-snow hero-snow-live" aria-hidden="true">${snowflakes}</div>
     <div class="hero-snow hero-snow-design" aria-hidden="true">${snowflakes}</div>
-    ${header('')}
     ${holidayOrnaments()}
+    ${header('')}
     ${hero}
     <canvas class="hero-snow hero-snow-live hero-snow-settled" aria-hidden="true"></canvas>
     <canvas class="hero-snow hero-snow-design hero-snow-settled" aria-hidden="true"></canvas>
