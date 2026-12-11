@@ -1,13 +1,15 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function collectHeroSnow(hero) {
-  const canvas = hero.querySelector('.hero-snow-settled');
+  const liveCanvas = hero.querySelector('canvas.hero-snow-live');
+  const designCanvas = hero.querySelector('canvas.hero-snow-design');
   const layer = hero.querySelector('.hero-snow-live');
   const heading = hero.querySelector('.hero-content h1');
-  const context = canvas.getContext('2d');
+  const liveContext = liveCanvas.getContext('2d');
+  const designContext = designCanvas.getContext('2d');
   const mask = document.createElement('canvas');
   const ink = mask.getContext('2d', { willReadFrequently: true });
-  if (!context || !ink) return;
+  if (!liveContext || !designContext || !ink) return;
 
   const flakes = [...layer.children].map(element => ({
     element,
@@ -24,9 +26,11 @@ function collectHeroSnow(hero) {
     height = hero.clientHeight;
     if (!width || !height || reducedMotion.matches) return;
     const scale = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    context.setTransform(scale, 0, 0, scale, 0, 0);
+    for (const context of [liveContext, designContext]) {
+      context.canvas.width = Math.round(width * scale);
+      context.canvas.height = Math.round(height * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+    }
     ground = new Float32Array(Math.ceil(width / 4) + 1);
     const origin = hero.getBoundingClientRect();
 
@@ -68,14 +72,18 @@ function collectHeroSnow(hero) {
     }
   }
 
-  function drawSnow() {
+  function drawSnow(context, outlined) {
     context.clearRect(0, 0, width, height);
     const frost = context.createLinearGradient(0, height - 30, 0, height);
     frost.addColorStop(0, '#ffffff');
-    frost.addColorStop(1, '#c0dcf6');
+    frost.addColorStop(1, outlined ? '#c0dcf68c' : '#c0dcf6');
+    context.strokeStyle = '#4876c0';
+    context.lineWidth = .85;
+    context.lineJoin = 'round';
     context.beginPath();
     context.moveTo(0, height);
-    ground.forEach((depth, index) => context.lineTo(index * 4, height - depth));
+    ground.forEach((depth, index) => context.lineTo(index * 4, depth ? height - depth : height + 1));
+    if (outlined) context.stroke();
     context.lineTo(width, height);
     context.fillStyle = frost;
     context.fill();
@@ -100,7 +108,7 @@ function collectHeroSnow(hero) {
         const gradient = context.createLinearGradient(0, highest, 0, lowest);
         gradient.addColorStop(0, '#ffffff');
         gradient.addColorStop(.58, '#f4faff');
-        gradient.addColorStop(1, '#a8c9ea');
+        gradient.addColorStop(1, outlined ? '#a8c9ea99' : '#a8c9ea');
         context.fillStyle = gradient;
         context.beginPath();
         context.moveTo(...crest[0]);
@@ -108,6 +116,7 @@ function collectHeroSnow(hero) {
         contact.reverse().forEach(point => context.lineTo(...point));
         context.closePath();
         context.fill();
+        if (outlined) context.stroke();
         start = end;
       }
     }
@@ -115,7 +124,6 @@ function collectHeroSnow(hero) {
 
   function tick() {
     if (!ground || hero.classList.contains('intro-frame')) return;
-    const split = parseFloat(hero.style.getPropertyValue('--split') || '50') * width / 100;
     let changed = false;
 
     for (const flake of flakes) {
@@ -130,7 +138,7 @@ function collectHeroSnow(hero) {
       }
       if (flake.landed) continue;
       const x = flake.left * width + flake.drift * progress + flake.size / 2;
-      if (x < split || x >= width) continue;
+      if (x < 0 || x >= width) continue;
       const offset = -12 + flake.size * .8;
       const y = offset + (height + 24) * progress;
       const oldY = offset + (height + 24) * previous;
@@ -167,7 +175,10 @@ function collectHeroSnow(hero) {
       flake.element.style.visibility = 'hidden';
       changed = true;
     }
-    if (changed) drawSnow();
+    if (changed) {
+      drawSnow(liveContext, false);
+      drawSnow(designContext, true);
+    }
   }
 
   function updateSnowTimer() {
