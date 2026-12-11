@@ -131,9 +131,9 @@ function home() {
     <svg class="hero-snow-defs" width="0" height="0" aria-hidden="true"><defs>
       <radialGradient id="hero-snow-ice" cx="40%" cy="35%" r="70%">
         <stop stop-color="#fff"/>
-        <stop offset=".32" stop-color="#f5fbff"/>
-        <stop offset=".75" stop-color="#b6d8f9"/>
-        <stop offset="1" stop-color="#91bce6"/>
+        <stop offset=".35" stop-color="#fcfcfc"/>
+        <stop offset=".76" stop-color="#e7e7e7"/>
+        <stop offset="1" stop-color="#c5c5c5"/>
       </radialGradient>
     </defs></svg>
     <div class="hero-snow hero-snow-live" aria-hidden="true">${snowflakes}</div>

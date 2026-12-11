@@ -123,19 +123,35 @@ function collectHeroSnow(hero) {
 
   function drawSnow(context, outlined) {
     context.clearRect(0, 0, width, height);
-    const frost = context.createLinearGradient(0, height - 30, 0, height);
+    const maxDepth = Math.max(...ground);
+    const frost = context.createLinearGradient(0, height - Math.max(1, maxDepth), 0, height);
     frost.addColorStop(0, '#ffffff');
-    frost.addColorStop(1, outlined ? '#c0dcf68c' : '#c0dcf6');
+    frost.addColorStop(.48, outlined ? '#f7f7f7c9' : '#f7f7f7');
+    frost.addColorStop(1, outlined ? '#dededead' : '#e2e2e2');
     context.strokeStyle = '#4876c0';
     context.lineWidth = .85;
     context.lineJoin = 'round';
     context.beginPath();
-    context.moveTo(0, height);
-    ground.forEach((depth, index) => context.lineTo(index * groundStep, depth ? height - depth : height + 1));
+    context.moveTo(0, height + 1);
+    const crestY = (depth, index) => depth
+      ? height - depth + Math.min(depth * .16, .85) * (Math.sin(index * 1.7) + Math.sin(index * .61) * .4)
+      : height + 1;
+    ground.forEach((depth, index) => {
+      const next = ground[index + 1] ?? depth;
+      const y = crestY(depth, index);
+      context.quadraticCurveTo(index * groundStep, y, (index + .5) * groundStep, (y + crestY(next, index + 1)) / 2);
+    });
     if (outlined) context.stroke();
-    context.lineTo(width, height);
+    context.lineTo(width, height + 1);
     context.fillStyle = frost;
+    context.save();
+    if (!outlined) {
+      context.shadowColor = '#24242440';
+      context.shadowBlur = 4;
+      context.shadowOffsetY = -1;
+    }
     context.fill();
+    context.restore();
 
     for (const { left, top, surface, snow } of ledges) {
       for (let start = 0; start < snow.length; start++) {
@@ -156,15 +172,22 @@ function collectHeroSnow(hero) {
         }
         const gradient = context.createLinearGradient(0, highest, 0, lowest);
         gradient.addColorStop(0, '#ffffff');
-        gradient.addColorStop(.58, '#f4faff');
-        gradient.addColorStop(1, outlined ? '#a8c9ea99' : '#a8c9ea');
+        gradient.addColorStop(.5, '#f8f8f8');
+        gradient.addColorStop(1, outlined ? '#d1d1d1aa' : '#c9c9c9');
         context.fillStyle = gradient;
         context.beginPath();
         context.moveTo(...crest[0]);
         crest.forEach(point => context.lineTo(...point));
         contact.reverse().forEach(point => context.lineTo(...point));
         context.closePath();
+        context.save();
+        if (!outlined) {
+          context.shadowColor = '#26262645';
+          context.shadowBlur = 2;
+          context.shadowOffsetY = .7;
+        }
         context.fill();
+        context.restore();
         if (outlined) context.stroke();
         start = end;
       }

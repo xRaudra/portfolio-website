@@ -92,8 +92,8 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
     animation: none;
   }
   .hero-snow-live path { fill: url(#hero-snow-ice); }
-  .hero-snow-live > svg { filter: blur(.25px) drop-shadow(0 0 1px #8fb7de70); }
-  .hero-snow-live > svg:nth-child(3n) { opacity: .66; filter: blur(.75px); }
+  .hero-snow-live > svg { filter: blur(.18px) drop-shadow(.35px .8px .65px #30303046); }
+  .hero-snow-live > svg:nth-child(3n) { opacity: .72; filter: blur(.65px) drop-shadow(.2px .65px .6px #30303052); }
   .hero-snow-design path {
     fill: none;
     stroke: #4876c0;
