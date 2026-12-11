@@ -79,8 +79,8 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
     width: var(--snow-size);
     height: var(--snow-size);
     border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 2px #56698290;
+    background: #d0e8ff;
+    box-shadow: 0 0 2px #729ac290;
     opacity: .92;
     animation: hero-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
   }
