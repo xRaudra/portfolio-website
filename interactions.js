@@ -15,7 +15,7 @@ function collectHeroSnow(hero) {
     drift: parseFloat(element.style.getPropertyValue('--snow-drift')),
     size: parseFloat(element.style.getPropertyValue('--snow-size')),
   }));
-  let width, height, ground, ledges, caps;
+  let width, height, ground, ledges;
   let visible = false;
   let timer;
 
@@ -28,20 +28,28 @@ function collectHeroSnow(hero) {
     canvas.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
     ground = new Float32Array(Math.ceil(width / 4) + 1);
-    caps = [];
     const origin = hero.getBoundingClientRect();
 
-    // Rasterize each line at CSS-pixel resolution to find the top edge of its letterforms.
+    // Use the DOM's glyph origins and inline baseline to register the raster to the heading.
     ledges = [...heading.children].map(line => {
       const box = line.getBoundingClientRect();
+      const text = line.firstChild;
+      const marker = document.createElement('span');
+      marker.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      line.append(marker);
+      const baseline = marker.getBoundingClientRect().top - box.top;
+      marker.remove();
+
       mask.width = Math.ceil(box.width);
       mask.height = Math.ceil(box.height);
       const font = getComputedStyle(line);
       ink.font = [font.fontStyle, font.fontWeight, font.fontSize, font.fontFamily].join(' ');
-      ink.letterSpacing = font.letterSpacing;
-      const metrics = ink.measureText(line.textContent);
-      const baseline = (box.height + metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2;
-      ink.fillText(line.textContent, 0, baseline);
+      const range = document.createRange();
+      for (let index = 0; index < text.length; index++) {
+        range.setStart(text, index);
+        range.setEnd(text, index + 1);
+        ink.fillText(text.data[index], range.getBoundingClientRect().left - box.left, baseline);
+      }
       const pixels = ink.getImageData(0, 0, mask.width, mask.height).data;
       const surface = new Int16Array(mask.width).fill(-1);
       for (let y = 0; y < mask.height; y++) {
@@ -49,7 +57,7 @@ function collectHeroSnow(hero) {
           if (surface[x] < 0 && pixels[(y * mask.width + x) * 4 + 3] > 130) surface[x] = y;
         }
       }
-      return { left: box.left - origin.left, top: box.top - origin.top, surface };
+      return { left: box.left - origin.left, top: box.top - origin.top, surface, snow: new Float32Array(mask.width) };
     });
 
     for (const flake of flakes) {
@@ -72,14 +80,36 @@ function collectHeroSnow(hero) {
     context.fillStyle = frost;
     context.fill();
 
-    for (const cap of caps) {
-      const gradient = context.createLinearGradient(0, cap.y - cap.depth, 0, cap.y + 2);
-      gradient.addColorStop(0, '#ffffff');
-      gradient.addColorStop(1, '#a9cdef');
-      context.fillStyle = gradient;
-      context.beginPath();
-      context.ellipse(cap.x, cap.y - cap.depth * .35, cap.radius, cap.depth * .65, 0, 0, 2 * Math.PI);
-      context.fill();
+    for (const { left, top, surface, snow } of ledges) {
+      for (let start = 0; start < snow.length; start++) {
+        if (!snow[start]) continue;
+        let end = start;
+        while (snow[end + 1] && Math.abs(surface[end + 1] - surface[end]) < 4) end++;
+        const crest = [];
+        const contact = [];
+        let highest = Infinity;
+        let lowest = -Infinity;
+        for (let column = start; column <= end; column++) {
+          const y = top + surface[column];
+          const depth = snow[column] * (1 + Math.sin(column * .68) * .09);
+          crest.push([left + column, y - depth]);
+          contact.push([left + column, y + Math.min(2.6, depth * .45)]);
+          highest = Math.min(highest, y - depth);
+          lowest = Math.max(lowest, y + Math.min(2.6, depth * .45));
+        }
+        const gradient = context.createLinearGradient(0, highest, 0, lowest);
+        gradient.addColorStop(0, '#ffffff');
+        gradient.addColorStop(.58, '#f4faff');
+        gradient.addColorStop(1, '#a8c9ea');
+        context.fillStyle = gradient;
+        context.beginPath();
+        context.moveTo(...crest[0]);
+        crest.forEach(point => context.lineTo(...point));
+        contact.reverse().forEach(point => context.lineTo(...point));
+        context.closePath();
+        context.fill();
+        start = end;
+      }
     }
   }
 
@@ -104,19 +134,25 @@ function collectHeroSnow(hero) {
       const offset = -12 + flake.size * .8;
       const y = offset + (height + 24) * progress;
       const oldY = offset + (height + 24) * previous;
-      const ledge = ledges.find(({ left, top, surface }) => {
-        const edge = surface[Math.round(x - left)];
-        return edge >= 0 && oldY < top + edge && y >= top + edge;
+      const ledge = ledges.find(({ left, top, surface, snow }) => {
+        const column = Math.floor(x - left);
+        const edge = surface[column];
+        const contact = top + edge - snow[column];
+        return edge >= 0 && oldY < contact && y >= contact;
       });
       const bin = Math.round(x / 4);
       if (ledge) {
-        const edge = ledge.top + ledge.surface[Math.round(x - ledge.left)];
-        const nearby = caps.find(cap => Math.abs(cap.x - x) < 5 && Math.abs(cap.y - edge) < 4);
-        if (nearby) {
-          nearby.depth = Math.min(8, nearby.depth + .65);
-          nearby.radius = Math.min(9, nearby.radius + .4);
-        } else if (caps.length < 180) {
-          caps.push({ x, y: edge, depth: 2.5, radius: flake.size * .65 });
+        const column = Math.floor(x - ledge.left);
+        const radius = Math.ceil(flake.size * 1.7);
+        for (const direction of [-1, 1]) {
+          for (let distance = direction < 0 ? 0 : 1; distance <= radius; distance++) {
+            const next = column + direction * distance;
+            const previousColumn = next - direction;
+            const edge = ledge.surface[next];
+            if (!(edge >= 0) || (distance && Math.abs(edge - ledge.surface[previousColumn]) > 3)) break;
+            const depth = (1 - distance / (radius + 1)) * flake.size * .6;
+            ledge.snow[next] = Math.min(13, ledge.snow[next] + depth);
+          }
         }
       } else if (y >= height - ground[bin]) {
         for (let column = Math.max(0, bin - 7); column <= Math.min(ground.length - 1, bin + 7); column++) {
