@@ -209,18 +209,32 @@ const workMetadata = [
   ["Sieva | Matrack | Driver Safety Dashboard","2025","Lead UI/UX Designer","Live Portal"],
   ["MedGlobal360","Aug 2026","Product UX Researcher & App Designer","Prototype on Vercel"],
 ];
+const workNames = [
+  "Beyond Craft",
+  "SR Build Tech",
+  "Matrack ELD App",
+  "Fuel Near Me",
+  "Nexus",
+  "Matrack Subscription",
+  "Split UP",
+  "Geode Fit",
+  "Family 1st",
+  "Driver Safety Dashboard",
+  "MedGlobal360",
+];
 const workEntries = [...projects, ...projects.slice(0, 4)].map((project, index) => ({
   project,
   route: `${project.id}${index < projects.length ? '' : '-repeat'}-case-study`,
   details: workMetadata[index],
+  name: workNames[index] || project.name,
 }));
 
 function work() {
-  return `<main class="work-index"><h1>Work.</h1><ul class="projects">${workEntries.map(({ project: p, route }) => `
+  return `<main class="work-index"><h1>Work.</h1><ul class="projects">${workEntries.map(({ project: p, route, name }) => `
     <li class="project">
-      <a class="project-link" href="/${route}" aria-label="${p.name}, ${p.subtitle}">
+      <a class="project-link" href="/${route}" aria-label="${escapeAttribute(name)}, ${escapeAttribute(p.subtitle)}">
         <div class="project-art ${p.art}"><span class="badge">${p.badge}</span><div class="project-scene">${workPreview(p)}</div></div>
-        <div class="project-caption"><span class="monogram project-mark">${photo(projectMarks[p.id])}</span><div><h2>${p.name}</h2><p>${p.subtitle}</p></div>${p.locked ? '<span class="on-request">On request</span>' : ''}</div>
+        <div class="project-caption"><span class="monogram project-mark">${photo(projectMarks[p.id])}</span><div><h2>${escapeAttribute(name)}</h2><p>${p.subtitle}</p></div>${p.locked ? '<span class="on-request">On request</span>' : ''}</div>
       </a>
       ${['phones','chat','health','jira','fashion'].includes(p.art) ? '<button class="scene-toggle" aria-label="Pause preview motion" aria-pressed="false">Ⅱ</button>' : ''}
     </li>`).join('')}</ul><section class="work-end"><h2>Get in touch.</h2>${contacts()}</section></main>${footer()}`;
