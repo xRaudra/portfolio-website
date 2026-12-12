@@ -197,7 +197,8 @@ function workPreview(project) {
 }
 
 function work() {
-  return `<main class="work-index"><h1>Work.</h1><ul class="projects">${projects.map((p) => `
+  const workEntries = [...projects, ...projects.slice(0, 4)];
+  return `<main class="work-index"><h1>Work.</h1><ul class="projects">${workEntries.map((p) => `
     <li class="project">
       <a class="project-link" href="/${p.id}-case-study" aria-label="${p.name}, ${p.subtitle}">
         <div class="project-art ${p.art}"><span class="badge">${p.badge}</span><div class="project-scene">${workPreview(p)}</div></div>
