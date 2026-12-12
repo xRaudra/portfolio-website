@@ -198,7 +198,7 @@ function workPreview(project) {
 
 const workMetadata = [
   ["Beyond Craft | TRJ Partners","Dec 2026","Product Designer","Live portal · Enhancements in progress"],
-  ["SR Build Tech Pvt Ltd. Admin portal and website","Nov 2026","Product Designer & Developer","Live on domain"],
+  ["SR Build Tech Pvt Ltd.","Nov 2026","Product Designer & Developer","Live on domain"],
   ["Sieva | Matrack Inc. ELD App","2025","Lead UI/UX Designer","Live"],
   ["Sieva | Matrack Inc. Fuel Near Me","2026","Product Designer & Developer","Live App"],
   ["Nexus | Private Career Portal","Oct 2026","Product Designer & Developer","Live on Vercel"],
@@ -222,19 +222,25 @@ const workNames = [
   "Driver Safety Dashboard",
   "MedGlobal360",
 ];
-const workEntries = [...projects, ...projects.slice(0, 4)].map((project, index) => ({
+const workEntries = [...projects, ...projects.slice(0, 3)].map((project, index) => ({
   project,
   route: `${project.id}${index < projects.length ? '' : '-repeat'}-case-study`,
   details: workMetadata[index],
   name: workNames[index] || project.name,
+  projectType: index === 1 ? 'Business Management Portal' : undefined,
 }));
+workEntries.splice(2, 0, {
+  ...workEntries[1],
+  route: 'sr-build-tech-website-case-study',
+  projectType: 'Website',
+});
 
 function work() {
-  return `<main class="work-index"><h1>Work.</h1><ul class="projects">${workEntries.map(({ project: p, route, name }) => `
+  return `<main class="work-index"><h1>Work.</h1><ul class="projects">${workEntries.map(({ project: p, route, name, projectType }) => `
     <li class="project">
-      <a class="project-link" href="/${route}" aria-label="${escapeAttribute(name)}, ${escapeAttribute(p.subtitle)}">
+      <a class="project-link" href="/${route}" aria-label="${escapeAttribute(name)}, ${escapeAttribute(projectType || p.subtitle)}">
         <div class="project-art ${p.art}"><span class="badge">${p.badge}</span><div class="project-scene">${workPreview(p)}</div></div>
-        <div class="project-caption"><span class="monogram project-mark">${photo(projectMarks[p.id])}</span><div><h2>${escapeAttribute(name)}</h2><p>${p.subtitle}</p></div>${p.locked ? '<span class="on-request">On request</span>' : ''}</div>
+        <div class="project-caption"><span class="monogram project-mark">${photo(projectMarks[p.id])}</span><div><h2>${escapeAttribute(name)}</h2><p>${escapeAttribute(projectType || p.subtitle)}</p></div>${p.locked ? '<span class="on-request">On request</span>' : ''}</div>
       </a>
       ${['phones','chat','health','jira','fashion'].includes(p.art) ? '<button class="scene-toggle" aria-label="Pause preview motion" aria-pressed="false">Ⅱ</button>' : ''}
     </li>`).join('')}</ul><section class="work-end"><h2>Get in touch.</h2>${contacts()}</section></main>${footer()}`;
@@ -316,7 +322,7 @@ function about() {
   </main>${footer()}`;
 }
 
-function study(p, details) {
+function study(p, details, projectTitle = p.title) {
   const content = reference.studies[p.id];
   const article = content?.body.length ? content.body.join('') : (p.sections || []).map(([heading, copy, art]) => `<section class="study-section"><div class="study-text"><h2>${heading}</h2><p>${copy}</p></div>${art ? `<figure class="study-art ${art}">${artwork(art)}</figure>` : ''}</section>`).join('');
   const [client, year, role, status] = details || [p.client || p.name, p.year, p.role, p.status];
@@ -330,7 +336,7 @@ function study(p, details) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   const opening = p.id === 'uniquefit'
     ? `<section class="fashion-open"><h1>${p.title}</h1><div><article><h2>Project overview</h2><p>${p.intro[0]}</p><h2>Client</h2><p>${escapeAttribute(client)}</p>${photo('/media/case-studies/uniquefit/client-logo.png','Unique Fit','fashion-mark')}</article><article><h2>My role</h2><strong>${escapeAttribute(role)}</strong><p>User research, information architecture, wireframing, visual design and usability testing.</p></article><article><h2>Year</h2><p>${escapeAttribute(year)}</p><h2>Status</h2><p>${escapeAttribute(status)}</p></article></div></section>`
-    : `<section class="study-open"><dl>${meta.filter(([,v]) => v).map(([key,value]) => `<div><dt>${key}</dt><dd>${escapeAttribute(value)}</dd></div>`).join('')}</dl><div><h1>${p.title}</h1>${content?.intro?.length ? content.intro.join('') : p.intro.map(text => `<p>${text}</p>`).join('')}${appStore}${studyLinks}</div></section>`;
+    : `<section class="study-open"><dl>${meta.filter(([,v]) => v).map(([key,value]) => `<div><dt>${key}</dt><dd>${escapeAttribute(value)}</dd></div>`).join('')}</dl><div><h1>${projectTitle}</h1>${content?.intro?.length ? content.intro.join('') : p.intro.map(text => `<p>${text}</p>`).join('')}${appStore}${studyLinks}</div></section>`;
   const extraPreview = p.id === '3-stripes'
     ? `<figure class="reference-figure">${photo('/media/sketches/work/stripes/jira-backlog.webp','Jira backlog used in the project')}</figure>`
     : '';
@@ -350,7 +356,10 @@ export const routes = {
   agents: { title: 'Portfolio dossier — Independent recreation', render: agentsPage, standalone: true },
   'hss-demo': { title: 'Tara — Sandbox demo', render: demoPage, standalone: true },
   about: { title: 'About — Portfolio study', render: about },
-  ...Object.fromEntries(workEntries.map(({ project, route, details }) => [route, { title: `${project.name} — Portfolio study`, render: () => study(project, details) }])),
+  ...Object.fromEntries(workEntries.map(({ project, route, details, name, projectType }) => [route, {
+    title: `${projectType ? `${name} — ${projectType}` : project.name} — Portfolio study`,
+    render: () => study(project, details, projectType ? escapeAttribute(`${name} — ${projectType}`) : undefined),
+  }])),
 };
 
 export function renderPage(route, page) {
