@@ -29,7 +29,7 @@ const external = ' target="_blank" rel="noopener noreferrer"';
 const contactEmail = 'saurabh@spixelx.com';
 const linkedIn = 'https://www.linkedin.com/in/spenigma/';
 const github = 'https://github.com/xRaudra';
-const identity = '<a class="identity" href="/"><strong>Saurabh Pandey</strong><span>Sr. Product Designer</span></a>';
+const identity = '<a class="identity" href="/"><strong>Saurabh Pandey</strong><span>Lead Product Designer</span></a>';
 
 function header(route) {
   const nav = (url, text) => `<a href="/${url}"${route === url ? ' aria-current="page"' : ''}>${text}</a>`;
