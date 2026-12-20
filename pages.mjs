@@ -269,7 +269,7 @@ const certifications = [
   ['Ideation', 'Google UX Design · 2023'],
 ];
 const aboutMarks = {
-  'Beyond Craft': '/media/sketches/marks/Bc.png',
+  'Beyond Craft': '/media/sketches/marks/Bc%201.avif',
   Freelance: '/media/sketches/marks/freelance-sp.svg',
   'Sieva Networks Solutions Pvt. Ltd.': '/media/sketches/marks/sieva-networks.png',
   'Mach1 Digital Pvt. Ltd.': '/media/sketches/marks/mach1-digital-experience.png',
