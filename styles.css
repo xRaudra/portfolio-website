@@ -126,6 +126,10 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
 .divider { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; background: var(--blue); pointer-events: none; }
 .hero { touch-action: pan-y pinch-zoom; }
 .hero.split-dragging { cursor: ew-resize; user-select: none; }
+@media (max-width: 700px) and (pointer: coarse) {
+  .hero:not(.inspect, .live-page-mode, .intro-frame) .divider { pointer-events: auto; touch-action: none; }
+  .divider::before { content: ''; position: absolute; inset: 92px -21px 72px; }
+}
 .hero-controls { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .hero.controls-at-edge:not(.inspect, .live-page-mode) .hero-controls { visibility: hidden; }
 .hero.live-page-mode .hero-controls :is([data-side], [data-inspect]) { display: none; }
