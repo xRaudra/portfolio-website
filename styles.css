@@ -1096,6 +1096,7 @@ body:has(.home-main) { background: #161616; }
 }
 .about-record { display: flex; align-items: flex-start; gap: 16px; }
 .about-mark { width: 40px; height: 40px; flex: 0 0 40px; padding: 5px; object-fit: contain; background: #fff; border-radius: 11px; }
+.about-mark[src="/media/sketches/marks/agarwal-tiles-store.svg"] { background: transparent; }
 .about-mark[src^="/media/certifications/"] {
   align-self: center;
   padding: 0;
