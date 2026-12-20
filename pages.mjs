@@ -247,11 +247,13 @@ function work() {
 }
 
 const experience = [
+  ['Bc','Beyond Craft', ['Lead Product Designer','June 2026 - Present']],
   ['Sp','Freelance', ['Product Designer','Jun 2026 to present']],
   ['S','Sieva Networks Solutions Pvt. Ltd.', ['Lead UI/UX Designer','May 2023 to May 2026']],
   ['M','Mach1 Digital Pvt. Ltd.', ['UI/UX Designer','Aug 2022 to March 2023']],
   ['H','Hav Strategy Pvt Ltd.', ['Communication Designer','Jan 2022 to Jun 2022']],
   ['N','Neurologix Technology Pvt Ltd.', ['Web Designer','May 2020 to Dec 2021']],
+  ['Sp','Freelance', ['Graphics Designer','Jan 2019 - Mar 2020']],
 ];
 const education = [
   ['M.Com','Deen Dayal Upadhyaya Gorakhpur University, Gorakhpur, Uttar Pradesh · 2016 to 2018'],
@@ -267,6 +269,7 @@ const certifications = [
   ['Ideation', 'Google UX Design · 2023'],
 ];
 const aboutMarks = {
+  'Beyond Craft': '/media/sketches/marks/beyond-craft.png',
   Freelance: '/media/sketches/marks/freelance-sp.svg',
   'Sieva Networks Solutions Pvt. Ltd.': '/media/sketches/marks/sieva-networks.png',
   'Mach1 Digital Pvt. Ltd.': '/media/sketches/marks/mach1-digital-experience.png',
