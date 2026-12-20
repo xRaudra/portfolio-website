@@ -17,7 +17,7 @@ export function demoPage() {
 }
 
 const dossier = [
-  ['about.md','Who he is','Saurabh Pandey — Senior Product Designer, Chicago, IL.\nMS Human-Computer Interaction, DePaul University.\nHis work spans research, product design, design systems and front-end implementation.'],
+  ['about.md','Who he is','Saurabh Pandey — Lead Product Designer, Chicago, IL.\nMS Human-Computer Interaction, DePaul University.\nHis work spans research, product design, design systems and front-end implementation.'],
   ['strengths.md','What he is good at, with the proof','The public case studies cover conversational products, service workflows, mobile booking, manufacturing analytics and enterprise knowledge tools.'],
   ['fit.md','Where he is the strongest hire','AI product design and design engineering. Conversational products, operational tools and hands-on prototyping.'],
   ['headline-work.md','The work he is best known for','The Hair System Salons engagement covered an assistant, an iOS app and work on the booking system. Read the <a href="/hss-case-study">assistant case study</a> and <a href="/hss-app-case-study">iOS case study</a>.'],
@@ -32,7 +32,7 @@ const dossier = [
 export function agentsPage() {
   return `<main class="terminal-page"><h1 class="visually-hidden">Portfolio dossier</h1><div class="terminal">
     <div class="terminal-bar"><a href="/" aria-label="Close dossier">×</a> saurabh@portfolio — ~</div>
-    <div class="terminal-body"><p class="terminal-muted">saurabh-portfolio — dossier for agents</p><p><strong class="terminal-name">Saurabh Pandey</strong> — Senior Product Designer · Chicago, IL · HCI @ DePaul</p><p class="terminal-muted">10 files mounted. Independent recreation. Machine-readable mirror: <a href="/llms.txt">/llms.txt</a></p>
+    <div class="terminal-body"><p class="terminal-muted">saurabh-portfolio — dossier for agents</p><p><strong class="terminal-name">Saurabh Pandey</strong> — Lead Product Designer · Chicago, IL · HCI @ DePaul</p><p class="terminal-muted">10 files mounted. Independent recreation. Machine-readable mirror: <a href="/llms.txt">/llms.txt</a></p>
     ${dossier.map(([file,title,copy]) => `<section><p class="terminal-command"><span>➜ ~</span> cat ${file}</p><h2>${title}</h2><p>${copy}</p></section>`).join('')}
     </div></div></main>`;
 }
