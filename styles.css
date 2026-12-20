@@ -111,7 +111,7 @@ hr { border: 0; border-top: 1px solid #0002; margin: 10px 0; }
   to { transform: translate(var(--snow-drift), calc(100cqh + 24px)) rotate(var(--snow-turn)); }
 }
 .hero-content { display: flex; flex-direction: column; align-items: center; text-align: center; padding: round(down, 8svh, 8px) var(--gutter) 128px; }
-.hero h1 { display: flex; flex-direction: column; gap: min(18px, round(.16em, 4px)); font-size: round(clamp(64px, min(12.2vw, 37svh - 150px), 200px), 4px); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
+.hero h1 { display: flex; flex-direction: column; gap: min(16px, round(.16em, 4px)); font-size: round(clamp(64px, min(12.2vw, 37svh - 150px), 200px), 4px); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
 .hero-content p { max-width: 640px; margin: 48px 0; padding-inline: 48px; color: #1d1b1b9e; font-size: 24px; line-height: 32px; }
 .design-overlay { position: absolute; inset: 0; overflow: hidden; pointer-events: none; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
 .design-grid { position: absolute; inset: 0; background: #d2d2d319; }
