@@ -254,6 +254,7 @@ const experience = [
   ['H','Hav Strategy Pvt Ltd.', ['Communication Designer','Jan 2022 to Jun 2022']],
   ['N','Neurologix Technology Pvt Ltd.', ['Web Designer','May 2020 to Dec 2021']],
   ['Sp','Freelance', ['Graphics Designer','Jan 2019 - Mar 2020']],
+  ['A','Agarwal Tiles Firm', ['Store Manager (Full time)','Oct 2016 - Dec 2018']],
 ];
 const education = [
   ['M.Com','Deen Dayal Upadhyaya Gorakhpur University, Gorakhpur, Uttar Pradesh · 2016 to 2018'],
@@ -269,6 +270,7 @@ const certifications = [
   ['Ideation', 'Google UX Design · 2023'],
 ];
 const aboutMarks = {
+  'Agarwal Tiles Firm': '/media/sketches/marks/agarwal-tiles-store.svg',
   'Beyond Craft': '/media/sketches/marks/Bc%201.avif',
   Freelance: '/media/sketches/marks/freelance-sp.svg',
   'Sieva Networks Solutions Pvt. Ltd.': '/media/sketches/marks/sieva-networks.png',
