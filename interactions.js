@@ -670,21 +670,29 @@ background: ${color};`,
     if (!hero.matches('.inspect, .live-page-mode')) setSplit(Number(slider.value));
   });
   hero.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || overHeader(event) || hero.matches('.intro-frame, .inspect, .live-page-mode, .live-edge')) return;
+    if (event.button !== 0 || !event.isPrimary || overHeader(event) || hero.matches('.intro-frame, .inspect, .live-page-mode')) return;
+    if (event.pointerType === 'mouse' && hero.classList.contains('live-edge')) return;
     if (event.target.closest('a, button, input, .inspect-panel')) return;
     const bounds = divider.getBoundingClientRect();
-    if (Math.abs(event.clientX - bounds.left - bounds.width / 2) > 13) return;
+    const hitRadius = event.pointerType === 'mouse' ? 13 : 22;
+    if (Math.abs(event.clientX - bounds.left - bounds.width / 2) > hitRadius) return;
     event.preventDefault();
-    dividerGesture = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    const heroBounds = hero.getBoundingClientRect();
+    dividerGesture = {
+      id: event.pointerId, x: event.clientX, y: event.clientY, moved: false,
+      width: heroBounds.width, start: (bounds.left - heroBounds.left) / heroBounds.width * 100,
+    };
     hero.classList.add('split-dragging');
     hero.setPointerCapture(event.pointerId);
   });
   hero.addEventListener('pointermove', event => {
     if (dividerGesture?.id !== event.pointerId) return;
-    const distance = Math.hypot(event.clientX - dividerGesture.x, event.clientY - dividerGesture.y);
-    if (distance >= 6) dividerGesture.moved = true;
+    const delta = event.clientX - dividerGesture.x;
+    const distance = event.pointerType === 'mouse' ? Math.hypot(delta, event.clientY - dividerGesture.y) : Math.abs(delta);
+    if (distance >= (event.pointerType === 'mouse' ? 6 : 3)) dividerGesture.moved = true;
     if (!dividerGesture.moved) return;
-    if (overHeader(event)) centerForNavigation();
+    if (event.pointerType !== 'mouse') setSplit(dividerGesture.start + delta / dividerGesture.width * 100);
+    else if (overHeader(event)) centerForNavigation();
     else setFromPointer(event);
   });
   hero.addEventListener('pointerup', event => {
@@ -730,14 +738,16 @@ background: ${color};`,
   });
   inspect.addEventListener('pointerdown', event => {
     if (event.pointerType === 'mouse' || hero.classList.contains('inspect')) return;
-    touchDrag = { id: event.pointerId, x: event.clientX, moved: false };
+    touchDrag = { id: event.pointerId, x: event.clientX, start: split, width: hero.clientWidth, moved: false };
     inspect.setPointerCapture(event.pointerId);
   });
   inspect.addEventListener('pointermove', event => {
-    if (touchDrag?.id !== event.pointerId || (!touchDrag.moved && Math.abs(event.clientX - touchDrag.x) < 6)) return;
+    if (touchDrag?.id !== event.pointerId) return;
+    const delta = event.clientX - touchDrag.x;
+    if (!touchDrag.moved && Math.abs(delta) < 3) return;
     touchDrag.moved = true;
     hero.classList.add('split-dragging');
-    setFromPointer(event);
+    setSplit(touchDrag.start + delta / touchDrag.width * 100);
   });
   inspect.addEventListener('pointercancel', () => { touchDrag = undefined; });
   inspect.addEventListener('lostpointercapture', () => hero.classList.remove('split-dragging'));
