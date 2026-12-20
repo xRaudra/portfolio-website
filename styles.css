@@ -940,6 +940,16 @@ body:has(.home-main) { background: #161616; }
 
 .hero { --gutter: max(clamp(20px, 4vw, 56px), calc((100% - 1296px) / 2)); overflow: clip; }
 .hero-content { padding-top: calc(round(down, 8svh, 8px) + max(0px, round(down, 36.4svh - 369px, 8px))); }
+@media (max-width: 700px) {
+  .hero, .intro-ink { display: grid; grid-template-columns: minmax(0, 1fr); }
+  :is(.hero, .intro-ink) > :is(.site-header, .hero-content) { grid-area: 1 / 1; }
+  :is(.hero, .intro-ink) > .site-header { align-self: start; }
+  :is(.hero, .intro-ink) > .hero-content {
+    align-self: center;
+    margin-block: 92px;
+    padding-block: 0;
+  }
+}
 .hero-controls :is([data-inspect], [data-live-exit]) { touch-action: pan-y; }
 .hero.live-edge .divider { opacity: 0; }
 .hero.inspect .divider { pointer-events: none; }
