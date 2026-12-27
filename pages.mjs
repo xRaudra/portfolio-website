@@ -352,30 +352,25 @@ const originalStudyPaths = {
 
 const portfolioStudyStyles = `
 .portfolio-study {
-  --study-gap: clamp(8px, 2vw, 24px);
-  --study-width: min(1128px, calc(100% - 2 * var(--gutter)));
+  --study-inset: 56px;
+  --study-image-gap: 24px;
+  --study-width: min(1128px, calc(100% - 2 * var(--study-inset)));
 }
 .portfolio-study .study-open,
-.portfolio-study .study-text,
-.study-image-grid {
+.portfolio-study .study-text { padding-inline: var(--study-inset); }
+.portfolio-study .study-open dl { gap: 24px; }
+.portfolio-study .study-section { padding-top: 112px; }
+.study-image-group {
   width: var(--study-width);
-  margin-inline: auto;
-  padding-inline: 0;
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  column-gap: var(--study-gap);
-}
-.portfolio-study .study-open > dl { grid-column: span 2; }
-.portfolio-study .study-open > div { grid-column: span 6; }
-.portfolio-study .study-text > * { grid-column: 3 / -1; }
-.portfolio-study .study-text p { max-width: 68ch; }
-.study-image-grid {
-  margin-block: clamp(24px, 4vw, 48px) 0;
-  row-gap: var(--study-gap);
-  align-items: start;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--study-image-gap);
+  margin: 48px auto 0;
 }
 .study-image-slot {
-  grid-column: var(--slot-start) / span var(--slot-span);
+  flex: var(--slot-weight) 1 0;
+  max-width: var(--slot-width);
   margin: 0;
   min-width: 0;
 }
@@ -395,27 +390,27 @@ const portfolioStudyStyles = `
 .study-image-slot figcaption { padding-block-start: 8px; color: #555; font-size: 14px; }
 .portfolio-study .study-source { width: var(--study-width); margin: 32px auto 0; }
 .portfolio-study .study-source a { text-decoration: underline; }
+@media (max-width: 960px) {
+  .portfolio-study { --study-inset: 32px; }
+}
 @media (max-width: 680px) {
-  .portfolio-study .study-open > div { grid-column: 1 / -1; grid-row: 1; }
-  .portfolio-study .study-open > dl,
-  .portfolio-study .study-text > * { grid-column: 1 / -1; }
-  .portfolio-study .study-open { row-gap: 24px; }
-  .study-image-slot { grid-column: auto / span 4; }
-  .study-image-slot[data-wide] { grid-column: 1 / -1; }
+  .portfolio-study { --study-inset: 24px; --study-image-gap: 16px; }
+  .portfolio-study .study-section { padding-top: 72px; }
+  .study-image-group { flex-wrap: wrap; margin-top: 24px; }
+  .study-image-slot {
+    flex: 0 1 calc((100% - var(--study-image-gap)) / 2);
+    max-width: none;
+  }
+  .study-image-slot[data-wide] { flex-basis: 100%; }
 }
 `;
 
 function studyImageGroup(images) {
-  const columnsUsed = images.reduce((total, [span]) => total + span, 0);
-  let column = 1 + Math.floor((8 - columnsUsed) / 2);
-  return `<div class="study-image-grid">${images.map(([span, label]) => {
-    const start = column;
-    column += span;
-    return `<figure class="study-image-slot" style="--slot-start:${start};--slot-span:${span}"${span <= 3 ? ' data-narrow' : ''}${span >= 5 ? ' data-wide' : ''}>
+  return `<div class="study-image-group">${images.map(([size, label]) =>
+    `<figure class="study-image-slot" style="--slot-weight:${size};--slot-width:${size * 12.5}%"${size <= 3 ? ' data-narrow' : ''}${size >= 5 ? ' data-wide' : ''}>
       <div class="study-image-box">Image placeholder</div>
       <figcaption>${escapeAttribute(label)}</figcaption>
-    </figure>`;
-  }).join('')}</div>`;
+    </figure>`).join('')}</div>`;
 }
 
 function portfolioStudy(project, next) {
