@@ -270,7 +270,7 @@ function work() {
 
 const experience = [
   ['Bc','Beyond Craft', ['Lead Product Designer (Contract)','June 2026 - Present']],
-  ['Sp','Freelance', ['Product Designer','Jun 2026 to present']],
+  // ['Sp','Freelance', ['Product Designer','Jun 2026 to present']],
   ['S','Sieva Networks Solutions Pvt. Ltd.', ['Lead UI/UX Designer','May 2023 to May 2026']],
   ['M','Mach1 Digital Pvt. Ltd.', ['UI/UX Designer','Aug 2022 to March 2023']],
   ['H','Hav Strategy Pvt Ltd.', ['Communication Designer','Jan 2022 to Jun 2022']],
