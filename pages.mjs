@@ -26,7 +26,6 @@ const teamLogos = [
 ];
 
 const external = ' target="_blank" rel="noopener noreferrer"';
-const contactEmail = 'saurabh@spixelx.com';
 const linkedIn = 'https://www.linkedin.com/in/spenigma/';
 const github = 'https://github.com/xRaudra';
 const identity = '<a class="identity" href="/"><strong>Saurabh Pandey</strong><span>Lead Product Designer</span></a>';
@@ -49,9 +48,7 @@ function contact(homepage = false) {
     <h2>Let’s have coffee.</h2>
     <p class="contact-description">Tell me what you’re working on and what you’d like to get into people’s hands.</p>
     <div class="actions">
-      <a class="pill primary" href="mailto:${contactEmail}">${contactEmail}</a>
       <a class="pill" href="${linkedIn}"${external}>LinkedIn <span aria-hidden="true">↗</span></a>
-      <a class="pill" href="mailto:${contactEmail}?subject=Resume%20request" aria-label="Request resume by email">Resume ${socialIcon('resume')}</a>
     </div>
   </section>`;
 }
@@ -383,18 +380,6 @@ const projectWorkflows = {
   'medglobal360-case-study': ["Explore care options, request a quote, follow the plan.","The coordinator connects discovery to travel and treatment planning. Care Circle gives invited family a way to follow along."],
 };
 
-const originalStudyPaths = {
-  "matrack-eld-case-study": "matrack-eld-app",
-  "fuel-near-me-case-study": "matrack-fuel-near-me",
-  "nexus-case-study": "nexus",
-  "matrack-subscription-case-study": "matrack-inc.",
-  "split-up-case-study": "splitup",
-  "geode-fit-case-study": "geode-fit",
-  "family-1st-case-study": "family1st",
-  "driver-safety-dashboard-case-study": "matrack-driver-safety",
-  "medglobal360-case-study": "mg360"
-};
-
 const portfolioStudyStyles = `
 .portfolio-study {
   --study-inset: 56px;
@@ -440,8 +425,6 @@ const portfolioStudyStyles = `
 }
 .study-image-slot[data-narrow] .study-image-box { aspect-ratio: 9 / 16; }
 .study-image-caption { padding-block-start: 8px; color: #555; font-size: 14px; }
-.portfolio-study .study-source { width: var(--study-width); margin: 32px auto 0; }
-.portfolio-study .study-source a { text-decoration: underline; }
 @media (max-width: 960px) {
   .portfolio-study { --study-inset: 32px; }
 }
@@ -519,7 +502,6 @@ function optimizationResults() {
 }
 
 function portfolioStudy(project, next) {
-  const source = originalStudyPaths[project.route];
   const [workflow, workflowDetail] = projectWorkflows[project.route];
   const introDetail = `<p>${workflow ? `<strong>${escapeAttribute(workflow)}</strong> ` : ''}${escapeAttribute(workflowDetail)}</p>`;
   const story = projectStories[project.route].map(([heading, copy, images, items]) => {
@@ -533,7 +515,6 @@ function portfolioStudy(project, next) {
     <section class="study-open"><dl>${meta}</dl><div><h1>${escapeAttribute(project.title)}</h1><p>${escapeAttribute(project.intro)}</p>${introDetail}</div></section>
     ${project.route === "beyond-craft-web-optimization-case-study" ? optimizationResults() : ""}
     ${story}
-    ${source ? `<p class="study-source"><a href="https://spwork.framer.website/projects/${source}">Original project write-up</a></p>` : ''}
     <nav class="study-nav" aria-label="Case study navigation"><a class="pill primary" href="/${next.route}">Next: ${escapeAttribute(next.name)} →</a><a class="pill" href="/work">All work</a></nav>
     ${contact()}
   </main>${footer()}`;
@@ -582,8 +563,6 @@ const aboutMarks = {
 };
 
 const socialIcons = {
-  resume: '<path d="M7 3h7l4 4v14H7z M14 3v5h4 M10 12h5 M10 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
-  email: '<path d="M3 6h18v12H3z M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   linkedin: '<path fill="currentColor" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3zM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5c0-1.2-.3-2-1.5-2s-1.8.9-1.8 2v5h-3V9h3v1.3a3.3 3.3 0 0 1 2.9-1.5c2.6 0 3.4 1.7 3.4 4.1z"/>',
   github: '<path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>',
 };
@@ -604,8 +583,6 @@ function about() {
     <p>Leverages customer insights, behavioural analytics, and data to simplify complex workflows. Skilled in building design systems, cross-functional collaboration, and using AI-assisted tools to accelerate ideation, prototyping, and frontend implementation.</p>
     <p>At Sieva Networks, I worked on multiple SaaS products, including fleet management, subscription management and data-rich analytics dashboards. I also contributed to shared design systems, mentored a designer, and collaborated closely with product and engineering teams to take experiences from discovery through implementation.</p>
     <div class="actions">
-      <a class="pill primary" href="mailto:${contactEmail}?subject=Resume%20request" aria-label="Request resume by email">${socialIcon('resume')}Resume</a>
-      <a class="pill" href="mailto:${contactEmail}">${socialIcon('email')}Email</a>
       <a class="pill circle" href="${linkedIn}" aria-label="LinkedIn"${external}>${socialIcon('linkedin')}</a>
       <a class="pill circle" href="${github}" aria-label="GitHub"${external}>${socialIcon('github')}</a>
     </div></div>
@@ -625,16 +602,13 @@ function study(p, details, projectTitle = p.title) {
   const article = content?.body.length ? content.body.join('') : (p.sections || []).map(([heading, copy, art]) => `<section class="study-section"><div class="study-text"><h2>${heading}</h2><p>${copy}</p></div>${art ? `<figure class="study-art ${art}">${artwork(art)}</figure>` : ''}</section>`).join('');
   const [client, year, role, status] = details || [p.client || p.name, p.year, p.role, p.status];
   const meta = [['Client', client], ['Year', year], ['Role', role], ['Status', status], ['Scale', p.scale], ['Outcome', p.outcome]];
-  const appStore = p.id === 'hss-app' ? '<a class="pill primary" href="https://apps.apple.com/us/app/hair-system-salons/id6803756152" target="_blank" rel="noopener noreferrer">View on the App Store　↗</a>' : '';
   const studyLinks = p.id === 'hss'
-    ? '<div class="actions"><a class="pill primary" href="/hss-demo">Try the assistant</a><a class="pill" href="https://www.hairsystemsalons.com" target="_blank" rel="noopener noreferrer">See it on the live site ↗</a></div>'
-    : p.id === 'amn-healthcare'
-      ? '<div class="actions"><a class="pill" href="https://apps.apple.com/us/app/amn-passport-healthcare-jobs/id1476101853" target="_blank" rel="noopener noreferrer">Passport on the App Store ↗</a><a class="pill" href="https://www.amnhealthcare.com/technology/workforce/vendor-management-systems/" target="_blank" rel="noopener noreferrer">ShiftWise Flex ↗</a></div>'
-      : '';
+    ? '<div class="actions"><a class="pill primary" href="/hss-demo">Try the assistant</a></div>'
+    : '';
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   const opening = p.id === 'uniquefit'
     ? `<section class="fashion-open"><h1>${p.title}</h1><div><article><h2>Project overview</h2><p>${p.intro[0]}</p><h2>Client</h2><p>${escapeAttribute(client)}</p>${photo('/media/case-studies/uniquefit/client-logo.png','Unique Fit','fashion-mark')}</article><article><h2>My role</h2><strong>${escapeAttribute(role)}</strong><p>User research, information architecture, wireframing, visual design and usability testing.</p></article><article><h2>Year</h2><p>${escapeAttribute(year)}</p>${status ? `<h2>Status</h2><p>${escapeAttribute(status)}</p>` : ''}</article></div></section>`
-    : `<section class="study-open"><dl>${meta.filter(([,v]) => v).map(([key,value]) => `<div><dt>${key}</dt><dd>${escapeAttribute(value)}</dd></div>`).join('')}</dl><div><h1>${projectTitle}</h1>${content?.intro?.length ? content.intro.join('') : p.intro.map(text => `<p>${text}</p>`).join('')}${appStore}${studyLinks}</div></section>`;
+    : `<section class="study-open"><dl>${meta.filter(([,v]) => v).map(([key,value]) => `<div><dt>${key}</dt><dd>${escapeAttribute(value)}</dd></div>`).join('')}</dl><div><h1>${projectTitle}</h1>${content?.intro?.length ? content.intro.join('') : p.intro.map(text => `<p>${text}</p>`).join('')}${studyLinks}</div></section>`;
   const extraPreview = p.id === '3-stripes'
     ? `<figure class="reference-figure">${photo('/media/sketches/work/stripes/jira-backlog.webp','Jira backlog used in the project')}</figure>`
     : '';
@@ -665,7 +639,21 @@ export const routes = {
   }])),
 };
 
+function restrictPageLinks(markup) {
+  return markup.replace(/<a\b[^>]*\bhref=(["'])([^"']*)\1[^>]*>([\s\S]*?)<\/a>/gi,
+    (link, quote, href, label) => {
+      const destination = new URL(href, 'https://spixelx.com');
+      if (destination && ['https:', 'http:'].includes(destination.protocol) &&
+          ['spixelx.com', 'www.spixelx.com', 'linkedin.com', 'www.linkedin.com', 'github.com', 'www.github.com'].includes(destination.hostname)) {
+        return link;
+      }
+      if (['mailto:', 'tel:'].includes(destination?.protocol) || destination?.hostname === 'drive.google.com' ||
+          /^Read the (original thread|full request)/.test(label)) return '';
+      return label.replace(/\s*↗\s*$/, '');
+    });
+}
+
 export function renderPage(route, page) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Saurabh Pandey"><meta name="robots" content="noindex"><title>${page.title}</title><link rel="icon" type="image/png" sizes="64x64" href="/media/spixelx-favicon.png"><link rel="apple-touch-icon" href="/media/spixelx-favicon.png"><link rel="preload" href="/media/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css">${page.styles ? `<style>${page.styles}</style>` : ''}<script src="/interactions.js" defer></script></head><body>${route && !page.standalone ? header(route) : ''}${page.render()}</body></html>\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Saurabh Pandey"><meta name="robots" content="noindex"><title>${page.title}</title><link rel="icon" type="image/png" sizes="64x64" href="/media/spixelx-favicon.png"><link rel="apple-touch-icon" href="/media/spixelx-favicon.png"><link rel="preload" href="/media/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css">${page.styles ? `<style>${page.styles}</style>` : ''}<script src="/interactions.js" defer></script></head><body>${route && !page.standalone ? header(route) : ''}${restrictPageLinks(page.render())}</body></html>\n`;
 }
 
