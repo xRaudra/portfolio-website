@@ -205,15 +205,15 @@ const workEntries = [
   ["beyond-craft","Beyond Craft","Client portal for ongoing engagements","BC","#32251f","A client portal for work that keeps moving","When an engagement is already underway, clients need to know what changed and whether anything needs their attention. I worked on product design for the Beyond Craft and TRJ Partners portal, where that question shapes the way the client-facing experience is organized."],
   ["sr-build-tech-portal","SR Build Tech","Internal operations portal","SR","#263b4c","An internal portal for the work behind the business","I designed and built SR Build Tech’s Business Management Portal for staff handling recurring admin work. The central design question was how to help someone find the right record, make a change, and check what went through."],
   ["sr-build-tech-website","SR Build Tech","Public website for prospective customers","SR","#3b4032","A public website that helps prospects decide whether to get in touch","I designed and built SR Build Tech’s public website around a prospective customer’s first questions: what the company does, whether it fits their needs, and how to get in touch."],
-  ["matrack-eld","Matrack ELD App","Driver-facing electronic logging","ELD","#263550","Making a driver’s electronic log easier to read mid-shift","I led UI/UX design for Matrack’s ELD app at Sieva. The key design problem was making it clear what the log says now and what it recorded earlier, so drivers can check the right information during a shift."],
-  ["fuel-near-me","Fuel Near Me","Nearby fuel search","FN","#39442a","From a nearby fuel search to a station worth stopping at","I designed and developed Fuel Near Me for Sieva and Matrack. The job is simple to state: help someone compare nearby stations quickly enough to choose where to stop."],
-  ["nexus","Nexus","Private career workspace","NX","#3b3251","A clear way into a private career portal","I designed and developed Nexus for people who need to access a private career workspace. The design challenge was giving eligible visitors a clear path in and helping returning users find the task they came back to finish."],
-  ["matrack-subscription","Matrack Subscription","Subscription review and management","MS","#274044","Showing customers what their subscription covers today","I led UI/UX design for Matrack’s subscription portal at Sieva. The design question was how to help customers understand their current plan and review what a proposed change would affect before committing."],
-  ["split-up","Split UP","Shared expenses and group settlements","SU","#4a3349","Helping a group settle up when everyone paid for something different","I designed and built Split UP for expenses that stretch across several people and several bills. It accounts for different payers and people joining late, then shows each repayment alongside the bills that explain it."],
-  ["geode-fit","Geode Fit","Workout, diet, and progress web app","GF","#394736","One place to follow a workout, check a diet plan, and review progress","I designed and developed Geode Fit for people who return to the app at different points in their routine. I gave workouts, diet, and progress separate destinations and routed returning users past setup once onboarding was complete."],
-  ["family-1st","Family 1st","Family-facing app","F1","#244359","Helping families make sense of a quick check","I led UI/UX design for Family 1st at Sieva. The case study looks at a specific family-facing problem: how someone identifies the person they want to check on and understands when the information was last updated."],
-  ["driver-safety-dashboard","Driver Safety Dashboard","Fleet safety overview and event review","DS","#47352d","Helping fleet teams investigate what’s behind a safety trend","I led UI/UX design for Matrack’s Driver Safety Dashboard at Sieva. The design problem was how to take someone from a fleet-level signal to the driver or event behind it, while keeping the comparison in context."],
-  ["medglobal360","MedGlobal360","Healthcare discovery and coordination prototype","MG","#2d3d55","A care journey from first search to treatment planning","As Product UX Researcher and App Designer, I worked on MedGlobal360’s patient-facing prototype. It connects provider discovery to a quote request and a sample treatment plan, with separate paths for travel, documents, and caregivers."],
+  ["matrack-eld","Matrack ELD App","Driver-facing electronic logging","ELD","#263550","Making a driver’s electronic log easier to read mid-shift","I led a 15-week redesign of Matrack’s electronic logbook for commercial drivers. The job was to make Hours-of-Service clocks, inspections and roadside records easier to understand, while restricting interaction when the truck was moving."],
+  ["fuel-near-me","Fuel Near Me","Fuel price and IFTA app","FN","#39442a","One place to compare fuel prices and keep IFTA records","I redesigned Matrack’s fuel app around two recurring jobs for truckers: finding a lower-priced stop and keeping the records needed for quarterly IFTA reporting."],
+  ["nexus","Nexus","Private career workspace","NX","#3b3251","A clear way into a private career portal","I designed and built Nexus for my own workday. It brings communication, job search and reusable career information into one private workspace, with a different navigation mode for each kind of work."],
+  ["matrack-subscription","Matrack Subscription","Subscription review and management","MS","#274044","Spotting a GPS subscription at risk before service lapses","I led UI/UX design for Matrack’s GPS subscription dashboard. For a manager overseeing many devices, the first question is which renewal needs attention before a tracker loses service."],
+  ["split-up","Split UP","Shared expenses and group settlements","SU","#4a3349","Helping a group settle up when everyone paid for something different","I designed and built Split UP for meals and trips where several people pay and not everyone shares the same expenses. The main decision was to keep equal splitting fast while making uneven splits easy to record."],
+  ["geode-fit","Geode Fit","Workout, diet, and progress web app","GF","#394736","One place to follow a workout, check a diet plan, and review progress","I designed and built Geode Fit to connect workouts, food and progress around one goal. The web app gives each task its own place and uses a shared profile to keep the routine coherent."],
+  ["family-1st","Family 1st","Family GPS tracking app","F1","#244359","Putting the map first in a family GPS tracker","I led the redesign of Family1st’s GPS tracker at Sieva. Behavioral data changed the brief: the map was doing the work users came for, even though the previous app gave much of the screen to a dense statistics panel."],
+  ["driver-safety-dashboard","Driver Safety Dashboard","Fleet safety overview and event review","DS","#47352d","Helping fleet teams investigate what’s behind a safety trend","I led design for a dashboard that turns Matrack’s AI dashcam alerts into a fleet safety score, a risk breakdown and a short list of drivers who need a closer look."],
+  ["medglobal360","MedGlobal360","Healthcare discovery and coordination prototype","MG","#2d3d55","A care journey from first search to treatment planning","I designed MedGlobal360’s prototype for people considering treatment in India. It brings provider discovery, a human coordinator and the travel and treatment journey into one experience."],
 ].map(([slug, name, type, mark, color, title, intro], index) => ({
   route: `${slug}-case-study`,
   name, type, mark, color, title, intro,
@@ -242,134 +242,193 @@ function work() {
 
 const projectStories = {
   'beyond-craft-case-study': [
-    ["A place for ongoing client work","I worked as a Product Designer on the client portal for Beyond Craft and TRJ Partners. The portal is an ongoing product. The design challenge is how to give a returning client useful context without making them piece together the history of an engagement each time they open it.","Portal landing screen"],
+    ["A place for ongoing client work","I worked as a Product Designer on the client portal for Beyond Craft and TRJ Partners. The portal is an ongoing product. The design challenge is how to give a returning client useful context without making them piece together the history of an engagement each time they open it.",[[8,"Client portal landing screen"]]],
     ["What a returning client needs first","A client opening a portal usually has a question about something already in motion. What belongs to this engagement? Has anything changed? Is there a decision waiting for me? Those questions establish a hierarchy for the first screen, with the current situation ahead of the background that explains it."],
-    ["From a summary to a decision","An overview is useful when it can point to the detail behind it. The design question is how much to show at each level. A summary should give clients enough context to choose a next step. The detail view is where they can review the material and understand what the step would mean.","Overview and engagement detail side by side"],
+    ["From a summary to a decision","An overview is useful when it can point to the detail behind it. The design question is how much to show at each level. A summary should give clients enough context to choose a next step. The detail view is where they can review the material and understand what the step would mean.",[[4,"Engagement overview"],[4,"Engagement detail"]]],
     ["Making states easy to distinguish","A client should be able to tell the difference between work that is still moving, work waiting for a decision, and work that is complete. Labels need to describe what those states mean to the client. If a state calls for action, the most useful label says who needs to act and what they need to do."],
     ["What changes during an engagement","A portal may see the same client at different moments: when a project begins, when a decision is due, and after part of the work is complete. Each visit has a different reason. The entry view has to make space for those differences, so a client can get to the current issue while still having a way to find the earlier material behind it."],
     ["Handing an update across the team","A useful update answers what happened, where the relevant material lives, and whether anyone has to do something now. That structure matters when someone on the client side shares it with a colleague who has less context. The update should still make sense when it is read by someone who was absent from the original conversation."],
     ["What shipped","The client portal is live. My contribution is product design for the client experience, with enhancements still in progress."],
   ],
   'sr-build-tech-portal-case-study': [
-    ["The work behind the public website","I designed and developed the Business Management Portal for SR Build Tech Pvt Ltd. The portal serves an internal audience. Its design problem is about helping staff move through recurring administrative work and stay oriented as they move between an overview and individual records.","Portal home or work queue"],
+    ["The work behind the public website","I designed and developed the Business Management Portal for SR Build Tech Pvt Ltd. The portal serves an internal audience. Its design problem is about helping staff move through recurring administrative work and stay oriented as they move between an overview and individual records.",[[8,"Portal home and work queue"]]],
     ["Finding the record is part of the task","An administrative task often starts with a search for an existing record. The first view needs to give staff enough information to identify the right item. The detail view can then show the fuller context. The trade-off is how much information is useful at a glance before the overview becomes difficult to scan."],
-    ["Reading and editing have different needs","When staff open a record, they may only need to check a value. When they edit it, they need to know what can change and when that change takes effect. A useful design makes the transition clear and keeps enough context visible for the person to confirm they are updating the right record.","Record overview and edit state"],
+    ["Reading and editing have different needs","When staff open a record, they may only need to check a value. When they edit it, they need to know what can change and when that change takes effect. A useful design makes the transition clear and keeps enough context visible for the person to confirm they are updating the right record.",[[5,"Record overview"],[3,"Edit state"]]],
     ["Feedback that survives the next action","Consider a staff member who saves an update and immediately moves to another record. A brief confirmation helps in the moment. The saved value in the record is what lets them check the result later. A failed save has a different job: tell them what needs attention and keep the information they already entered."],
     ["Handling the exceptions in an everyday workflow","Routine administration usually has a straightforward path until a record is incomplete or a decision depends on someone else. Those exceptions belong in the design because they determine how much time staff spend recovering. A clear missing value or pending action gives the next person a useful starting point when the work comes back to them."],
     ["The difference between an empty list and a failed request","An empty view can mean there is no work in the current filter. A loading error means the portal could not check. Those states need different wording and different next steps. One might suggest clearing a filter. The other should offer a retry while keeping enough of the surrounding context for staff to continue."],
     ["What shipped","I took the internal portal from design into development. It is live on its own domain."],
   ],
   'sr-build-tech-website-case-study': [
-    ["A first visit to SR Build Tech","I designed and developed the public website for SR Build Tech Pvt Ltd. The website is often the first place a prospective customer can learn about the company. It needs to say what the business does in language that makes sense to someone arriving without any prior context.","Desktop homepage"],
+    ["A first visit to SR Build Tech","I designed and developed the public website for SR Build Tech Pvt Ltd. The website is often the first place a prospective customer can learn about the company. It needs to say what the business does in language that makes sense to someone arriving without any prior context.",[[5,"Desktop homepage"],[3,"Mobile homepage"]]],
     ["From the landing page to a useful detail","Someone visiting a business website may be comparing options or checking whether the company can help with a specific need. A useful page lets that person move from a plain company overview to the detail that answers the question. Page headings carry much of that work, especially when a visitor is scanning."],
-    ["Writing for the point of contact","Once a visitor has enough context, the next step should be easy to identify. In an enquiry flow, the wording needs to make clear what the visitor can ask about and how the contact will happen. The useful information at that moment is different from the information at the top of the homepage.","Service detail and enquiry path"],
+    ["Writing for the point of contact","Once a visitor has enough context, the next step should be easy to identify. In an enquiry flow, the wording needs to make clear what the visitor can ask about and how the contact will happen. The useful information at that moment is different from the information at the top of the homepage.",[[4,"Service detail"],[4,"Enquiry path"]]],
     ["Keeping the message intact on a phone","A narrow screen changes the order in which visitors encounter information. The heading and supporting text need to make sense in sequence. The same applies to a call to action: the visitor should have the context they need before reaching it, even when a visual that sits beside it on desktop moves below."],
     ["Helping visitors arrive from different places","A company website has several entry points. Someone who arrives from search may land on an interior page without seeing the homepage. The page needs enough company context to orient them and an obvious route to related information or contact. A visitor should not have to start over to understand whether they are in the right place."],
     ["The link between the copy and the build","Designing and developing the site makes the content hierarchy part of the implementation. Text has to read in a sensible order at narrow widths, links need meaningful names, and contact actions must remain usable when a visitor skims the page. Those choices affect whether the design still works when the layout changes."],
     ["What shipped","The website is live on its own domain. I owned its design and development as a separate project from the internal Business Management Portal."],
   ],
   'matrack-eld-case-study': [
-    ["Electronic logs in the middle of a shift","I led UI/UX design on the Matrack ELD App at Sieva in 2025. Electronic logging sits inside a driver's working day. The interface needs to help someone resume a task quickly and understand the state they are looking at before they make a change.","Driver home and current duty status"],
-    ["Making time legible","A status and the time attached to it answer two different questions. One tells a driver what the log currently says. The other tells them when that state began. Displaying both in a readable hierarchy matters when someone has only a moment to check the screen."],
-    ["Checking the record before moving on","Changing a duty status and reviewing a log have different consequences. A change is an action in the moment. A review calls for enough context to notice a gap or an unexpected entry. A good review screen makes the date, order of events, and current state easy to distinguish.","Duty-status flow and daily log review"],
-    ["Words that carry operational meaning","Labels in a logging tool need to stay consistent from the status view to the log. A familiar term can lose its meaning if the next screen uses a different label for the same state. Confirmation copy also needs to say what was recorded so a driver can verify it before returning to work."],
-    ["Current state and earlier events","The current status has to remain immediately recognizable even when a driver opens the log to check a previous entry. History needs a clear reading order, while the active state needs a stable place. That distinction helps the driver recognize whether they are reading what already happened or about to change what the log records now."],
+    ["What support tickets could tell us","I used Jobs-to-be-Done and a Value Proposition Canvas to connect compliance tasks to drivers’ needs. Stakeholder and support sessions clarified the workflows, and recurring tickets gave us behavioral evidence of confusion. I kept driver preferences inferred from those conversations separate from regulatory requirements. Those preferences still needed direct testing."],
+    ["A different screen when the truck moves","I designed driving mode to disable touch in motion. It reduces the display to oversized Hours-of-Service clocks and a fuel gauge, with alerts delivered by voice. Parked drivers can return to the full interface for tasks that need interaction.",[[4,"Parked dashboard and Hours-of-Service clocks"],[4,"Locked driving mode"]]],
+    ["From a fuel percentage to a tank gauge","The gauge shows combined fuel across both tanks, estimated range and a low-DEF warning. It brings related information into one view, so the remaining fuel and its implications can be read together.",[[3,"Tank gauge and low-DEF warning"]]],
+    ["Guided steps for work with consequences","Inspections, log certification and roadside handoffs need more context than a quick status check. The redesign breaks those tasks into guided flows. Clear labels for a recorded defect, a certified log or a sent transfer identify exactly what has happened.",[[2,"Inspection entry"],[2,"Log certification"],[2,"Roadside transfer confirmation"]]],
+    ["Checking the record before moving on","Changing a duty status and reviewing a log have different consequences. A change is an action in the moment. A review calls for enough context to notice a gap or an unexpected entry. A good review screen makes the date, order of events, and current state easy to distinguish."],
     ["Recovering after an interruption","Electronic logging fits around other work, so it is useful to consider what happens when a driver leaves halfway through a task. On return, the interface needs to indicate whether the action was recorded, is still being edited, or requires attention. That is a different problem from making the initial action easy to find."],
-    ["What shipped","Matrack’s ELD app is live. My contribution was leading UI/UX design for the driver-facing experience."],
+    ["Where it stands","The live app covers a dense set of compliance tasks. The redesign shows how to prioritize time and status while keeping those tasks available. Direct usability sessions with drivers are still needed to test the assumptions about how they prefer to read and navigate the interface."],
   ],
   'fuel-near-me-case-study': [
-    ["A search with an immediate purpose","I designed and developed Fuel Near Me for Sieva and Matrack. The app helps a user find nearby fuel locations. Someone opening it already has a purpose, so the value of the first screen is how quickly it gets them to a useful set of options.","Nearby fuel results"],
-    ["What nearby means in practice","Distance is a useful starting point, but it only answers one question. A person still needs to identify the station and decide whether it fits the trip. The design challenge is to keep the result readable while giving enough context to assess it, especially when several stations are close together."],
-    ["Moving from an option to a destination","The interaction has two distinct moments. First the user compares locations. Then they choose one and need enough detail to go there. Information that helps comparison belongs where users can scan across results. Information about a chosen station can take more space once the user is focused on it.","Station detail and route handoff"],
-    ["When location is unavailable","The clearest response depends on why results are missing. A location the app cannot read is different from a valid search that turns up no stations. The first calls for a way to provide or retry the location. The second calls for a wider search or a different place to look."],
-    ["Keeping the comparison readable","A search tool needs a stable order for the information in each result. When the station name, location, and distance move around between entries, users have to work harder to compare them. The screen can give secondary details room elsewhere so the repeated layout still supports a quick decision."],
-    ["Returning after inspecting a station","Choosing a station usually involves looking at more than one option. The way back from a detail view matters almost as much as the way into it. If the person returns to the same area and can see the previous results again, they can continue the comparison without having to repeat the search."],
-    ["What shipped","Fuel Near Me is a live app. I worked across both product design and development."],
+    ["What drivers told us","Interviews with drivers and sessions with the product manager and stakeholders showed why a station list alone was insufficient. Drivers were comparing prices in the context of a route. They also needed a way to keep receipts for quarterly reporting. The same fill-up belongs to both jobs."],
+    ["Two ways to read the same map","Branded station pins help a driver find a particular stop. A price heat map uses green, orange and red to make price levels visible across an area before the driver opens a station. Large controls and prominent prices support quick scanning in a cab while parked.",[[4,"Branded station map"],[4,"Price heat map"]]],
+    ["Capture the fill-up once","Receipts can be searched and filtered by station, fuel grade, location and time. Price and gallons remain visible because they are useful both when checking fuel spend and when working through the records needed for IFTA.",[[3,"Fuel receipt list and filters"]]],
+    ["A guided estimate for quarterly IFTA","The calculator starts with the reporting quarter and base jurisdiction. The driver adds miles and gallons for each jurisdiction, then sees an estimate of tax owed or credited. Records and Help sit beside the calculator so the driver can find a past entry or see how the process works.",[[2,"Quarter and base jurisdiction"],[2,"Miles and gallons by jurisdiction"],[2,"Estimated tax result"]]],
+    ["Where it stands","The live app brings price comparison, receipt history and the IFTA calculator together. I also designed a new product icon combining the pump, pin and road."],
   ],
   'nexus-case-study': [
-    ["A career portal with a private boundary","I designed and developed Nexus as a private career portal. A public career site can introduce the experience to anyone. A private portal has to guide an eligible visitor into a protected workspace while making the boundary understandable to someone who arrives without access.","Portal entry and signed-in landing screen"],
-    ["The first useful screen after access","Once a visitor is inside, the screen needs to give them a sense of where they are and what they can do next. A career task can stretch across several visits. The useful distinction is between information the visitor needs to read and an action that advances what they came to do."],
-    ["Coming back to a task","A visitor returning after a few days needs to reconstruct where they left off. The page title and the state of the task should give that context quickly. If there is a follow-up, the wording should say what is expected rather than leave the visitor to infer a next step from a generic status.","Private workspace and task detail"],
-    ["Giving the access screen a useful job","Someone may arrive at a protected route from an old bookmark or without an active session. Access copy needs to tell them how to proceed and give an appropriate way back. It should do that without displaying the protected material they were trying to reach."],
-    ["Keeping instructions tied to a current step","A career workspace can contain background material, instructions, and actions. The order matters when a person is trying to figure out what they are expected to do. The most useful wording sits next to the relevant action and explains the result of taking it. Longer context can follow where someone has space to read."],
-    ["Designing for a shared link","A private portal link might reach someone through a message or bookmark rather than through the main entry point. The entry screen has to make sense in that context. It should identify the service and explain how to continue, even if the visitor never saw the surrounding material that introduced the link."],
-    ["What shipped","Nexus is deployed on Vercel as a private career portal. I handled product design and development."],
+    ["The cost was switching context","While working and job hunting, I kept moving between inboxes, job listings, résumés and interview notes. Each tool had a clear job, but none carried context across the full workflow. I started with my own usage and reviewed existing inboxes, résumé builders and trackers to see where those handoffs broke down."],
+    ["Two modes without two products","Work surfaces the inbox, writing tools, briefing and notes. Job Search surfaces the job board, résumé builder and interview coach. Dashboard, Profile and Settings stay in both, so changing modes gives the current task more space without forcing a separate setup.",[[4,"Work mode dashboard"],[4,"Job Search navigation"]]],
+    ["One profile behind the workflow","Experience, education, certifications and projects live in one profile. The résumé builder reuses those records, which means updating an experience once can carry the corrected information forward. AI is applied to drafting and interview rehearsal, where the user can review and refine the output.",[[3,"Reusable profile"],[5,"Résumé builder"]]],
+    ["What the personal build connects","The Next.js app brings Gmail and Slack into the inbox. WhatsApp threads were wired in and are currently paused. A PIN screen guards the private workspace. The shell stays in place as views change, giving the tools a consistent home.",[[8,"Private inbox and app shell"]]],
+    ["Where it stands","Nexus is deployed privately on Vercel. I owned product design and full-stack implementation. Its most concrete outcome is a workspace I can use across work and job search."],
   ],
   'matrack-subscription-case-study': [
-    ["Helping someone understand what is active","I led UI/UX design for the Matrack Subscription portal at Sieva in 2025. Subscription management starts with orientation. A person needs to understand what they have today before they can make sense of a change to it.","Current subscription overview"],
-    ["Reviewing a change before committing","A subscription change can affect both what is included and when the change takes effect. These are separate pieces of information. A review step should let someone compare the current and proposed states and understand when to expect the new one, before they commit."],
-    ["A status needs a time reference","A label such as active is useful for the present moment. A scheduled change introduces a second question about the future. The copy and layout need to keep those two states legible together. Otherwise a person can mistake a scheduled change for something that is already in effect.","Subscription change review and confirmation"],
+    ["What the visibility debate revealed","Stakeholders wanted every billing detail accessible because missing a renewal carries a real cost. I saw the same risk in a flat table: urgent rows become hard to distinguish. The compromise was to make the priority visible first and keep the full billing detail accessible below."],
+    ["Due soon is a chance to act","Past due tells a manager something has already gone wrong. The dashboard gives upcoming renewals a prominent place alongside active and past-due totals. A manager can see the few devices that need attention before searching the full device list.",[[8,"Priority metrics above the subscription table"]]],
+    ["Put the action where the issue appears","Once a manager finds a device, they can renew, change the plan, update payment details or cancel from the same console. The subscription summary and the action sit close enough that the manager can check which device and plan they are changing.",[[4,"Device and plan details"],[4,"Renewal and payment review"]]],
+    ["Why it shipped in two phases","The first release gave managers a clear view of the subscriptions. The second added tools to resolve issues from that view. The sequence first made it easier to identify what needed action, then brought the action to the place where the issue appeared.",[[3,"Renewal status and confirmation"]]],
     ["Designing for a return visit","A person may come back to confirm a subscription after making a change or talking to support. That visit is easier when the summary answers what is in effect now and gives a clear route to more detail. The overview should still make sense to someone who missed the original confirmation."],
-    ["The information someone needs to check a charge","A person checking a subscription may want to tie a charge back to a period or understand why the current terms differ from what they remember. The overview needs a plain explanation of what is active. Supporting detail is where dates, amounts, and the underlying change can explain why that state exists."],
-    ["Keeping the confirmation useful later","A confirmation has two audiences: the person who just made a change and the same person reviewing it later. In the moment, it should acknowledge the action. For a return visit, it should say what was requested and when the change applies, so the person can check it against their current subscription."],
-    ["What shipped","The subscription experience is live on the portal. I led UI/UX design for how customers review subscription information and changes."],
+    ["Where it stands","The dashboard and subscription actions shipped in two phases. The outcome of the design debate was a live console that keeps detailed billing available while bringing time-sensitive devices to the top."],
   ],
   'family-1st-case-study': [
-    ["A shared view for a family","I led UI/UX design for the Family 1st app at Sieva in 2024. A family-facing app has an unusual audience: the people viewing information know the subject personally. A name or relationship is therefore often a more useful starting point than a system identifier.","Family 1st home screen"],
-    ["Making a quick check easy to finish","A person may open the app for a brief check and leave as soon as they have the answer. The first screen should help them identify the right person or item and move into its details only if necessary. It needs a clear order because users may scan unfamiliar device information alongside familiar names."],
-    ["Showing how current the information is","A displayed state and the time it was last updated belong together. Without the time reference, a person may read old information as current. This matters most in a family context, where the absence of an update can easily be interpreted as something that happened.","Family detail and last-update state"],
-    ["Keeping interruptions in proportion","An alert should explain what prompted it and give enough information to decide whether a follow-up is needed. The wording matters because someone may see the alert without opening the app. A useful message can stand on its own before a detail screen supplies more context."],
-    ["Moving between family members","The overview and detail screen do different work. The overview helps someone choose the right person. A detail screen explains the information associated with that person. A visible name in both places keeps the relationship intact as the user moves between them, especially when they are checking more than one person in one visit."],
+    ["The usage data changed the plan","The starting assumption was that the panel needed a cleanup. Analytics and heatmaps showed attention clustering around the map, with little use of the panel. User and stakeholder sessions helped explain the behavior, and activation drop-off drew attention to a second problem: getting a new device online."],
+    ["Make location the main screen","The redesign gives the map and live device pin the main area and moves detailed readings into a card. Plain labels distinguish movement, low battery and last update. A timestamp still matters, but it now has a state beside it to help someone interpret what they see.",[[4,"Before: map and dense readings"],[4,"After: map-first screen with device status"]]],
+    ["Guide setup through the hardware steps","Owners can scan or type the IMEI, verify and activate the device, and set up the subscription. The flow explains the first drive and the time GPS acquisition can take, so the wait has a reason and a next step.",[[2,"Scan the IMEI"],[2,"Activate the device"],[2,"First-drive guidance"]]],
+    ["Getting the live pin into the build","When the pulsing pin was difficult to implement, I worked with engineering to identify where the behavior was breaking and supplied a working solution. The pin shipped. The redesign also grouped geofencing, history and reports by purpose so the primary tracking screen could stay focused.",[[3,"Live device pin and state detail"]]],
     ["Writing an uncertain state","When there is no recent update, the interface should describe what it can establish and leave room for what it cannot. A date or last-update label gives a family member evidence they can interpret. A vague warning can make it sound as though the app knows more about the situation than it does."],
-    ["What shipped","Family 1st is live. I led UI/UX design for the app at Sieva in 2024."],
+    ["Where it stands","The original study reports about 25% higher engagement across core journeys after the redesign. I led the work with another designer and stayed involved with product and engineering through implementation."],
   ],
   'driver-safety-dashboard-case-study': [
-    ["From a fleet view to an individual event","I led UI/UX design on the Matrack Driver Safety Dashboard at Sieva in 2025. The design problem is how to go from a fleet-level view to enough detail to understand a particular driver or event. Those views answer different questions, and the path between them needs to stay clear.","Fleet safety overview"],
-    ["Showing what a number represents","A count becomes more useful when someone knows the period and group it covers. The same number can mean something different across two date ranges or two sets of drivers. Labels and filters carry that context, especially when a manager switches views while investigating an issue."],
-    ["Keeping context when drilling down","A fleet manager may start by spotting a pattern and then look at an individual event. The detail needs enough context to explain what they are seeing. Returning to the overview should let them continue from the same question instead of rebuilding their view from the beginning.","Overview, driver detail, and event sequence"],
-    ["Separating a signal from a conclusion","A dashboard can surface activity that deserves attention. The next step is to inspect the underlying detail. Good presentation makes it possible to distinguish a pattern worth following up on from a single event, without asking a chart or a score to carry the entire explanation."],
-    ["Comparing like with like","Comparisons are only useful if someone can tell whether the windows and groups are comparable. A change in the number of recorded events may reflect a different set of drivers or a different period. A dashboard needs to keep the scope visible alongside the number so the reader can interpret it correctly."],
+    ["Decide what the manager should see first","A manager needs a quick read on fleet risk before digging into individual alerts. I put the fleet safety score and risk totals first, then used the same risk labels and colors through the charts, cards and tables so severity stayed recognizable as users went deeper.",[[8,"Desktop overview with score, risk totals and insights rail"]]],
+    ["Make the next review about a driver","The attention list turns events into a set of people a manager can follow up with. States such as training required, under review and monitoring are named in text. Plain-language insights sit beside the charts so a manager has an interpretation to check against the data.",[[4,"Drivers requiring attention"],[4,"Risk breakdown and plain-language insights"]]],
+    ["Keep the event evidence within reach","Trend charts, the time-of-day heatmap and a per-driver breakdown show where patterns surface. The event table gives the more specific evidence, including location, speed and media. That detail lets a manager investigate a signal before treating it as a conclusion.",[[8,"Event evidence table with location, speed and media"]]],
+    ["Design the phone around the field visit","Desktop keeps analysis and insights in view together. On mobile the same information becomes Overview, Alerts and Drivers. Each tab supports a separate check, so someone in the field can get to the relevant material without scrolling through the full desktop dashboard.",[[2,"Mobile Overview"],[2,"Mobile Alerts"],[2,"Mobile Drivers"]]],
     ["A review that another person can follow","Fleet review often leads to a conversation between people who did not see the same dashboard at the same moment. A useful detail view makes the subject, time, and relevant event easy to identify. Those details give the second person a way to reconstruct what was reviewed and ask a more precise follow-up question."],
-    ["What shipped","The dashboard is live on the portal. My scope was UI/UX design for reviewing fleet safety information."],
+    ["Where it stands","The dashboard is live on the portal. My work covered the desktop and mobile designs, including the hierarchy from fleet score to driver and event evidence."],
   ],
   'split-up-case-study': [
-    ["When everyone pays for something different","A shared trip can have one person paying for dinner and another covering transport. Each bill may also have a different group of participants. I designed Split UP to keep that history intact and give the group an answer to a separate question at the end: who needs to pay whom?","Tabs and an active split"],
-    ["From the bill total to each person's share","The bill flow captures the amount, the person who paid, and who shares the cost. It starts with an equal split. For a custom split, the app checks that the individual amounts add up to the bill total before it can be saved. This keeps the group from carrying an unassigned amount into settlement.","Equal split and custom amount validation"],
-    ["One bill or a running tab","A one-off expense can stand alone. A group that keeps spending together can add bills to a tab over time. The tab holds the history of who paid for each expense and how it was divided, so a later settlement can still be traced back to the original bills."],
-    ["When somebody joins halfway through","Adding a person to an existing tab does not move earlier expenses onto them. They share bills added from that point onward. The add-person interface tells the group what this means at the moment it matters, before they assume the app will divide every earlier expense again."],
-    ["From several bills to a settlement","I built the settlement logic around the difference between what each person paid and what they owed. The detail view shows the resulting repayments alongside the expenses. A repayment can be marked paid, giving the group a way to come back and see what is still outstanding.","Bill history and settlement states"],
-    ["Keeping the bill separate from the repayment","A bill is the history of an expense. A repayment records what people do about the balance that expense helped create. Split UP keeps the bill visible even after repayment. That matters when someone returns to a settled tab and wants to see how the amount they paid was calculated."],
-    ["The arithmetic behind a readable answer","For each bill, the app credits the person who paid and debits each participant for their share. It then works across the tab to match people who owe money with people who are due money. The list is presented as individual repayments rather than asking the group to interpret a net balance on its own."],
-    ["What shipped","Split UP is live on Vercel. I designed and built the bill entry, split validation, and tab settlement flows."],
+    ["The dinner that changed the default assumption","I instrumented the React prototype and watched friends use it on real bills. People kept looking for a way to give the person who only ordered chai a smaller share. That changed what I treated as a core feature. The sessions also exposed a payer-selection bug, which I fixed before release. The sample was small and made up of friends, so these were directional findings."],
+    ["An equal split first, with item-level control nearby","Entering a name is enough to start. In the bill flow, the user chooses who paid and who shares the cost. Equal splitting is the default. Custom amounts and item-level allocation are available when the bill calls for them, and the amounts have to add up before the user can save.",[[2,"Bill and payer"],[2,"Equal split"],[2,"Item-level allocation"]]],
+    ["The tab keeps the history intact","A bill can stand alone or belong to a trip or recurring group. If someone joins an existing tab, they share future bills only. Earlier expenses stay with the people originally on them, which keeps both the group history and settlement understandable.",[[3,"Tab overview and bill history"]]],
+    ["Several payers, one settlement view","The app compares each person’s contributions with their shares across the tab and turns the balances into a short list of repayments. People can mark each one paid. The bill history stays visible beside the settlement so they can trace where an amount came from.",[[4,"Open balances"],[4,"Settled tab and repayment status"]]],
+    ["Where it stands","The React prototype is live on Vercel. The session clears when the tab closes and no money moves through the app. I took the work from Figma research and design through implementation and the first validation round."],
   ],
   'geode-fit-case-study': [
-    ["One app for the daily routine","I designed and developed Geode Fit around three recurring tasks: following a workout, checking a diet plan, and reviewing progress. They happen at different times. Someone may open the app in the middle of a workout, before a meal, or later in the week when they want to look back.","Dashboard and main navigation"],
-    ["Getting started and getting back","After sign-in, the app checks whether the user has completed onboarding. A new user goes through setup before reaching the dashboard. Someone returning with a completed profile can go straight to the dashboard. The distinction keeps the setup flow from getting in the way of the daily routine.","Onboarding and returning-user dashboard"],
-    ["Giving workout and diet their own places","Workout and Diet are separate destinations. A user opening the app for a specific task can go directly to the relevant area. Both are part of the same fitness routine, but the information someone needs to make a decision about a meal is different from what they need during a workout."],
-    ["A place to look back","Progress has its own view alongside the screens for everyday activity. The distinction is about time: the workout and diet views help someone work through the current routine, while progress helps them review activity after the fact. The navigation allows users to switch between those perspectives.","Workout, diet, and progress screens"],
-    ["What the dashboard is for","The dashboard sits between account setup and the recurring tasks in the app. Its purpose is to get a user into the relevant part of the routine after they sign in. The separate routes for workouts, diet, and progress also give each activity room to use a layout appropriate to its content."],
-    ["The same app at different moments","The workout view is used while someone is doing an activity. The diet view is used while making a choice about a meal or following a plan. The progress view is useful retrospectively. Organizing them as adjacent destinations lets each screen speak to the moment in which it is used."],
-    ["What shipped","Geode Fit is live at geodefit.in. I designed and developed the web app, including onboarding and the main tracking views."],
+    ["The first return is a better question than another login","I framed early retention around whether someone came back and completed a workout. A person who drops off during setup needs a different fix from someone who completes a first session and never returns. My early audience was small and familiar to me, so the case study treats the retention ideas as hypotheses to test more widely."],
+    ["Make the user’s goal shape the plan","The four-step onboarding collects the essentials and asks whether the person wants to lose weight, stay fit or build muscle. The app uses that input to calculate calorie and protein targets. Returning users with completed setup go straight to the dashboard.",[[2,"Goal selection"],[2,"Food preferences"],[2,"Personalized targets"]]],
+    ["A food library that fits everyday meals","The Diet experience supports vegetarian, non-vegetarian and eggetarian preferences and uses foods familiar to its market. This makes the plan more useful at the point of a meal choice, while the workout view can stay focused on the session at hand.",[[4,"Workout tracking"],[4,"Diet plan and food library"]]],
+    ["Make momentum visible","Progress has a separate view for streaks, weekly workout adherence and seven-day trends. It gives the user a place to review the routine over time, while the dashboard remains a starting point for today’s work.",[[8,"Progress and weekly adherence"]]],
+    ["Where it stands","The web app is live at geodefit.in. I designed and implemented it solo. The original study describes native packaging as the next phase, rather than an existing store release."],
   ],
   'medglobal360-case-study': [
-    ["Exploring care before opening an account","MedGlobal360 is a healthcare prototype for exploring doctors, hospitals, and treatments. I worked on it as a Product UX Researcher and App Designer. The prototype lets people start exploring as guests, before they have to decide whether to create an account.","Explore screen and provider detail"],
-    ["From a broad search to a quote request","The guest path asks about country, condition, and timing. Those questions narrow the enquiry one step at a time. The flow then brings the information together before offering a quote request. It gives people a chance to see what information will accompany the request.","Guest questions and confirmation screen"],
-    ["What a treatment plan needs to explain","The sample plan shows the proposed treatment, any tests needed beforehand, and a personalized estimate. The copy identifies the estimate as provisional and says the coordinator will confirm exact pricing before booking. The screen also offers a way to ask the coordinator about the plan."],
-    ["Keeping the rest of the journey visible","The prototype has screens for treatment documents and travel as well as provider discovery. These are different jobs at different points in the journey. A person choosing whom to contact needs provider information. Someone preparing for treatment may need to find paperwork or check travel details."],
-    ["Giving caregivers a path into the experience","Care Circle introduces separate paths for family members and caregivers through invitations and caregiver views. It addresses a need that extends beyond the patient's own tasks: another person may be helping coordinate the journey and needs a clear way into the relevant part of the experience.","Care Circle invite and caregiver journey"],
-    ["Discovery and coordination answer different questions","Directory screens help people explore providers and treatments. The treatment plan and coordinator contact are useful once someone has a more specific enquiry. Keeping both in the prototype helps show the handoff, from exploring what care could look like to discussing what a particular plan involves."],
-    ["Choosing where to put important caveats","The provisional price is explained where the estimate is displayed. That placement gives the reader the qualification at the point of a consequential decision. The contact action next to the plan gives them a route to ask what the estimate means for their situation before making travel or booking decisions."],
-    ["What the prototype demonstrates","MedGlobal360 is a Vercel prototype. It demonstrates the path from guest exploration to a sample treatment plan and caregiver involvement."],
+    ["Patient conversations changed the framing","I used Jobs-to-be-Done interviews and a Value Proposition Canvas to understand what made the process difficult. Patients described uncertainty about care far from home, not just trouble finding a provider. The client also confirmed a recurring concern from relatives who were left without updates."],
+    ["Show what people need before they enquire","Provider and treatment screens surface accreditation, reviewer counts, experience and starting prices so patients can compare options. The guest flow asks about country, condition and timeline before it offers a quote request.",[[2,"Guest intake"],[2,"Provider credentials and reviews"],[2,"Quote request"]]],
+    ["Give the coordinator a clear place in the journey","The prototype connects the coordinator to a plan that covers treatment, preliminary tests and a personalized estimate. Pricing copy explains that the coordinator confirms the final amount. Patients can ask the coordinator a question directly from that plan. Travel, appointments and documents have their own places in the journey so the patient can find what is due next.",[[4,"Treatment plan and estimate"],[4,"Journey timeline and documents"]]],
+    ["Bring family in with permission","Care Circle lets a patient invite up to three loved ones to follow the journey. It started as a hypothesis on the research canvas. The client confirmed that families being out of the loop was a recurring problem, which gave the idea enough weight to design its own invitation and caregiver views.",[[2,"Care Circle"],[2,"Permission-based invitation"],[2,"Caregiver journey view"]]],
+    ["Where it stands","The Vercel prototype uses sample treatment and pricing information. The client conversations supported the direction. The original study identifies patient usability sessions as the next step for the riskiest assumptions."],
   ],
 };
 
-function studyImagePlaceholder(label) {
-  return `<figure class="reference-figure" style="margin:0 auto 48px;max-width:1040px">
-    <div style="display:grid;place-items:center;min-height:clamp(160px,34vw,340px);padding:24px;border:1px dashed #a3a3a3;border-radius:16px;background:#eee;color:#454545;text-align:center">
-      <div><span style="display:block;font-size:12px;text-transform:uppercase;letter-spacing:.09em">Image placeholder</span><strong>${escapeAttribute(label)}</strong></div>
-    </div>
-  </figure>`;
+const originalStudyPaths = {
+  "matrack-eld-case-study": "matrack-eld-app",
+  "fuel-near-me-case-study": "matrack-fuel-near-me",
+  "nexus-case-study": "nexus",
+  "matrack-subscription-case-study": "matrack-inc.",
+  "split-up-case-study": "splitup",
+  "geode-fit-case-study": "geode-fit",
+  "family-1st-case-study": "family1st",
+  "driver-safety-dashboard-case-study": "matrack-driver-safety",
+  "medglobal360-case-study": "mg360"
+};
+
+const portfolioStudyStyles = `
+.portfolio-study {
+  --study-gap: clamp(8px, 2vw, 24px);
+  --study-width: min(1128px, calc(100% - 2 * var(--gutter)));
+}
+.portfolio-study .study-open,
+.portfolio-study .study-text,
+.study-image-grid {
+  width: var(--study-width);
+  margin-inline: auto;
+  padding-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: var(--study-gap);
+}
+.portfolio-study .study-open > dl { grid-column: span 2; }
+.portfolio-study .study-open > div { grid-column: span 6; }
+.portfolio-study .study-text > * { grid-column: 3 / -1; }
+.portfolio-study .study-text p { max-width: 68ch; }
+.study-image-grid {
+  margin-block: clamp(24px, 4vw, 48px) 0;
+  row-gap: var(--study-gap);
+  align-items: start;
+}
+.study-image-slot {
+  grid-column: var(--slot-start) / span var(--slot-span);
+  margin: 0;
+  min-width: 0;
+}
+.study-image-box {
+  aspect-ratio: 16 / 9;
+  border: 1px dashed #a3a3a3;
+  border-radius: 16px;
+  background: #eee;
+  color: #454545;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  text-align: center;
+  font-size: 12px;
+}
+.study-image-slot[data-narrow] .study-image-box { aspect-ratio: 3 / 4; }
+.study-image-slot figcaption { padding-block-start: 8px; color: #555; font-size: 14px; }
+.portfolio-study .study-source { width: var(--study-width); margin: 32px auto 0; }
+.portfolio-study .study-source a { text-decoration: underline; }
+@media (max-width: 680px) {
+  .portfolio-study .study-open > div { grid-column: 1 / -1; grid-row: 1; }
+  .portfolio-study .study-open > dl,
+  .portfolio-study .study-text > * { grid-column: 1 / -1; }
+  .portfolio-study .study-open { row-gap: 24px; }
+  .study-image-slot { grid-column: auto / span 4; }
+  .study-image-slot[data-wide] { grid-column: 1 / -1; }
+}
+`;
+
+function studyImageGroup(images) {
+  const columnsUsed = images.reduce((total, [span]) => total + span, 0);
+  let column = 1 + Math.floor((8 - columnsUsed) / 2);
+  return `<div class="study-image-grid">${images.map(([span, label]) => {
+    const start = column;
+    column += span;
+    return `<figure class="study-image-slot" style="--slot-start:${start};--slot-span:${span}"${span <= 3 ? ' data-narrow' : ''}${span >= 5 ? ' data-wide' : ''}>
+      <div class="study-image-box">Image placeholder</div>
+      <figcaption>${escapeAttribute(label)}</figcaption>
+    </figure>`;
+  }).join('')}</div>`;
 }
 
 function portfolioStudy(project, next) {
-  const story = (projectStories[project.route] || []).map(([heading, copy, image]) =>
-    `<section class="study-section"><div class="study-text"><h2>${escapeAttribute(heading)}</h2><p>${escapeAttribute(copy)}</p></div></section>${image ? studyImagePlaceholder(image) : ''}`).join('');
+  const source = originalStudyPaths[project.route];
+  const story = projectStories[project.route].map(([heading, copy, images]) =>
+    `<section class="study-section"><div class="study-text"><h2>${escapeAttribute(heading)}</h2><p>${escapeAttribute(copy)}</p></div></section>${images ? studyImageGroup(images) : ''}`).join('');
   const meta = ['Client', 'Year', 'Role', 'Status'].map((label, index) =>
     `<div><dt>${label}</dt><dd>${escapeAttribute(project.details[index])}</dd></div>`).join('');
-  return `<main class="case-study">
+  return `<main class="case-study portfolio-study">
     <section class="study-open"><dl>${meta}</dl><div><h1>${escapeAttribute(project.title)}</h1><p>${escapeAttribute(project.intro)}</p></div></section>
-    ${studyImagePlaceholder(`${project.name} — ${project.type} overview`)}
+    ${studyImageGroup([[8, `${project.name} — ${project.type} overview`]])}
     ${story}
+    ${source ? `<p class="study-source"><a href="https://spwork.framer.website/projects/${source}">Original project write-up</a></p>` : ''}
     <nav class="study-nav" aria-label="Case study navigation"><a class="pill primary" href="/${next.route}">Next: ${escapeAttribute(next.name)} →</a><a class="pill" href="/work">All work</a></nav>
     ${contact()}
   </main>${footer()}`;
@@ -496,11 +555,12 @@ export const routes = {
   }])),
   ...Object.fromEntries(workEntries.map((project, index) => [project.route, {
     title: `${project.name} — ${project.type}`,
+    styles: portfolioStudyStyles,
     render: () => portfolioStudy(project, workEntries[(index + 1) % workEntries.length]),
   }])),
 };
 
 export function renderPage(route, page) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Saurabh Pandey"><meta name="robots" content="noindex"><title>${page.title}</title><link rel="icon" type="image/png" sizes="64x64" href="/media/spixelx-favicon.png"><link rel="apple-touch-icon" href="/media/spixelx-favicon.png"><link rel="preload" href="/media/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script src="/interactions.js" defer></script></head><body>${route && !page.standalone ? header(route) : ''}${page.render()}</body></html>\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Saurabh Pandey"><meta name="robots" content="noindex"><title>${page.title}</title><link rel="icon" type="image/png" sizes="64x64" href="/media/spixelx-favicon.png"><link rel="apple-touch-icon" href="/media/spixelx-favicon.png"><link rel="preload" href="/media/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css">${page.styles ? `<style>${page.styles}</style>` : ''}<script src="/interactions.js" defer></script></head><body>${route && !page.standalone ? header(route) : ''}${page.render()}</body></html>\n`;
 }
 
