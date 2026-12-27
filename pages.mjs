@@ -190,6 +190,7 @@ function home() {
 
 const workMetadata = [
   ["Beyond Craft | TRJ Partners","December 2026","Product Designer","Design enhancements completed","Figma"],
+  ["Beyond Craft","December 2026","Product Designer & Web Optimization","Live website · Optimization in progress","Framer, Google PageSpeed Insights, Google Rich Results Test, JSON-LD, HTML, WebP"],
   ["SR Build Tech Pvt Ltd.","Nov 2026","Product Designer & Developer","Live on domain"],
   ["Sieva | Matrack Inc. ELD App","2025","Lead UI/UX Designer","Live"],
   ["Sieva | Matrack Inc. Fuel Near Me","2026","Product Designer & Developer","Live App"],
@@ -203,6 +204,7 @@ const workMetadata = [
 ];
 const workEntries = [
   ["trj-hotel-management","TRJ Partners","Mobile hotel management","TRJ","#322e43","Simplifying hotel management through a more intuitive mobile experience.","TRJ Partners required a consistent mobile experience for managing hotel information, room configurations, property photographs and other hospitality-related details."],
+  ["beyond-craft-web-optimization","Beyond Craft","Website optimization","BC","#32251f","Making a creative agency website faster, more discoverable and more accessible.","Beyond Craft's website serves as a digital introduction to its design, development and technology services."],
   ["sr-build-tech-portal","SR Build Tech","Internal operations portal","SR","#263b4c","An internal portal for the work behind the business","I designed and built SR Build Tech’s Business Management Portal for staff handling recurring admin work. The central design question was how to help someone find the right record, make a change, and check what went through."],
   ["sr-build-tech-website","SR Build Tech","Public website for prospective customers","SR","#3b4032","A public website that helps prospects decide whether to get in touch","I designed and built SR Build Tech’s public website around a prospective customer’s first questions: what the company does, whether it fits their needs, and how to get in touch."],
   ["matrack-eld","Matrack ELD App","Driver-facing electronic logging","ELD","#263550","Making a driver’s electronic log easier to read mid-shift","I led a 15-week redesign of Matrack’s electronic logbook for commercial drivers. The job was to make Hours-of-Service clocks, inspections and roadside records easier to understand, while restricting interaction when the truck was moving."],
@@ -217,7 +219,7 @@ const workEntries = [
 ].map(([slug, name, type, mark, color, title, intro], index) => ({
   route: `${slug}-case-study`,
   name, type, mark, color, title, intro,
-  details: workMetadata[index === 0 ? 0 : 1 + Math.max(0, index - 2)],
+  details: workMetadata[index < 2 ? index : Math.max(2, index - 1)],
 }));
 
 function projectCover(project) {
@@ -241,6 +243,13 @@ function work() {
 }
 
 const projectStories = {
+  'beyond-craft-web-optimization-case-study': [
+    ["The business: connecting design with discoverability","An agency website needs to do more than communicate its creative capabilities. It must also perform well, appear in relevant searches and provide prospective clients with a clear path to its services.\n\nThe challenge was to improve these foundations without compromising Beyond Craft's established visual identity.",[[4,"Agency homepage and service entry points"],[4,"Service page and enquiry path"]]],
+    ["The experience: improving navigation and responsiveness","I reviewed the website across desktop and mobile devices, focusing on inconsistent content, navigation and conversion opportunities.\n\nThe improvements included correcting mobile headings, removing duplicated content sections, addressing horizontal scrolling, updating service URLs and refining internal navigation links.\n\nThese changes helped provide a more consistent experience across devices.",[[4,"Mobile heading and overflow before and after"],[4,"Updated service navigation and internal links"]]],
+    ["Under the hood: building a stronger SEO foundation","Beyond the visible interface, I worked on technical improvements including:\n\nThe objective was to make the website easier to navigate, interpret and index while preserving its existing design.",[[4,"Rich Results Test and structured data"],[4,"Framer page metadata and canonical URL checks"]],["Structured data and JSON-LD corrections.","Page metadata and service URL improvements.","Responsive viewport configuration.","Website language configuration.","Image and video optimization.","Internal linking and canonical URL validation.","Business entity and structured data improvements."]],
+    ["Then and now: reducing unnecessary page weight","Several media assets were significantly larger than required for their displayed dimensions.\n\nI replaced oversized image assets with optimized alternatives, compressed background videos, introduced lightweight WebP posters and reduced particle animation frame rates.\n\nOne service-page optimization example reduced the page payload from approximately **24.4 MiB to 9.5 MiB — a reduction of around 61%**.\n\nThe About page was also reduced by approximately **40%, reaching 8.58 MiB**.",[[4,"Service page payload before optimization"],[4,"Service page payload after optimization"]]],
+    ["Where it stands","The website remains live, with multiple technical and responsive improvements implemented.\n\nI conducted **14 PageSpeed Insights tests across seven content pages**, covering both mobile and desktop experiences.\n\nFurther optimization, structured data validation and search visibility improvements remain in progress. Some outstanding requirements depend on Framer's platform capabilities and additional business approvals.\n\nThe recorded results reflect technical performance improvements rather than confirmed increases in search rankings or organic traffic.",[[4,"Mobile PageSpeed Insights results"],[4,"Desktop PageSpeed Insights results"]]],
+  ],
   'trj-hotel-management-case-study': [
     ["The business: simplifying property management","Managing hospitality information involves multiple forms, operational details and media assets. An inconsistent interface can make these everyday tasks unnecessarily complicated.\n\nThe objective was to make these interactions easier to understand while maintaining consistency across the broader product.",[[2,"Hotel information overview"],[2,"Room configuration"],[2,"Property photographs"]]],
     ["The UX: making complex forms easier to navigate","I worked on simplifying key interactions across the hotel management experience, including:\n\nThe focus was on making actions predictable, reducing unnecessary visual complexity and ensuring users always understood what to do next.",[[2,"Check-in and check-out time selection"],[2,"Property information and review"],[2,"Language selection"]],["Check-in and check-out time selection.","Property information and review forms.","Interior and exterior photo uploads.","Bulk photo selection and individual media management.","Empty states and contextual actions.","Language selection."]],
@@ -348,6 +357,7 @@ const projectStories = {
 };
 
 const projectWorkflows = {
+  'beyond-craft-web-optimization-case-study': ["","Following a comprehensive SEO audit, I worked on implementing technical improvements within Framer, addressing responsive design issues, optimizing media assets and improving the website's foundation for search engine visibility."],
   'trj-hotel-management-case-study': ["","Working with Beyond Craft's product design team, I refined complex mobile forms, improved interaction patterns and contributed to a reusable component system that made the experience more intuitive and visually consistent."],
   'sr-build-tech-portal-case-study': ["The workflow: find, review, edit, confirm.","Each step has a different job, from identifying a record in a list to seeing whether the change was saved."],
   'sr-build-tech-website-case-study': ["From a first visit to a useful enquiry.","Visitors can understand what the company does, look more closely at a service, and find a way to get in touch."],
