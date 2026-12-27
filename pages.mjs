@@ -450,6 +450,28 @@ const portfolioStudyStyles = `
   .study-image-slot:only-child { max-width: var(--slot-width); }
   .study-image-slot:only-child[data-wide] { max-width: 100%; }
 }
+.optimization-results { width: var(--study-width); margin: 48px auto 0; }
+.optimization-results h2, .optimization-results h3 { font-size: 20px; line-height: 1.4; font-weight: 600; }
+.optimization-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0 0; }
+.optimization-metrics > div, .optimization-payload { padding: 24px; border: 1px solid #dedede; border-radius: 24px; background: #fff; }
+.optimization-metrics dt, .optimization-metrics dd span, .optimization-payload p, .optimization-bars dt { color: #595959; }
+.optimization-metrics dd { margin: 8px 0 0; }
+.optimization-metrics strong { display: block; font-size: 32px; line-height: 1.2; }
+.optimization-metrics dd span { display: block; margin-top: 8px; }
+.optimization-metrics .is-reduction { color: #087339; }
+.optimization-payload { margin-top: 24px; }
+.optimization-payload p { margin: 16px 0 0; }
+.optimization-bars { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 16px; margin: 16px 0 0; }
+.optimization-bars dd { margin: 0; min-width: 0; }
+.optimization-bar { box-sizing: border-box; display: block; min-height: 48px; border-radius: 8px; padding: 12px 8px; font-weight: 700; white-space: nowrap; }
+.optimization-bar.before { background: #9ca3af; color: #171717; }
+.optimization-bar.after { width: 38.9344%; background: #087d40; color: #fff; }
+@media (max-width: 560px) {
+  .optimization-metrics { grid-template-columns: 1fr; }
+  .optimization-metrics > div, .optimization-payload { padding: 16px; }
+  .optimization-bars { column-gap: 8px; }
+  .optimization-bar { font-size: 14px; }
+}
 `;
 
 function studyImageGroup(images) {
@@ -462,6 +484,27 @@ function studyImageGroup(images) {
 
 function studyCopy(copy) {
   return escapeAttribute(copy).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+
+function optimizationResults() {
+  return `<section class="optimization-results" aria-labelledby="optimization-results-title">
+    <h2 id="optimization-results-title">Measurable improvements</h2>
+    <dl class="optimization-metrics">
+      <div><dt>Service-page weight reduction</dt><dd><strong class="is-reduction">~61%</strong><span>24.4 MiB → 9.5 MiB</span></dd></div>
+      <div><dt>About page weight reduction</dt><dd><strong class="is-reduction">~40%</strong><span>Reduced to 8.58 MiB</span></dd></div>
+      <div><dt>Performance tests</dt><dd><strong>14</strong><span>Desktop and mobile</span></dd></div>
+      <div><dt>Homepage mobile LCP example</dt><dd><strong>1.5s</strong><span>Recorded during optimization</span></dd></div>
+    </dl>
+    <div class="optimization-payload">
+      <h3>Service-page payload: before and after</h3>
+      <p>Page weight in MiB. Lower is better.</p>
+      <dl class="optimization-bars">
+        <dt>Before</dt><dd><span class="optimization-bar before">24.4 MiB</span></dd>
+        <dt>After</dt><dd><span class="optimization-bar after">9.5 MiB</span></dd>
+      </dl>
+      <p>The page is still above the original target of under 3 MB.</p>
+    </div>
+  </section>`;
 }
 
 function portfolioStudy(project, next) {
@@ -477,6 +520,7 @@ function portfolioStudy(project, next) {
     `<div><dt>${label}</dt><dd>${escapeAttribute(project.details[index])}</dd></div>`).join('');
   return `<main class="case-study portfolio-study">
     <section class="study-open"><dl>${meta}</dl><div><h1>${escapeAttribute(project.title)}</h1><p>${escapeAttribute(project.intro)}</p>${introDetail}</div></section>
+    ${project.route === "beyond-craft-web-optimization-case-study" ? optimizationResults() : ""}
     ${story}
     ${source ? `<p class="study-source"><a href="https://spwork.framer.website/projects/${source}">Original project write-up</a></p>` : ''}
     <nav class="study-nav" aria-label="Case study navigation"><a class="pill primary" href="/${next.route}">Next: ${escapeAttribute(next.name)} →</a><a class="pill" href="/work">All work</a></nav>
