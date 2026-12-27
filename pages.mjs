@@ -365,16 +365,31 @@ const originalStudyPaths = {
 const portfolioStudyStyles = `
 .portfolio-study {
   --study-inset: 56px;
-  --study-image-gap: 24px;
+  --study-image-gap: 16px;
   --study-width: min(1128px, calc(100% - 2 * var(--study-inset)));
+  --study-reading-width: 856px;
 }
 .portfolio-study .study-open,
-.portfolio-study .study-text { padding-inline: var(--study-inset); }
-.portfolio-study .study-open dl { gap: 24px; }
-.portfolio-study .study-section { padding-top: 112px; }
+.portfolio-study .study-text {
+  display: block;
+  width: var(--study-width);
+  max-width: var(--study-reading-width);
+  padding-inline: 0;
+}
+.portfolio-study .study-open h1 { max-width: 24ch; }
+.portfolio-study .study-open p { margin-top: 16px; }
+.portfolio-study .study-open dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 24px 0 0;
+}
+.portfolio-study .study-text h2 { margin-bottom: 8px; text-wrap: pretty; }
+.portfolio-study .study-text p { margin: 0; }
+.portfolio-study .study-section { padding-top: 80px; }
 .portfolio-study .reference-figure {
   width: var(--study-width);
-  margin: clamp(48px, round(nearest, 6vw, 8px), 80px) auto 0;
+  max-width: var(--study-reading-width);
+  margin: 24px auto 0;
   align-items: flex-start;
   gap: var(--study-image-gap);
 }
@@ -383,6 +398,13 @@ const portfolioStudyStyles = `
   max-width: var(--slot-width);
   margin: 0;
   min-width: 0;
+}
+.portfolio-study .reference-figure[data-phone-row] {
+  max-width: 696px;
+}
+.study-image-slot[data-narrow] {
+  flex: 0 1 calc((100% - var(--study-image-gap)) / 2);
+  max-width: 340px;
 }
 .study-image-box {
   aspect-ratio: 16 / 9;
@@ -396,17 +418,17 @@ const portfolioStudyStyles = `
   text-align: center;
   font-size: 12px;
 }
-.study-image-slot[data-narrow] .study-image-box { aspect-ratio: 3 / 4; }
+.study-image-slot[data-narrow] .study-image-box { aspect-ratio: 9 / 16; }
 .study-image-caption { padding-block-start: 8px; color: #555; font-size: 14px; }
-.portfolio-study .study-source { width: var(--study-width); margin: 32px auto 0; }
+.portfolio-study .study-source { width: var(--study-width); max-width: var(--study-reading-width); margin: 32px auto 0; }
 .portfolio-study .study-source a { text-decoration: underline; }
 @media (max-width: 960px) {
   .portfolio-study { --study-inset: 32px; }
 }
 @media (max-width: 680px) {
   .portfolio-study { --study-inset: 24px; --study-image-gap: 16px; }
-  .portfolio-study .study-section { padding-top: 72px; }
-  .portfolio-study .reference-figure { margin-top: 40px; }
+  .portfolio-study .study-section { padding-top: 56px; }
+  .portfolio-study .reference-figure { margin-top: 24px; }
   .study-image-slot {
     flex: 0 1 calc((100% - var(--study-image-gap)) / 2);
     max-width: none;
@@ -418,7 +440,7 @@ const portfolioStudyStyles = `
 `;
 
 function studyImageGroup(images) {
-  return `<figure class="reference-figure">${images.map(([size, label]) =>
+  return `<figure class="reference-figure"${images.every(([size]) => size <= 3) ? ' data-phone-row' : ''}>${images.map(([size, label]) =>
     `<div class="study-image-slot" style="--slot-weight:${size};--slot-width:${size * 12.5}%"${size <= 3 ? ' data-narrow' : ''}${size >= 5 ? ' data-wide' : ''}>
       <div class="study-image-box">Image placeholder</div>
       <p class="study-image-caption">${escapeAttribute(label)}</p>
@@ -436,7 +458,7 @@ function portfolioStudy(project, next) {
   const meta = ['Client', 'Year', 'Role', 'Status'].map((label, index) =>
     `<div><dt>${label}</dt><dd>${escapeAttribute(project.details[index])}</dd></div>`).join('');
   return `<main class="case-study portfolio-study">
-    <section class="study-open"><dl>${meta}</dl><div><h1>${escapeAttribute(project.title)}</h1><p>${escapeAttribute(project.intro)}</p></div></section>
+    <section class="study-open"><div><h1>${escapeAttribute(project.title)}</h1><p>${escapeAttribute(project.intro)}</p></div><dl>${meta}</dl></section>
     ${story}
     ${source ? `<p class="study-source"><a href="https://spwork.framer.website/projects/${source}">Original project write-up</a></p>` : ''}
     <nav class="study-nav" aria-label="Case study navigation"><a class="pill primary" href="/${next.route}">Next: ${escapeAttribute(next.name)} →</a><a class="pill" href="/work">All work</a></nav>
