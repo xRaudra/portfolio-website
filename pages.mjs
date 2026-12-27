@@ -189,6 +189,7 @@ function home() {
 }
 
 const workMetadata = [
+  ["Beyond Craft | TRJ Partners","December 2026","Product Designer","Design enhancements completed","Figma"],
   ["SR Build Tech Pvt Ltd.","Nov 2026","Product Designer & Developer","Live on domain"],
   ["Sieva | Matrack Inc. ELD App","2025","Lead UI/UX Designer","Live"],
   ["Sieva | Matrack Inc. Fuel Near Me","2026","Product Designer & Developer","Live App"],
@@ -201,6 +202,7 @@ const workMetadata = [
   ["MedGlobal360","Aug 2026","Product UX Researcher & App Designer","Prototype on Vercel"],
 ];
 const workEntries = [
+  ["trj-hotel-management","TRJ Partners","Mobile hotel management","TRJ","#322e43","Simplifying hotel management through a more intuitive mobile experience.","TRJ Partners required a consistent mobile experience for managing hotel information, room configurations, property photographs and other hospitality-related details."],
   ["sr-build-tech-portal","SR Build Tech","Internal operations portal","SR","#263b4c","An internal portal for the work behind the business","I designed and built SR Build Tech’s Business Management Portal for staff handling recurring admin work. The central design question was how to help someone find the right record, make a change, and check what went through."],
   ["sr-build-tech-website","SR Build Tech","Public website for prospective customers","SR","#3b4032","A public website that helps prospects decide whether to get in touch","I designed and built SR Build Tech’s public website around a prospective customer’s first questions: what the company does, whether it fits their needs, and how to get in touch."],
   ["matrack-eld","Matrack ELD App","Driver-facing electronic logging","ELD","#263550","Making a driver’s electronic log easier to read mid-shift","I led a 15-week redesign of Matrack’s electronic logbook for commercial drivers. The job was to make Hours-of-Service clocks, inspections and roadside records easier to understand, while restricting interaction when the truck was moving."],
@@ -215,7 +217,7 @@ const workEntries = [
 ].map(([slug, name, type, mark, color, title, intro], index) => ({
   route: `${slug}-case-study`,
   name, type, mark, color, title, intro,
-  details: workMetadata[Math.max(0, index - 1)],
+  details: workMetadata[index === 0 ? 0 : 1 + Math.max(0, index - 2)],
 }));
 
 function projectCover(project) {
@@ -239,6 +241,13 @@ function work() {
 }
 
 const projectStories = {
+  'trj-hotel-management-case-study': [
+    ["The business: simplifying property management","Managing hospitality information involves multiple forms, operational details and media assets. An inconsistent interface can make these everyday tasks unnecessarily complicated.\n\nThe objective was to make these interactions easier to understand while maintaining consistency across the broader product.",[[2,"Hotel information overview"],[2,"Room configuration"],[2,"Property photographs"]]],
+    ["The UX: making complex forms easier to navigate","I worked on simplifying key interactions across the hotel management experience, including:\n\nThe focus was on making actions predictable, reducing unnecessary visual complexity and ensuring users always understood what to do next.",[[2,"Check-in and check-out time selection"],[2,"Property information and review"],[2,"Language selection"]],["Check-in and check-out time selection.","Property information and review forms.","Interior and exterior photo uploads.","Bulk photo selection and individual media management.","Empty states and contextual actions.","Language selection."]],
+    ["The look: consistency through reusable components","The visual design was refined to create a cleaner, more premium interface.\n\nHeavy grey backgrounds were replaced with white surfaces and subtle outlines. Form labels, selected values and interactive elements received clearer visual hierarchy.\n\nI also contributed to maintaining the Figma component library so that improvements could be reused across multiple screens.",[[2,"Form field and selected value"],[2,"Dropdown component states"],[2,"Reusable Figma components"]]],
+    ["Then and now: from inconsistent forms to structured interactions","The updated experience introduced a clearer distinction between labels and values, improved spacing, simplified dropdowns and more complete photo-management interactions.\n\nPreviously missing scenarios, such as bulk media selection, individual photo removal and empty photo galleries, were incorporated into the design.\n\nThese changes helped create a more complete mobile experience beyond the ideal user journey.",[[2,"Empty photo gallery"],[2,"Interior and exterior photo upload"],[2,"Bulk photo selection"],[2,"Individual photo removal"]]],
+    ["Where it stands","The assigned design enhancements were completed in December 2026 in collaboration with Beyond Craft's product design team.\n\nThe resulting designs established a more consistent visual language and addressed missing interaction states across the hotel management experience.\n\nPost-launch usability and business metrics have not yet been verified.",[[2,"Final property information form"],[2,"Final check-in and check-out flow"],[2,"Final photo-management flow"]]],
+  ],
   'sr-build-tech-portal-case-study': [
     ["Why the overview and the record serve different jobs","Staff need to scan several records in the overview, then concentrate on one when they open it. I used that distinction to frame the portal: **the overview helps staff choose where to work, and the detail view gives them the context to act.**",[[4,"Internal portal overview"],[4,"Work queue or record list"]]],
     ["Finding the record is part of the task","An administrative task often starts with a search for an existing record. The first view needs to give staff enough information to identify the right item. The detail view can then show the fuller context. The trade-off is how much information is useful at a glance before the overview becomes difficult to scan.",[[4,"Record list before narrowing results"],[4,"Selected record and identifying details"]]],
@@ -339,6 +348,7 @@ const projectStories = {
 };
 
 const projectWorkflows = {
+  'trj-hotel-management-case-study': ["","Working with Beyond Craft's product design team, I refined complex mobile forms, improved interaction patterns and contributed to a reusable component system that made the experience more intuitive and visually consistent."],
   'sr-build-tech-portal-case-study': ["The workflow: find, review, edit, confirm.","Each step has a different job, from identifying a record in a list to seeing whether the change was saved."],
   'sr-build-tech-website-case-study': ["From a first visit to a useful enquiry.","Visitors can understand what the company does, look more closely at a service, and find a way to get in touch."],
   'matrack-eld-case-study': ["Check hours, log what happened, show the record.","The app separates a glance at the remaining hours from the steps that need more attention, such as an inspection or a roadside handoff."],
@@ -375,7 +385,10 @@ const portfolioStudyStyles = `
 .portfolio-study .study-open dl { gap: 24px; }
 .portfolio-study .study-section { padding-top: 80px; }
 .portfolio-study .study-open + .study-section { padding-top: 48px; }
-.portfolio-study .study-open p + p { margin-top: 16px; }
+.portfolio-study .study-open p + p,
+.portfolio-study .study-text p + p { margin-top: 16px; }
+.portfolio-study .study-text ul { list-style: disc; margin: 16px 0; padding-inline-start: 24px; }
+.portfolio-study .study-text li + li { margin-top: 8px; }
 .portfolio-study .reference-figure {
   width: var(--study-width);
   margin: clamp(48px, round(nearest, 6vw, 8px), 80px) auto 0;
@@ -444,10 +457,13 @@ function studyCopy(copy) {
 function portfolioStudy(project, next) {
   const source = originalStudyPaths[project.route];
   const [workflow, workflowDetail] = projectWorkflows[project.route];
-  const introDetail = `<p><strong>${escapeAttribute(workflow)}</strong> ${escapeAttribute(workflowDetail)}</p>`;
-  const story = projectStories[project.route].map(([heading, copy, images]) =>
-    `<section class="study-section"><div class="study-text"><h2>${escapeAttribute(heading)}</h2><div><p>${studyCopy(copy)}</p></div></div></section>${images ? studyImageGroup(images) : ''}`).join('');
-  const meta = ['Client', 'Year', 'Role', 'Status'].map((label, index) =>
+  const introDetail = `<p>${workflow ? `<strong>${escapeAttribute(workflow)}</strong> ` : ''}${escapeAttribute(workflowDetail)}</p>`;
+  const story = projectStories[project.route].map(([heading, copy, images, items]) => {
+    const paragraphs = copy.split('\n\n').map(text => `<p>${studyCopy(text)}</p>`);
+    if (items) paragraphs.splice(1, 0, `<ul>${items.map(item => `<li>${escapeAttribute(item)}</li>`).join('')}</ul>`);
+    return `<section class="study-section"><div class="study-text"><h2>${escapeAttribute(heading)}</h2><div>${paragraphs.join('')}</div></div></section>${images ? studyImageGroup(images) : ''}`;
+  }).join('');
+  const meta = ['Client', 'Year', 'Role', 'Status', 'Tools'].slice(0, project.details.length).map((label, index) =>
     `<div><dt>${label}</dt><dd>${escapeAttribute(project.details[index])}</dd></div>`).join('');
   return `<main class="case-study portfolio-study">
     <section class="study-open"><dl>${meta}</dl><div><h1>${escapeAttribute(project.title)}</h1><p>${escapeAttribute(project.intro)}</p>${introDetail}</div></section>
