@@ -360,13 +360,11 @@ const portfolioStudyStyles = `
 .portfolio-study .study-text { padding-inline: var(--study-inset); }
 .portfolio-study .study-open dl { gap: 24px; }
 .portfolio-study .study-section { padding-top: 112px; }
-.study-image-group {
+.portfolio-study .reference-figure {
   width: var(--study-width);
-  display: flex;
-  justify-content: center;
+  margin: clamp(48px, round(nearest, 6vw, 8px), 80px) auto 0;
   align-items: flex-start;
   gap: var(--study-image-gap);
-  margin: 48px auto 0;
 }
 .study-image-slot {
   flex: var(--slot-weight) 1 0;
@@ -387,7 +385,7 @@ const portfolioStudyStyles = `
   font-size: 12px;
 }
 .study-image-slot[data-narrow] .study-image-box { aspect-ratio: 3 / 4; }
-.study-image-slot figcaption { padding-block-start: 8px; color: #555; font-size: 14px; }
+.study-image-caption { padding-block-start: 8px; color: #555; font-size: 14px; }
 .portfolio-study .study-source { width: var(--study-width); margin: 32px auto 0; }
 .portfolio-study .study-source a { text-decoration: underline; }
 @media (max-width: 960px) {
@@ -396,7 +394,7 @@ const portfolioStudyStyles = `
 @media (max-width: 680px) {
   .portfolio-study { --study-inset: 24px; --study-image-gap: 16px; }
   .portfolio-study .study-section { padding-top: 72px; }
-  .study-image-group { flex-wrap: wrap; margin-top: 24px; }
+  .portfolio-study .reference-figure { margin-top: 40px; }
   .study-image-slot {
     flex: 0 1 calc((100% - var(--study-image-gap)) / 2);
     max-width: none;
@@ -406,17 +404,17 @@ const portfolioStudyStyles = `
 `;
 
 function studyImageGroup(images) {
-  return `<div class="study-image-group">${images.map(([size, label]) =>
-    `<figure class="study-image-slot" style="--slot-weight:${size};--slot-width:${size * 12.5}%"${size <= 3 ? ' data-narrow' : ''}${size >= 5 ? ' data-wide' : ''}>
+  return `<figure class="reference-figure">${images.map(([size, label]) =>
+    `<div class="study-image-slot" style="--slot-weight:${size};--slot-width:${size * 12.5}%"${size <= 3 ? ' data-narrow' : ''}${size >= 5 ? ' data-wide' : ''}>
       <div class="study-image-box">Image placeholder</div>
-      <figcaption>${escapeAttribute(label)}</figcaption>
-    </figure>`).join('')}</div>`;
+      <p class="study-image-caption">${escapeAttribute(label)}</p>
+    </div>`).join('')}</figure>`;
 }
 
 function portfolioStudy(project, next) {
   const source = originalStudyPaths[project.route];
   const story = projectStories[project.route].map(([heading, copy, images]) =>
-    `<section class="study-section"><div class="study-text"><h2>${escapeAttribute(heading)}</h2><p>${escapeAttribute(copy)}</p></div></section>${images ? studyImageGroup(images) : ''}`).join('');
+    `<section class="study-section"><div class="study-text"><h2>${escapeAttribute(heading)}</h2><div><p>${escapeAttribute(copy)}</p></div></div></section>${images ? studyImageGroup(images) : ''}`).join('');
   const meta = ['Client', 'Year', 'Role', 'Status'].map((label, index) =>
     `<div><dt>${label}</dt><dd>${escapeAttribute(project.details[index])}</dd></div>`).join('');
   return `<main class="case-study portfolio-study">
