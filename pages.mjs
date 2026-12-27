@@ -111,28 +111,28 @@ function skillScene(type) {
 
 function newYearGreeting() {
   const strokes = [
-    'M12 24 Q26 7 31 15 Q35 22 17 56 M49 11 Q40 24 31 55 M19 36 Q35 31 47 35',
-    'M44 49 C51 33 68 31 65 40 C60 54 46 59 48 48 C50 38 61 33 66 36 Q56 62 72 47',
-    'M67 53 Q75 40 78 32 Q72 50 64 70 M74 43 C87 29 95 35 88 47 Q82 56 74 50 L94 46',
-    'M91 53 Q99 40 102 32 Q96 50 88 70 M98 43 C111 29 119 35 112 47 Q106 56 98 50 L119 46',
-    'M117 37 Q108 62 128 46 L137 35 Q126 80 111 73 Q104 66 134 50',
-    'M154 54 Q162 32 169 12 Q172 10 176 31 Q180 48 185 48 Q195 25 202 12',
-    'M196 45 C211 46 217 33 208 34 C198 35 192 51 200 53 Q208 56 218 45',
-    'M218 37 Q211 65 229 44 Q224 63 239 50 Q247 42 244 36',
-    'M262 13 Q259 35 272 35 Q286 33 295 13 M281 30 Q273 56 267 64',
-    'M288 45 C303 46 309 33 300 34 C290 35 284 51 292 53 Q300 56 310 45',
-    'M307 49 C314 33 330 31 327 40 C322 54 309 59 311 48 C313 38 323 33 328 36 Q319 62 335 47',
-    'M333 49 Q342 34 340 32 Q336 38 348 37 Q337 58 353 51 Q359 49 364 44',
+    'M7 48 C0 43 9 23 22 12 C30 5 33 8 29 17 L12 55 C20 44 29 33 46 32 M49 9 C42 21 34 42 36 51 C37 58 44 51 50 45',
+    'M50 45 C53 36 64 31 68 37 C65 48 58 55 52 52 C46 49 53 37 64 35 C70 34 68 40 64 48 C60 58 69 53 77 44',
+    'M77 44 C80 39 84 34 86 34 C82 47 73 66 69 73 C66 78 64 75 67 68 C71 56 83 34 94 35 C103 36 96 51 88 52 C84 53 81 51 82 49 C87 55 98 51 106 44',
+    'M106 44 C110 39 113 34 115 34 C112 46 102 67 98 73 C94 78 93 74 96 67 C101 54 112 34 123 35 C132 36 125 51 117 52 C113 53 110 51 111 49 C117 55 126 51 133 44',
+    'M133 44 C137 39 140 36 141 33 C134 51 137 57 145 50 C151 45 155 38 157 33 C150 52 144 72 132 76 C124 79 122 73 129 67 C135 61 148 57 161 47',
+    'M174 52 C184 38 191 20 191 12 C187 17 181 36 184 46 C187 55 192 52 197 44 C202 36 207 20 216 11 C222 5 227 9 224 15',
+    'M199 46 C206 47 221 41 218 36 C215 30 204 37 203 46 C202 57 216 54 225 44',
+    'M225 44 Q232 37 233 34 C224 54 232 61 244 42 C238 58 248 57 255 45 C259 38 257 32 254 35 C251 39 258 43 265 40',
+    'M274 22 C267 20 274 9 283 9 C290 9 286 17 284 24 C281 36 286 40 294 33 C300 27 303 16 308 9 C300 25 294 48 286 61 C281 70 271 73 269 68 C266 61 281 54 298 48',
+    'M298 48 C306 48 321 42 318 36 C315 31 304 37 303 46 C302 57 316 54 325 44',
+    'M325 44 C329 36 340 32 344 37 C341 48 334 55 328 52 C322 49 329 37 340 35 C346 34 344 40 340 48 C336 58 345 53 353 44',
+    'M353 44 C357 40 361 33 360 32 C356 32 356 40 366 37 C369 36 370 37 367 42 C361 52 365 56 375 51 Q386 46 394 41',
   ];
-  const ink = `<svg viewBox="0 0 376 82" aria-hidden="true">${strokes.map((path, index) =>
+  const ink = `<svg viewBox="0 0 400 82" aria-hidden="true">${strokes.map((path, index) =>
     `<path pathLength="1" d="${path}" style="--stroke-order:${index}"/>`).join('')}</svg>`;
-  return `<div class="new-year-greeting" role="img" aria-label="Happy New Year">
+  return `<div class="new-year-greeting" style="margin-block:0 14px" role="img" aria-label="Happy New Year">
     <div class="new-year-design">${ink}</div><div class="new-year-live">${ink}</div>
   </div>`;
 }
 
 function home() {
-  const hero = `<div class="hero-content"><h1 data-measure="H1"><span>Craft.</span><span>Innovate.</span></h1><p data-measure="BODY">I’m Saurabh, a product designer who likes getting ideas out of Figma and into people’s hands.</p><div class="actions"><a class="pill primary" href="#work" data-measure="BUTTON 01">See the work</a><a class="pill" href="/about" data-measure="BUTTON 02">About <span aria-hidden="true">→</span></a></div>${newYearGreeting()}</div>`;
+  const hero = `<div class="hero-content">${newYearGreeting()}<h1 data-measure="H1"><span>Craft.</span><span>Innovate.</span></h1><p data-measure="BODY">I’m Saurabh, a product designer who likes getting ideas out of Figma and into people’s hands.</p><div class="actions"><a class="pill primary" href="#work" data-measure="BUTTON 01">See the work</a><a class="pill" href="/about" data-measure="BUTTON 02">About <span aria-hidden="true">→</span></a></div></div>`;
   const snowShapes = [
     'M4 8 7 6 8 3 11 5 14 4 15 8 17 10 14 12 15 15 11 14 9 17 7 14 4 13 5 10Z',
     'M4 9 6 6 9 6 11 3 14 5 14 8 17 10 15 14 12 14 10 17 7 15 7 12 4 12Z',
