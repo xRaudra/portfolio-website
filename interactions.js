@@ -327,7 +327,7 @@ function collectHeroSnow(hero) {
 
 const hero = document.querySelector('[data-hero]');
 if (hero) {
-  collectHeroSnow(hero);
+  if (hero.hasAttribute('data-enable-snow')) collectHeroSnow(hero);
   const slider = hero.querySelector('.split-input');
   const divider = hero.querySelector('.divider');
   const overlay = hero.querySelector('.measurements');

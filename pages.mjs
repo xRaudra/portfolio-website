@@ -109,8 +109,30 @@ function skillScene(type) {
   return artwork(type);
 }
 
+function newYearGreeting() {
+  const strokes = [
+    'M12 24 Q26 7 31 15 Q35 22 17 56 M49 11 Q40 24 31 55 M19 36 Q35 31 47 35',
+    'M44 49 C51 33 68 31 65 40 C60 54 46 59 48 48 C50 38 61 33 66 36 Q56 62 72 47',
+    'M67 53 Q75 40 78 32 Q72 50 64 70 M74 43 C87 29 95 35 88 47 Q82 56 74 50 L94 46',
+    'M91 53 Q99 40 102 32 Q96 50 88 70 M98 43 C111 29 119 35 112 47 Q106 56 98 50 L119 46',
+    'M117 37 Q108 62 128 46 L137 35 Q126 80 111 73 Q104 66 134 50',
+    'M154 54 Q162 32 169 12 Q172 10 176 31 Q180 48 185 48 Q195 25 202 12',
+    'M196 45 C211 46 217 33 208 34 C198 35 192 51 200 53 Q208 56 218 45',
+    'M218 37 Q211 65 229 44 Q224 63 239 50 Q247 42 244 36',
+    'M262 13 Q259 35 272 35 Q286 33 295 13 M281 30 Q273 56 267 64',
+    'M288 45 C303 46 309 33 300 34 C290 35 284 51 292 53 Q300 56 310 45',
+    'M307 49 C314 33 330 31 327 40 C322 54 309 59 311 48 C313 38 323 33 328 36 Q319 62 335 47',
+    'M333 49 Q342 34 340 32 Q336 38 348 37 Q337 58 353 51 Q359 49 364 44',
+  ];
+  const ink = `<svg viewBox="0 0 376 82" aria-hidden="true">${strokes.map((path, index) =>
+    `<path pathLength="1" d="${path}" style="--stroke-order:${index}"/>`).join('')}</svg>`;
+  return `<div class="new-year-greeting" role="img" aria-label="Happy New Year">
+    <div class="new-year-design">${ink}</div><div class="new-year-live">${ink}</div>
+  </div>`;
+}
+
 function home() {
-  const hero = `<div class="hero-content"><h1 data-measure="H1"><span>Craft.</span><span>Innovate.</span></h1><p data-measure="BODY">I’m Saurabh, a product designer who likes getting ideas out of Figma and into people’s hands.</p><div class="actions"><a class="pill primary" href="#work" data-measure="BUTTON 01">See the work</a><a class="pill" href="/about" data-measure="BUTTON 02">About <span aria-hidden="true">→</span></a></div></div>`;
+  const hero = `<div class="hero-content"><h1 data-measure="H1"><span>Craft.</span><span>Innovate.</span></h1><p data-measure="BODY">I’m Saurabh, a product designer who likes getting ideas out of Figma and into people’s hands.</p><div class="actions"><a class="pill primary" href="#work" data-measure="BUTTON 01">See the work</a><a class="pill" href="/about" data-measure="BUTTON 02">About <span aria-hidden="true">→</span></a></div>${newYearGreeting()}</div>`;
   const snowShapes = [
     'M4 8 7 6 8 3 11 5 14 4 15 8 17 10 14 12 15 15 11 14 9 17 7 14 4 13 5 10Z',
     'M4 9 6 6 9 6 11 3 14 5 14 8 17 10 15 14 12 14 10 17 7 15 7 12 4 12Z',
@@ -368,6 +390,6 @@ export const routes = {
 };
 
 export function renderPage(route, page) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Saurabh Pandey"><meta name="robots" content="noindex"><title>${page.title}</title><link rel="icon" type="image/png" sizes="64x64" href="/media/spixelx-favicon.png"><link rel="apple-touch-icon" href="/media/apple-icon.png?v=sp"><link rel="preload" href="/media/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script src="/interactions.js" defer></script></head><body>${route && !page.standalone ? header(route) : ''}${page.render()}</body></html>\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Saurabh Pandey"><meta name="robots" content="noindex"><title>${page.title}</title><link rel="icon" type="image/png" sizes="64x64" href="/media/spixelx-favicon.png"><link rel="apple-touch-icon" href="/media/spixelx-favicon.png"><link rel="preload" href="/media/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script src="/interactions.js" defer></script></head><body>${route && !page.standalone ? header(route) : ''}${page.render()}</body></html>\n`;
 }
 

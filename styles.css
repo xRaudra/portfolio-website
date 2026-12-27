@@ -1425,3 +1425,34 @@ body:has(.home-main) { background: #161616; }
 @media(max-width:600px) { .med-chat-demo { padding:9px; } .med-chat-nav { padding-bottom:7px; } .med-question-grid { gap:5px; } .med-question { min-height:43px; padding:5px; gap:3px; } .med-msg { font-size:9px; padding:5px 7px; } .med-chat-conversation { gap:4px; } }
 @media(prefers-reduced-motion:reduce) { .skill.scene-visible .med-chat-demo * { animation:none !important; } }
 
+
+.hero:not([data-enable-snow]) .hero-snow { display: none; }
+.new-year-greeting { align-self: stretch; display: grid; margin: 14px calc(-1 * var(--gutter)) 0; pointer-events: none; }
+.new-year-greeting > div {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  transition: clip-path 480ms cubic-bezier(.22,1,.36,1);
+}
+.new-year-design { clip-path: inset(0 calc(100% - var(--split)) 0 0); --ink-width: 1.65; }
+.new-year-live { clip-path: inset(0 0 0 var(--split)); --ink-width: 3.2; }
+.hero:is(.split-dragging, .split-following, .intro-frame) .new-year-greeting > div { transition: none; }
+.new-year-greeting svg { width: min(290px, 76vw); height: auto; }
+.new-year-greeting path {
+  fill: none;
+  stroke: #d01923;
+  stroke-width: var(--ink-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.intro-ink .new-year-greeting { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not(.intro-frame) .new-year-greeting path {
+    stroke-dasharray: 1;
+    animation: new-year-writing 400ms linear calc(.18s + var(--stroke-order) * .23s) both;
+  }
+}
+@keyframes new-year-writing {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
