@@ -252,12 +252,12 @@ const projectStories = {
     ["What shipped","The client portal is live. My contribution is product design for the client experience, with enhancements still in progress.",[[4,"Client portal overview"],[4,"Engagement detail and next action"]]],
   ],
   'sr-build-tech-portal-case-study': [
-    ["The work behind the public website","I designed and developed the Business Management Portal for SR Build Tech Pvt Ltd. The portal serves an internal audience. Its design problem is about helping staff move through recurring administrative work and stay oriented as they move between an overview and individual records.",[[4,"Internal portal overview"],[4,"Work queue or record list"]]],
-    ["Finding the record is part of the task","An administrative task often starts with a search for an existing record. The first view needs to give staff enough information to identify the right item. The detail view can then show the fuller context. The trade-off is how much information is useful at a glance before the overview becomes difficult to scan."],
+    ["Why the overview and the record serve different jobs","Staff need to scan several records in the overview, then concentrate on one when they open it. I used that distinction to frame the portal: **the overview helps staff choose where to work, and the detail view gives them the context to act.**",[[4,"Internal portal overview"],[4,"Work queue or record list"]]],
+    ["Finding the record is part of the task","An administrative task often starts with a search for an existing record. The first view needs to give staff enough information to identify the right item. The detail view can then show the fuller context. The trade-off is how much information is useful at a glance before the overview becomes difficult to scan.",[[4,"Record list before narrowing results"],[4,"Selected record and identifying details"]]],
     ["Reading and editing have different needs","When staff open a record, they may only need to check a value. When they edit it, they need to know what can change and when that change takes effect. A useful design makes the transition clear and keeps enough context visible for the person to confirm they are updating the right record.",[[4,"Record detail before editing"],[4,"Edit form with validation state"]]],
-    ["Feedback that survives the next action","Consider a staff member who saves an update and immediately moves to another record. A brief confirmation helps in the moment. The saved value in the record is what lets them check the result later. A failed save has a different job: tell them what needs attention and keep the information they already entered."],
+    ["Feedback that survives the next action","Consider a staff member who saves an update and immediately moves to another record. A brief confirmation helps in the moment. The saved value in the record is what lets them check the result later. A failed save has a different job: tell them what needs attention and keep the information they already entered.",[[4,"Successful save and updated record"],[4,"Failed save with entered values retained"]]],
     ["Handling the exceptions in an everyday workflow","Routine administration usually has a straightforward path until a record is incomplete or a decision depends on someone else. Those exceptions belong in the design because they determine how much time staff spend recovering. A clear missing value or pending action gives the next person a useful starting point when the work comes back to them."],
-    ["The difference between an empty list and a failed request","An empty view can mean there is no work in the current filter. A loading error means the portal could not check. Those states need different wording and different next steps. One might suggest clearing a filter. The other should offer a retry while keeping enough of the surrounding context for staff to continue."],
+    ["The difference between an empty list and a failed request","An empty view can mean there is no work in the current filter. A loading error means the portal could not check. Those states need different wording and different next steps. One might suggest clearing a filter. The other should offer a retry while keeping enough of the surrounding context for staff to continue.",[[4,"No results for the current filter"],[4,"Loading error and retry action"]]],
     ["How I approached an internal tool","I owned **both product design and development**. The useful way to frame the portal was as a sequence of work: locate the right record, check its context, change what needs changing, and confirm the result. That sequence helped define which information belongs in a list, which belongs in the detail view, and which only matters during editing."],
     ["What shipped","I took the internal portal from design into development. It is live on its own domain.",[[4,"Business management overview"],[4,"Record detail and edit confirmation"]]],
   ],
@@ -371,7 +371,9 @@ const portfolioStudyStyles = `
 .portfolio-study .study-open,
 .portfolio-study .study-text { padding-inline: var(--study-inset); }
 .portfolio-study .study-open dl { gap: 24px; }
-.portfolio-study .study-section { padding-top: 112px; }
+.portfolio-study .study-section { padding-top: 80px; }
+.portfolio-study .study-open + .study-section { padding-top: 48px; }
+.portfolio-study .study-open p + p { margin-top: 16px; }
 .portfolio-study .reference-figure {
   width: var(--study-width);
   margin: clamp(48px, round(nearest, 6vw, 8px), 80px) auto 0;
@@ -409,7 +411,8 @@ const portfolioStudyStyles = `
 }
 @media (max-width: 680px) {
   .portfolio-study { --study-inset: 24px; --study-image-gap: 16px; }
-  .portfolio-study .study-section { padding-top: 72px; }
+  .portfolio-study .study-section { padding-top: 56px; }
+  .portfolio-study .study-open + .study-section { padding-top: 32px; }
   .portfolio-study .reference-figure { margin-top: 40px; }
   .study-image-slot {
     flex: 0 1 calc((100% - var(--study-image-gap)) / 2);
@@ -438,12 +441,15 @@ function studyCopy(copy) {
 
 function portfolioStudy(project, next) {
   const source = originalStudyPaths[project.route];
+  const introDetail = project.route === 'sr-build-tech-portal-case-study'
+    ? '<p><strong>The workflow: find, review, edit, confirm.</strong> Each step has a different job, from identifying a record in a list to seeing whether the change was saved.</p>'
+    : '';
   const story = projectStories[project.route].map(([heading, copy, images]) =>
     `<section class="study-section"><div class="study-text"><h2>${escapeAttribute(heading)}</h2><div><p>${studyCopy(copy)}</p></div></div></section>${images ? studyImageGroup(images) : ''}`).join('');
   const meta = ['Client', 'Year', 'Role', 'Status'].map((label, index) =>
     `<div><dt>${label}</dt><dd>${escapeAttribute(project.details[index])}</dd></div>`).join('');
   return `<main class="case-study portfolio-study">
-    <section class="study-open"><dl>${meta}</dl><div><h1>${escapeAttribute(project.title)}</h1><p>${escapeAttribute(project.intro)}</p></div></section>
+    <section class="study-open"><dl>${meta}</dl><div><h1>${escapeAttribute(project.title)}</h1><p>${escapeAttribute(project.intro)}</p>${introDetail}</div></section>
     ${story}
     ${source ? `<p class="study-source"><a href="https://spwork.framer.website/projects/${source}">Original project write-up</a></p>` : ''}
     <nav class="study-nav" aria-label="Case study navigation"><a class="pill primary" href="/${next.route}">Next: ${escapeAttribute(next.name)} →</a><a class="pill" href="/work">All work</a></nav>
