@@ -189,7 +189,6 @@ function home() {
 }
 
 const workMetadata = [
-  ["Beyond Craft | TRJ Partners","Dec 2026","Product Designer","Live portal · Enhancements in progress"],
   ["SR Build Tech Pvt Ltd.","Nov 2026","Product Designer & Developer","Live on domain"],
   ["Sieva | Matrack Inc. ELD App","2025","Lead UI/UX Designer","Live"],
   ["Sieva | Matrack Inc. Fuel Near Me","2026","Product Designer & Developer","Live App"],
@@ -202,7 +201,6 @@ const workMetadata = [
   ["MedGlobal360","Aug 2026","Product UX Researcher & App Designer","Prototype on Vercel"],
 ];
 const workEntries = [
-  ["beyond-craft","Beyond Craft","Client portal for ongoing engagements","BC","#32251f","A client portal for work that keeps moving","When an engagement is already underway, clients need to know what changed and whether anything needs their attention. I worked on product design for the Beyond Craft and TRJ Partners portal, where that question shapes the way the client-facing experience is organized."],
   ["sr-build-tech-portal","SR Build Tech","Internal operations portal","SR","#263b4c","An internal portal for the work behind the business","I designed and built SR Build Tech’s Business Management Portal for staff handling recurring admin work. The central design question was how to help someone find the right record, make a change, and check what went through."],
   ["sr-build-tech-website","SR Build Tech","Public website for prospective customers","SR","#3b4032","A public website that helps prospects decide whether to get in touch","I designed and built SR Build Tech’s public website around a prospective customer’s first questions: what the company does, whether it fits their needs, and how to get in touch."],
   ["matrack-eld","Matrack ELD App","Driver-facing electronic logging","ELD","#263550","Making a driver’s electronic log easier to read mid-shift","I led a 15-week redesign of Matrack’s electronic logbook for commercial drivers. The job was to make Hours-of-Service clocks, inspections and roadside records easier to understand, while restricting interaction when the truck was moving."],
@@ -217,7 +215,7 @@ const workEntries = [
 ].map(([slug, name, type, mark, color, title, intro], index) => ({
   route: `${slug}-case-study`,
   name, type, mark, color, title, intro,
-  details: workMetadata[index === 2 ? 1 : index > 2 ? index - 1 : index],
+  details: workMetadata[Math.max(0, index - 1)],
 }));
 
 function projectCover(project) {
@@ -241,16 +239,6 @@ function work() {
 }
 
 const projectStories = {
-  'beyond-craft-case-study': [
-    ["A place for ongoing client work","I worked as a Product Designer on the client portal for Beyond Craft and TRJ Partners. The portal is an ongoing product. The design challenge is how to give a returning client useful context without making them piece together the history of an engagement each time they open it.",[[8,"Client portal landing screen"]]],
-    ["What a returning client needs first","A client opening a portal usually has a question about something already in motion. What belongs to this engagement? Has anything changed? Is there a decision waiting for me? Those questions establish a hierarchy for the first screen, with the current situation ahead of the background that explains it.",[[4,"Current engagement overview"],[4,"Recent update and next step"]]],
-    ["From a summary to a decision","An overview is useful when it can point to the detail behind it. The design question is how much to show at each level. A summary should give clients enough context to choose a next step. The detail view is where they can review the material and understand what the step would mean.",[[4,"Engagement overview"],[4,"Engagement detail"]]],
-    ["Making states easy to distinguish","A client should be able to tell the difference between work that is still moving, work waiting for a decision, and work that is complete. Labels need to describe what those states mean to the client. If a state calls for action, the most useful label says who needs to act and what they need to do.",[[4,"Work in progress state"],[4,"Decision needed state"]]],
-    ["What changes during an engagement","A portal may see the same client at different moments: when a project begins, when a decision is due, and after part of the work is complete. Each visit has a different reason. The entry view has to make space for those differences, so a client can get to the current issue while still having a way to find the earlier material behind it."],
-    ["Handing an update across the team","A useful update answers what happened, where the relevant material lives, and whether anyone has to do something now. That structure matters when someone on the client side shares it with a colleague who has less context. The update should still make sense when it is read by someone who was absent from the original conversation.",[[4,"Client update"],[4,"Supporting detail for a handoff"]]],
-    ["A decision needs more context than an update","For a returning client, the costly moment is having to reconstruct a project before knowing whether anything needs their attention. The design priority was **current status first, supporting detail next**. An update should explain what changed. A decision needs enough context for the client to act and for a colleague to understand the decision later."],
-    ["What shipped","The client portal is live. My contribution is product design for the client experience, with enhancements still in progress.",[[4,"Client portal overview"],[4,"Engagement detail and next action"]]],
-  ],
   'sr-build-tech-portal-case-study': [
     ["Why the overview and the record serve different jobs","Staff need to scan several records in the overview, then concentrate on one when they open it. I used that distinction to frame the portal: **the overview helps staff choose where to work, and the detail view gives them the context to act.**",[[4,"Internal portal overview"],[4,"Work queue or record list"]]],
     ["Finding the record is part of the task","An administrative task often starts with a search for an existing record. The first view needs to give staff enough information to identify the right item. The detail view can then show the fuller context. The trade-off is how much information is useful at a glance before the overview becomes difficult to scan.",[[4,"Record list before narrowing results"],[4,"Selected record and identifying details"]]],
@@ -351,7 +339,6 @@ const projectStories = {
 };
 
 const projectWorkflows = {
-  'beyond-craft-case-study': ["Check the engagement, review the detail, decide what needs action.","The opening view answers what has changed. The detail gives clients the context to discuss the work or make a decision."],
   'sr-build-tech-portal-case-study': ["The workflow: find, review, edit, confirm.","Each step has a different job, from identifying a record in a list to seeing whether the change was saved."],
   'sr-build-tech-website-case-study': ["From a first visit to a useful enquiry.","Visitors can understand what the company does, look more closely at a service, and find a way to get in touch."],
   'matrack-eld-case-study': ["Check hours, log what happened, show the record.","The app separates a glance at the remaining hours from the steps that need more attention, such as an inspection or a roadside handoff."],
