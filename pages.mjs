@@ -188,36 +188,6 @@ function home() {
     ${contact(true)}</main>${footer(true)}`;
 }
 
-const projectMarks = {
-  'hss-app': '/media/sketches/work/hss-app/app-icon.webp',
-  hss: '/media/sketches/work/hss-app/app-icon.webp',
-  microsoft: '/media/sketches/logos/microsoft-mark.svg',
-  'amn-healthcare': '/media/sketches/work/amn-mark.png',
-  '3-stripes': '/media/sketches/work/stripes/three-stripes.png',
-  adani: '/media/sketches/marks/adani.png',
-  neuron7: '/media/sketches/logos/neuron7.svg',
-  uniquefit: '/media/sketches/logos/uniquefit.png',
-};
-const previewVideos = {
-  hss: '/media/case-studies/hss/service-questions.mp4',
-  uniquefit: '/media/case-studies/uniquefit/videos/customization-dashboard-mobile-card.mp4',
-};
-function workPreview(project) {
-  if (project.id === 'hss-app') return `<div class="work-phone-strip">${reference.workPhones.filter(Boolean).map(src => photo(src,'','project-phone')).join('')}</div>`;
-  const src = reference.projectImages[project.id];
-  const video = previewVideos[project.id];
-  if (project.id === 'hss') return `<div class="work-chat-preview">${photo('/media/sketches/work/hss-tara.jpg','','chat-avatar')}<video class="reference-work reference-phone" src="${video}" muted loop playsinline preload="none" aria-label="${escapeAttribute(project.subtitle)}"></video></div>`;
-  if (video) return `<video class="reference-work reference-phone" src="${video}"${src ? ` poster="${src}"` : ''} muted loop playsinline preload="none" aria-label="${escapeAttribute(project.subtitle)}"></video>`;
-  if (project.id === 'microsoft') return `<div class="work-preview-pair">${photo(src,project.subtitle)}${photo('/media/sketches/work/wall/microsoft-request-help.webp','Surface request form')}</div>`;
-  if (project.id === 'amn-healthcare') return `<div class="work-amn-preview">${photo(src,project.subtitle,'reference-work reference-phone')}<div class="work-amn-scenes">${[
-    ['amn-bg-nurse.jpg','Passport welcome screen photo'], ['amn-jane.webp','Profile portrait'],
-    ['amn-job-1.webp','Job listing'], ['amn-job-2.webp','Job listing'], ['amn-upload.jpg','Credential upload preview'],
-  ].map(([file,alt]) => photo('/media/sketches/work/amn/'+file,alt)).join('')}</div></div>`;
-  if (project.id === '3-stripes') return photo('/media/sketches/work/stripes/jira-backlog.webp',project.subtitle,'reference-work');
-  if (src) return photo(src,project.subtitle,`reference-work${['amn-healthcare','neuron7'].includes(project.id) ? ' reference-phone' : ''}`);
-  return artwork(project.art);
-}
-
 const workMetadata = [
   ["Beyond Craft | TRJ Partners","Dec 2026","Product Designer","Live portal · Enhancements in progress"],
   ["SR Build Tech Pvt Ltd.","Nov 2026","Product Designer & Developer","Live on domain"],
@@ -231,41 +201,54 @@ const workMetadata = [
   ["Sieva | Matrack | Driver Safety Dashboard","2025","Lead UI/UX Designer","Live Portal"],
   ["MedGlobal360","Aug 2026","Product UX Researcher & App Designer","Prototype on Vercel"],
 ];
-const workNames = [
-  "Beyond Craft",
-  "SR Build Tech",
-  "Matrack ELD App",
-  "Fuel Near Me",
-  "Nexus",
-  "Matrack Subscription",
-  "Split UP",
-  "Geode Fit",
-  "Family 1st",
-  "Driver Safety Dashboard",
-  "MedGlobal360",
-];
-const workEntries = [...projects, ...projects.slice(0, 3)].map((project, index) => ({
-  project,
-  route: `${project.id}${index < projects.length ? '' : '-repeat'}-case-study`,
-  details: workMetadata[index],
-  name: workNames[index] || project.name,
-  projectType: index === 1 ? 'Business Management Portal' : undefined,
+const workEntries = [
+  ["beyond-craft","Beyond Craft","Client portal","BC","#32251f","Beyond Craft and TRJ Partners","I worked on the Beyond Craft client portal as a Product Designer. The portal is live and enhancements are in progress."],
+  ["sr-build-tech-portal","SR Build Tech","Business Management Portal","SR","#263b4c","Tools for business administration","I designed and developed an admin portal for SR Build Tech Pvt Ltd. It serves as the business management side of the project."],
+  ["sr-build-tech-website","SR Build Tech","Website","SR","#3b4032","A public website for SR Build Tech","I designed and developed the public-facing website for SR Build Tech Pvt Ltd. The website is live on its own domain."],
+  ["matrack-eld","Matrack ELD App","Electronic logging app","ELD","#263550","Electronic logging for drivers","I led UI/UX design for the Matrack ELD app at Sieva. The app supports electronic logging for drivers."],
+  ["fuel-near-me","Fuel Near Me","Fuel finder app","FN","#39442a","Finding fuel nearby","I designed and developed Fuel Near Me for Sieva and Matrack. The app helps users find nearby fuel locations."],
+  ["nexus","Nexus","Private Career Portal","NX","#3b3251","A private career portal","I designed and developed Nexus, a private career portal deployed on Vercel."],
+  ["matrack-subscription","Matrack Subscription","Subscription portal","MS","#274044","Subscription management","I led UI/UX design for the Matrack subscription portal at Sieva. The portal supports subscription management."],
+  ["split-up","Split UP","Expense Splitting App","SU","#4a3349","Splitting shared expenses","I designed and developed Split UP, an app for dividing shared expenses. It is deployed on Vercel."],
+  ["geode-fit","Geode Fit","Diet & Fitness Web App","GF","#394736","Diet and fitness on the web","I designed and developed Geode Fit, a web app for diet and fitness. It is live on its own domain."],
+  ["family-1st","Family 1st","Live app","F1","#244359","Family 1st app design","I led UI/UX design for the Family 1st app at Sieva in 2024."],
+  ["driver-safety-dashboard","Driver Safety Dashboard","Fleet safety portal","DS","#47352d","Driver safety in fleet operations","I led UI/UX design for the Matrack Driver Safety Dashboard at Sieva. The dashboard brings driver safety information into a fleet portal."],
+  ["medglobal360","MedGlobal360","Healthcare app prototype","MG","#2d3d55","Research and design for MedGlobal360","I worked on MedGlobal360 as a Product UX Researcher and App Designer. The result is a prototype hosted on Vercel."],
+].map(([slug, name, type, mark, color, title, intro], index) => ({
+  route: `${slug}-case-study`,
+  name, type, mark, color, title, intro,
+  details: workMetadata[index === 2 ? 1 : index > 2 ? index - 1 : index],
 }));
-workEntries.splice(2, 0, {
-  ...workEntries[1],
-  route: 'sr-build-tech-website-case-study',
-  projectType: 'Website',
-});
+
+function projectCover(project) {
+  return `<svg viewBox="0 0 720 400" width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="720" height="400" fill="${project.color}"/>
+    <circle cx="360" cy="200" r="141" fill="none" stroke="#fff" opacity=".18"/>
+    <circle cx="360" cy="200" r="164" fill="none" stroke="#fff" opacity=".09"/>
+    <text x="360" y="215" fill="#fff" font-family="system-ui, sans-serif" font-size="96" font-weight="650" text-anchor="middle">${project.mark}</text>
+    <text x="360" y="265" fill="#fff" opacity=".85" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">${escapeAttribute(project.name)}</text>
+  </svg>`;
+}
 
 function work() {
-  return `<main class="work-index"><h1>Work.</h1><ul class="projects">${workEntries.map(({ project: p, route, name, projectType }) => `
+  return `<main class="work-index"><h1>Work.</h1><ul class="projects">${workEntries.map(project => `
     <li class="project">
-      <a class="project-link" href="/${route}" aria-label="${escapeAttribute(name)}, ${escapeAttribute(projectType || p.subtitle)}">
-        <div class="project-art ${p.art}"><span class="badge">${p.badge}</span><div class="project-scene">${workPreview(p)}</div></div>
-        <div class="project-caption"><span class="monogram project-mark">${photo(projectMarks[p.id])}</span><div><h2>${escapeAttribute(name)}</h2><p>${escapeAttribute(projectType || p.subtitle)}</p></div>${p.locked ? '<span class="on-request">On request</span>' : ''}</div>
+      <a class="project-link" href="/${project.route}">
+        <div class="project-art" style="background:${project.color}">${projectCover(project)}</div>
+        <div class="project-caption"><div><h2>${escapeAttribute(project.name)}</h2><p>${escapeAttribute(project.type)}</p></div></div>
       </a>
-      ${['phones','chat','health','jira','fashion'].includes(p.art) ? '<button class="scene-toggle" aria-label="Pause preview motion" aria-pressed="false">Ⅱ</button>' : ''}
     </li>`).join('')}</ul><section class="work-end"><h2>Get in touch.</h2>${contacts()}</section></main>${footer()}`;
+}
+
+function portfolioStudy(project, next) {
+  const meta = ['Client', 'Year', 'Role', 'Status'].map((label, index) =>
+    `<div><dt>${label}</dt><dd>${escapeAttribute(project.details[index])}</dd></div>`).join('');
+  return `<main class="case-study">
+    <section class="study-open"><dl>${meta}</dl><div><h1>${escapeAttribute(project.title)}</h1><p>${escapeAttribute(project.intro)}</p></div></section>
+    <figure class="reference-figure" style="background:${project.color}">${projectCover(project)}</figure>
+    <nav class="study-nav" aria-label="Case study navigation"><a class="pill primary" href="/${next.route}">Next: ${escapeAttribute(next.name)} →</a><a class="pill" href="/work">All work</a></nav>
+    ${contact()}
+  </main>${footer()}`;
 }
 
 const experience = [
@@ -383,9 +366,13 @@ export const routes = {
   agents: { title: 'Portfolio dossier — Independent recreation', render: agentsPage, standalone: true },
   'hss-demo': { title: 'Tara — Sandbox demo', render: demoPage, standalone: true },
   about: { title: 'About — Portfolio study', render: about },
-  ...Object.fromEntries(workEntries.map(({ project, route, details, name, projectType }) => [route, {
-    title: `${projectType ? `${name} — ${projectType}` : project.name} — Portfolio study`,
-    render: () => study(project, details, projectType ? escapeAttribute(`${name} — ${projectType}`) : undefined),
+  ...Object.fromEntries(projects.map(project => [`${project.id}-case-study`, {
+    title: `${project.name} — Portfolio study`,
+    render: () => study(project),
+  }])),
+  ...Object.fromEntries(workEntries.map((project, index) => [project.route, {
+    title: `${project.name} — ${project.type}`,
+    render: () => portfolioStudy(project, workEntries[(index + 1) % workEntries.length]),
   }])),
 };
 
