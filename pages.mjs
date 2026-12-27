@@ -26,6 +26,7 @@ const teamLogos = [
 ];
 
 const external = ' target="_blank" rel="noopener noreferrer"';
+const contactEmail = 'saurabh@spixelx.com';
 const linkedIn = 'https://www.linkedin.com/in/spenigma/';
 const github = 'https://github.com/xRaudra';
 const identity = '<a class="identity" href="/"><strong>Saurabh Pandey</strong><span>Lead Product Designer</span></a>';
@@ -48,7 +49,9 @@ function contact(homepage = false) {
     <h2>Let’s have coffee.</h2>
     <p class="contact-description">Tell me what you’re working on and what you’d like to get into people’s hands.</p>
     <div class="actions">
+      <a class="pill primary" href="mailto:${contactEmail}">${contactEmail}</a>
       <a class="pill" href="${linkedIn}"${external}>LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="pill" href="mailto:${contactEmail}?subject=Resume%20request" aria-label="Request resume by email">Resume ${socialIcon('resume')}</a>
     </div>
   </section>`;
 }
@@ -563,6 +566,8 @@ const aboutMarks = {
 };
 
 const socialIcons = {
+  resume: '<path d="M7 3h7l4 4v14H7z M14 3v5h4 M10 12h5 M10 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  email: '<path d="M3 6h18v12H3z M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   linkedin: '<path fill="currentColor" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3zM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5c0-1.2-.3-2-1.5-2s-1.8.9-1.8 2v5h-3V9h3v1.3a3.3 3.3 0 0 1 2.9-1.5c2.6 0 3.4 1.7 3.4 4.1z"/>',
   github: '<path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>',
 };
@@ -583,6 +588,8 @@ function about() {
     <p>Leverages customer insights, behavioural analytics, and data to simplify complex workflows. Skilled in building design systems, cross-functional collaboration, and using AI-assisted tools to accelerate ideation, prototyping, and frontend implementation.</p>
     <p>At Sieva Networks, I worked on multiple SaaS products, including fleet management, subscription management and data-rich analytics dashboards. I also contributed to shared design systems, mentored a designer, and collaborated closely with product and engineering teams to take experiences from discovery through implementation.</p>
     <div class="actions">
+      <a class="pill primary" href="mailto:${contactEmail}?subject=Resume%20request" aria-label="Request resume by email">${socialIcon('resume')}Resume</a>
+      <a class="pill" href="mailto:${contactEmail}">${socialIcon('email')}Email</a>
       <a class="pill circle" href="${linkedIn}" aria-label="LinkedIn"${external}>${socialIcon('linkedin')}</a>
       <a class="pill circle" href="${github}" aria-label="GitHub"${external}>${socialIcon('github')}</a>
     </div></div>
@@ -647,6 +654,7 @@ function restrictPageLinks(markup) {
           ['spixelx.com', 'www.spixelx.com', 'linkedin.com', 'www.linkedin.com', 'github.com', 'www.github.com'].includes(destination.hostname)) {
         return link;
       }
+      if (href === `mailto:${contactEmail}` || href === `mailto:${contactEmail}?subject=Resume%20request`) return link;
       if (['mailto:', 'tel:'].includes(destination?.protocol) || destination?.hostname === 'drive.google.com' ||
           /^Read the (original thread|full request)/.test(label)) return '';
       return label.replace(/\s*↗\s*$/, '');
