@@ -240,12 +240,76 @@ function work() {
     </li>`).join('')}</ul><section class="work-end"><h2>Get in touch.</h2>${contacts()}</section></main>${footer()}`;
 }
 
+const projectStories = {
+  "split-up-case-study": [
+    [
+      "When the payer changes",
+      "On a trip or in a recurring group, a different person can pay each time. I designed Split UP to record individual bills and show who owes whom across the whole tab."
+    ],
+    [
+      "From a bill to a split",
+      "A bill can stand alone or go into an existing tab. The flow records who paid and who shares the bill. It starts with an equal split and checks that custom shares add up to the bill total before submission."
+    ],
+    [
+      "When someone joins late",
+      "A new participant only shares bills added after they join. Earlier expenses stay with the people who originally shared them."
+    ],
+    [
+      "How the group settles up",
+      "I built the settlement logic to compare what each person paid against what they owed across all bills. The tab shows that summary alongside the bill history and lets users mark repayments as paid."
+    ],
+    [
+      "Where it stands",
+      "Split UP is live on Vercel."
+    ]
+  ],
+  "geode-fit-case-study": [
+    [
+      "The daily routine",
+      "I designed and developed Geode Fit around three recurring tasks: following a workout, checking a diet plan, and looking back at progress. Each has its own area in the web app."
+    ],
+    [
+      "Getting to the dashboard",
+      "New users go through onboarding before they reach the dashboard. Returning users who have completed it go straight to their dashboard after signing in."
+    ],
+    [
+      "Daily tasks and longer-term progress",
+      "Workout and Diet give the two daily activities separate destinations. Progress has its own view so users can review activity without navigating through the current workout or meal plan."
+    ],
+    [
+      "Where it stands",
+      "Geode Fit is live at geodefit.in."
+    ]
+  ],
+  "medglobal360-case-study": [
+    [
+      "Exploring care as a guest",
+      "MedGlobal360 lets people explore doctors, hospitals, and treatments. The guest journey asks about country, condition, and timing before offering a quote request."
+    ],
+    [
+      "From a quote to a treatment plan",
+      "The prototype shows the proposed treatment, any tests needed beforehand, and a personalized estimate. The estimate is labeled separately from the final bill. The screen also gives people a way to ask the coordinator about the plan."
+    ],
+    [
+      "Documents, travel, and caregivers",
+      "The prototype includes separate screens for documents and travel. Care Circle gives family members and caregivers their own paths through invitations and caregiver views."
+    ],
+    [
+      "Where it stands",
+      "MedGlobal360 is a prototype on Vercel. The treatment plan illustrates the experience with sample information."
+    ]
+  ]
+};
+
 function portfolioStudy(project, next) {
+  const story = (projectStories[project.route] || []).map(([heading, copy]) =>
+    `<section class="study-section"><div class="study-text"><h2>${escapeAttribute(heading)}</h2><p>${escapeAttribute(copy)}</p></div></section>`).join('');
   const meta = ['Client', 'Year', 'Role', 'Status'].map((label, index) =>
     `<div><dt>${label}</dt><dd>${escapeAttribute(project.details[index])}</dd></div>`).join('');
   return `<main class="case-study">
     <section class="study-open"><dl>${meta}</dl><div><h1>${escapeAttribute(project.title)}</h1><p>${escapeAttribute(project.intro)}</p></div></section>
     <figure class="reference-figure" style="background:${project.color}">${projectCover(project)}</figure>
+    ${story}
     <nav class="study-nav" aria-label="Case study navigation"><a class="pill primary" href="/${next.route}">Next: ${escapeAttribute(next.name)} →</a><a class="pill" href="/work">All work</a></nav>
     ${contact()}
   </main>${footer()}`;
